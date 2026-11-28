@@ -19,8 +19,8 @@ SRC = ROOT / "art" / "Mister Download Manager.png"
 APP = ROOT / "crates" / "app" / "assets" / "icons" / "app"
 EXT = ROOT / "extension" / "icons"
 SIZES = [16, 20, 24, 32, 48, 64, 128, 256]
-# The globe + hat + moustache, in source pixels (left, top, right, bottom).
-TIGHT = (330, 60, 1160, 1110)
+# The whole tile (VDM's artwork reads well at every size), in source pixels.
+TIGHT = (40, 40, 984, 984)
 
 
 def opaque(im: Image.Image) -> Image.Image:

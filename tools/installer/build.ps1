@@ -1,20 +1,20 @@
 # Builds the Windows release for one processor into target/dist/ (-Arch x64, the default; arm64;
 # x86). The x64 files keep the names they had before there were others, so every copy installed
 # before finds its update (crates/tools/src/update.rs Install::assets_on):
-#   MisterDownloadManager-<version>-setup.exe        the installer (tools/installer/mdm.iss)
+#   MisterDownloadManager-<version>-setup.exe        the installer (tools/installer/installer.nsi, NSIS)
 #   MisterDownloadManager-<version>-portable.zip     the same programs with a `data` folder (portable
 #                                                    mode: settings beside the exe, no registry)
 #   MisterDownloadManager-<version>-x64.zip          the same programs, data in %APPDATA% as installed
 #   ...-setup-arm64.exe, ...-portable-arm64.zip, ...-arm64.zip   Windows on ARM (-Arch arm64)
 #   ...-setup-x86.exe, ...-portable-x86.zip, ...-x86.zip         32-bit Windows (-Arch x86)
 #   SHA256SUMS.txt
-# Needs Inno Setup 6.3 or later (ISCC.exe on PATH, in $env:ISCC, or in its default folders), and
+# Needs NSIS 3 (makensis.exe on PATH, in $env:MAKENSIS, or in its default folder), and
 # Rust's target for the processor (rustup target add aarch64-pc-windows-msvc / i686-pc-windows-msvc).
 # The programs are built in target/<Rust's target>/release.
 # Code signing: set $env:MDM_SIGN_COMMAND to a signtool command line with $f for the file, e.g.
 #   signtool sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /a $f
-# Inno Setup then signs the programs (in place, so the zip carries them signed too), the
-# installer and its uninstaller.
+# The programs are signed in place (so the zip carries them signed too), then the
+# installer.
 param([switch]$NoBuild, [string]$SignCommand = $env:MDM_SIGN_COMMAND,
   [ValidateSet("x64", "arm64", "x86")][string]$Arch = "x64")
 $ErrorActionPreference = "Stop"
@@ -45,20 +45,26 @@ if (-not $NoBuild) {
 }
 & (Join-Path $root "tools\extension\pack.ps1") | Out-Null
 
-# The installer's languages (tools/installer/languages.py writes them; committed, so no key needed).
-if (-not (Test-Path (Join-Path $PSScriptRoot "languages.iss"))) { throw "run python tools/installer/languages.py first" }
-
-$iscc = @($env:ISCC, (Get-Command ISCC.exe -ErrorAction SilentlyContinue).Source,
-  "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe",
-  "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe") |
+# The installer: NSIS (tools/installer/installer.nsi), x64 only.
+if ($Arch -ne "x64") { throw "installer.nsi builds the x64 setup only" }
+$makensis = @($env:MAKENSIS, (Get-Command makensis.exe -ErrorAction SilentlyContinue).Source,
+  "${env:ProgramFiles(x86)}\NSIS\makensis.exe", "$env:ProgramFiles\NSIS\makensis.exe") |
   Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
-if (-not $iscc) { throw "Inno Setup 6 (ISCC.exe) not found" }
+if (-not $makensis) { throw "NSIS (makensis.exe) not found" }
 
 New-Item -ItemType Directory -Force $dist | Out-Null
-$isccArgs = @("/Qp", "/DAppVersion=$version", "/DArch=$Arch", "/DBin=$bin")
-if ($SignCommand) { $isccArgs += @("/DSign", "/Smdmsign=$SignCommand") }
-& $iscc @isccArgs (Join-Path $PSScriptRoot "mdm.iss")
-if ($LASTEXITCODE) { throw "ISCC failed" }
+if ($SignCommand) {
+  foreach ($exe in Get-ChildItem $bin -Filter "misterdownloadmanager*.exe") {
+    $f = "`"$($exe.FullName)`""
+    Invoke-Expression ($SignCommand.Replace('$f', $f))
+  }
+}
+& $makensis /V2 "/DAPP_VERSION=$version" "/DBIN=$bin" (Join-Path $PSScriptRoot "installer.nsi")
+if ($LASTEXITCODE) { throw "makensis failed" }
+if ($SignCommand) {
+  $f = "`"$(Join-Path $dist "MisterDownloadManager-$version-setup.exe")`""
+  Invoke-Expression ($SignCommand.Replace('$f', $f))
+}
 
 # The zips: the same programs; the portable one adds a `data` folder next to the exe, which
 # switches the app to portable mode. The plain zip keeps its data in %APPDATA% as installed.
