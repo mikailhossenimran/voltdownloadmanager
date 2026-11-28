@@ -39,6 +39,7 @@ ManifestDPIAware true
 !define MUTEX       "VoltDownloadManager.Running"
 
 Name "${APP_NAME}"
+!system 'if not exist "${ROOT}\target\dist" mkdir "${ROOT}\target\dist"'
 OutFile "${ROOT}\target\dist\VoltDownloadManager-${APP_VERSION}-setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\${APP_NAME}"
 InstallDirRegKey HKCU "Software\${APP_KEY}" "InstallDir"
