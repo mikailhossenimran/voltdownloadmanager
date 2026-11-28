@@ -1,5 +1,5 @@
 //! #2032: a shared Google Drive folder listed for Link grabber from the lab's fake Drive
-//! (`mdm_labserver::drive`, on Google's host names, resolved to the lab server): its files and
+//! (`vdm_labserver::drive`, on Google's host names, resolved to the lab server): its files and
 //! its subfolders' with their folders and sizes, a Google Doc as its Office file, hostile names
 //! made plain or left out and never asked for, a folder seen twice read once, Drive's 50-item
 //! page said as possibly incomplete, a private folder with the browser's sign-in only; and the
@@ -8,10 +8,10 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
-use mdm_engine::hub::{self, Apis, HubError, Package, Site, Source};
-use mdm_engine::sites::gdrive;
-use mdm_engine::{Destination, Download, Options, Request};
-use mdm_labserver::{Config, LabServer, LogEntry, content, drive};
+use vdm_engine::hub::{self, Apis, HubError, Package, Site, Source};
+use vdm_engine::sites::gdrive;
+use vdm_engine::{Destination, Download, Options, Request};
+use vdm_labserver::{Config, LabServer, LogEntry, content, drive};
 use reqwest::header::{COOKIE, HeaderMap, HeaderValue};
 use url::Url;
 

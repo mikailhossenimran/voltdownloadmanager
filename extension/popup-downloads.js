@@ -1,12 +1,12 @@
-// The popup's Downloads tab (#1496): MDM's newest downloads, live while the popup is open, each
+// The popup's Downloads tab (#1496): VDM's newest downloads, live while the popup is open, each
 // with the system's icon for its file type, what it is doing, and what can be done with it.
-// background.js gets the list (this computer's MDM through its helper, or another MDM's remote
+// background.js gets the list (this computer's VDM through its helper, or another VDM's remote
 // control) and does what the buttons ask; popup-ui.js has the shared pieces.
 "use strict";
 
 const Downloads = (() => {
   const $ = (id) => document.getElementById(id);
-  // The most rows asked for: the newest; the rest are in MDM's own list.
+  // The most rows asked for: the newest; the rest are in VDM's own list.
   const LIMIT = 60;
   // The icons' size in CSS pixels (popup.css .dl-icon).
   const ICON = 24;
@@ -56,7 +56,7 @@ const Downloads = (() => {
   function onList(m) {
     if (!m || m.type !== "list") return;
     for (const [k, v] of Object.entries(m.icons || {})) s.icons.set(k, v);
-    // MDM busy a moment (it answers within 3 s, or says so): the list as it was stays.
+    // VDM busy a moment (it answers within 3 s, or says so): the list as it was stays.
     if (!m.ok && m.appState === "busy" && s.list) return;
     s.answered = true;
     s.remote = m.remote || null;
@@ -86,12 +86,12 @@ const Downloads = (() => {
     pill.hidden = !running;
     pill.textContent = running ? String(running) : "";
     pill.title = running ? tx("popup_dl_running_count", running) : "";
-    // Another MDM's downloads: what needs the file here isn't offered, and the bar says why.
+    // Another VDM's downloads: what needs the file here isn't offered, and the bar says why.
     const host = s.remote ? hostOf(s.remote) : "";
     $("dl-remote").hidden = !s.remote;
     $("dl-remote-text").textContent = s.remote ? tx("popup_dl_remote", host) : "";
     // The search and the filters while there is a list to search; Clear finished for this
-    // computer's; the foot's button opens MDM, or the other MDM's own page.
+    // computer's; the foot's button opens VDM, or the other VDM's own page.
     document.querySelector(".dl-tools").hidden = !list;
     $("dl-clear").disabled = !list || !counts.done;
     $("dl-clear").hidden = Boolean(s.remote) || !list;
@@ -113,7 +113,7 @@ const Downloads = (() => {
     }
   }
 
-  // Why the list is empty, and what to do: not answered yet, MDM not running, too old, not
+  // Why the list is empty, and what to do: not answered yet, VDM not running, too old, not
   // reached, nothing yet, nothing that matches.
   function drawEmpty(list, downloads) {
     const box = $("dl-empty");
@@ -431,7 +431,7 @@ const Downloads = (() => {
   }
 
   function openHelp(why) {
-    popupExt.tabs.create({ url: `https://misterdownloadmanager.com/help/browser-help.html#${why || "not-installed"}` });
+    popupExt.tabs.create({ url: `https://vdm.mikaillab.com/help/browser-help.html#${why || "not-installed"}` });
   }
 
   function showAll() {

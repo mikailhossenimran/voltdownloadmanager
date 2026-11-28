@@ -1,6 +1,6 @@
 {
-  "name": "Mister Download Manager",
-  "short_name": "MDM",
+  "name": "Volt Download Manager",
+  "short_name": "VDM",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

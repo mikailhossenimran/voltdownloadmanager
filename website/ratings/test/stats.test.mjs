@@ -8,27 +8,27 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 import { CWS_ID, FRESH_S, STATS_PATH, abbrev, countDownloads, forget, parseChromeUsers } from "../src/stats.js";
 import worker from "../src/worker.js";
 
-const SITE = "https://misterdownloadmanager.com";
+const SITE = "https://vdm.mikaillab.com";
 const realFetch = globalThis.fetch;
 const realCaches = globalThis.caches;
 const realNow = Date.now;
 
 // The names releases really carry (0.5.x, and the data release's): every one of them counts.
 const NAMES = [
-  "MisterDownloadManager-0.5.3-setup.exe",
-  "MisterDownloadManager-0.5.3-portable.zip",
-  "MisterDownloadManager-0.5.3-x64.zip",
-  "MisterDownloadManager-0.5.3-macos-arm64-experimental.dmg",
-  "MisterDownloadManager-0.5.3-linux-x86_64.AppImage",
-  "MisterDownloadManager-0.5.3-linux-x86_64.deb",
-  "MisterDownloadManager-0.5.3-linux-x86_64.rpm",
-  "MisterDownloadManager-0.5.3-linux-x86_64.tar.gz",
-  "MisterDownloadManager-0.5.3-symbols-windows-x64.zip",
-  "MisterDownloadManager-0.5.3-symbols-linux-x86_64.zip",
-  "MisterDownloadManager-0.5.3-extension-chromium.zip",
-  "MisterDownloadManager-0.5.3-extension-firefox.xpi",
-  "MisterDownloadManager-0.5.3-chrome-web-store.zip",
-  "MisterDownloadManager-0.5.3-linux-x86_64.AppImage.zsync",
+  "VoltDownloadManager-0.5.3-setup.exe",
+  "VoltDownloadManager-0.5.3-portable.zip",
+  "VoltDownloadManager-0.5.3-x64.zip",
+  "VoltDownloadManager-0.5.3-macos-arm64-experimental.dmg",
+  "VoltDownloadManager-0.5.3-linux-x86_64.AppImage",
+  "VoltDownloadManager-0.5.3-linux-x86_64.deb",
+  "VoltDownloadManager-0.5.3-linux-x86_64.rpm",
+  "VoltDownloadManager-0.5.3-linux-x86_64.tar.gz",
+  "VoltDownloadManager-0.5.3-symbols-windows-x64.zip",
+  "VoltDownloadManager-0.5.3-symbols-linux-x86_64.zip",
+  "VoltDownloadManager-0.5.3-extension-chromium.zip",
+  "VoltDownloadManager-0.5.3-extension-firefox.xpi",
+  "VoltDownloadManager-0.5.3-chrome-web-store.zip",
+  "VoltDownloadManager-0.5.3-linux-x86_64.AppImage.zsync",
   "SHA256SUMS.txt",
   "SHA256SUMS.txt.sig",
   "flags.png",
@@ -36,7 +36,7 @@ const NAMES = [
 ];
 
 const cwsPage = (users) =>
-  `<html><script>AF_initDataCallback({key: 'ds:0', hash: '2', data:[["${CWS_ID}","https://lh3/x","Mister Download Manager",4.94,72,"https://lh3/y","Hands downloads",null,null,null,null,null,null,null,${users},"extra"]], sideChannel: {}});</script>` +
+  `<html><script>AF_initDataCallback({key: 'ds:0', hash: '2', data:[["${CWS_ID}","https://lh3/x","Volt Download Manager",4.94,72,"https://lh3/y","Hands downloads",null,null,null,null,null,null,null,${users},"extra"]], sideChannel: {}});</script>` +
   `<div>Tools</a>${Number(users).toLocaleString("en-US")} users</div></html>`;
 
 let answers; // url prefix -> () => Response
@@ -65,22 +65,22 @@ beforeEach(() => {
   };
   const releases = [
     { assets: [
-      { name: "MisterDownloadManager-0.5.3-setup.exe", download_count: 1000 },
-      { name: "MisterDownloadManager-0.5.3-linux-x86_64.deb", download_count: 20 },
-      { name: "MisterDownloadManager-0.5.3-extension-chromium.zip", download_count: 500 },
+      { name: "VoltDownloadManager-0.5.3-setup.exe", download_count: 1000 },
+      { name: "VoltDownloadManager-0.5.3-linux-x86_64.deb", download_count: 20 },
+      { name: "VoltDownloadManager-0.5.3-extension-chromium.zip", download_count: 500 },
       { name: "SHA256SUMS.txt", download_count: 300 },
     ] },
-    { assets: [{ name: "MisterDownloadManager-0.4.0-portable.zip", download_count: 5 }] },
+    { assets: [{ name: "VoltDownloadManager-0.4.0-portable.zip", download_count: 5 }] },
   ];
   answers = {
-    "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases?per_page=100&page=1": () => Response.json(releases),
-    "https://addons.mozilla.org/api/v5/addons/addon/mister-download-manager/": () => Response.json({ average_daily_users: 11286 }),
-    "https://chromewebstore.google.com/detail/mister-download-manager/": () => new Response(cwsPage(300000)),
+    "https://api.github.com/repos/mikailhossenimran/voltdownloadmanager/releases?per_page=100&page=1": () => Response.json(releases),
+    "https://addons.mozilla.org/api/v5/addons/addon/volt-download-manager/": () => Response.json({ average_daily_users: 11286 }),
+    "https://chromewebstore.google.com/detail/volt-download-manager/": () => new Response(cwsPage(300000)),
   };
   globalThis.fetch = async (url, init) => {
     const u = String(url);
     asked.push(u);
-    assert.equal(init.headers["User-Agent"], "misterdownloadmanager-stats");
+    assert.equal(init.headers["User-Agent"], "voltdownloadmanager-stats");
     assert.ok(init.signal, "every request has a timeout");
     const key = Object.keys(answers).find((k) => u.startsWith(k));
     if (!key) throw new Error(`unexpected fetch ${u}`);
@@ -121,10 +121,10 @@ describe("the live figures", () => {
   });
 
   it("reads GitHub's releases page after page", async () => {
-    const full = Array.from({ length: 100 }, () => ({ assets: [{ name: "MisterDownloadManager-0.1.0-setup.exe", download_count: 1 }] }));
-    answers["https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases?per_page=100&page=1"] = () => Response.json(full);
-    answers["https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases?per_page=100&page=2"] = () =>
-      Response.json([{ assets: [{ name: "MisterDownloadManager-0.0.1-x64.zip", download_count: 7 }] }]);
+    const full = Array.from({ length: 100 }, () => ({ assets: [{ name: "VoltDownloadManager-0.1.0-setup.exe", download_count: 1 }] }));
+    answers["https://api.github.com/repos/mikailhossenimran/voltdownloadmanager/releases?per_page=100&page=1"] = () => Response.json(full);
+    answers["https://api.github.com/repos/mikailhossenimran/voltdownloadmanager/releases?per_page=100&page=2"] = () =>
+      Response.json([{ assets: [{ name: "VoltDownloadManager-0.0.1-x64.zip", download_count: 7 }] }]);
     assert.equal((await (await call()).json()).downloads.value, 107);
     assert.equal(asked.filter((u) => u.includes("/releases?")).length, 2);
   });
@@ -141,7 +141,7 @@ describe("the live figures", () => {
     assert.equal(asked.length, 3);
 
     now += 2000;
-    answers["https://addons.mozilla.org/api/v5/addons/addon/mister-download-manager/"] = () => Response.json({ average_daily_users: 12000 });
+    answers["https://addons.mozilla.org/api/v5/addons/addon/volt-download-manager/"] = () => Response.json({ average_daily_users: 12000 });
     const stale = await (await call()).json();
     assert.equal(stale.firefox.value, 11286, "the stale answer at once");
     assert.equal(pending.length, 1, "read again in the background");
@@ -155,9 +155,9 @@ describe("the live figures", () => {
   it("keeps a source's last good figure, and the time it was read, when it can't be read", async () => {
     const first = await (await call()).json();
     now += (FRESH_S + 1) * 1000;
-    answers["https://chromewebstore.google.com/detail/mister-download-manager/"] = () => new Response("<html>a changed page</html>");
-    answers["https://addons.mozilla.org/api/v5/addons/addon/mister-download-manager/"] = () => new Response("busy", { status: 503 });
-    answers["https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases?per_page=100&page=1"] = () => {
+    answers["https://chromewebstore.google.com/detail/volt-download-manager/"] = () => new Response("<html>a changed page</html>");
+    answers["https://addons.mozilla.org/api/v5/addons/addon/volt-download-manager/"] = () => new Response("busy", { status: 503 });
+    answers["https://api.github.com/repos/mikailhossenimran/voltdownloadmanager/releases?per_page=100&page=1"] = () => {
       throw new TypeError("network");
     };
     await call();
@@ -172,14 +172,14 @@ describe("the live figures", () => {
   it("keeps the last good figure when a new one drops too far (someone else's number on a changed page)", async () => {
     await call();
     now += (FRESH_S + 1) * 1000;
-    answers["https://chromewebstore.google.com/detail/mister-download-manager/"] = () => new Response(cwsPage(1200));
+    answers["https://chromewebstore.google.com/detail/volt-download-manager/"] = () => new Response(cwsPage(1200));
     await call();
     await settle();
     assert.equal((await (await call()).json()).chrome.value, 300000);
   });
 
   it("says null for a figure never read, and never makes one up", async () => {
-    answers["https://chromewebstore.google.com/detail/mister-download-manager/"] = () => new Response("<html>consent</html>");
+    answers["https://chromewebstore.google.com/detail/volt-download-manager/"] = () => new Response("<html>consent</html>");
     const body = await (await call()).json();
     assert.deepEqual(body.chrome, { value: null, fetched: null });
     assert.equal(body.firefox.value, 11286);

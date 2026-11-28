@@ -12,8 +12,8 @@ use std::process::{Command, Stdio};
 /// Inode and birth time: a freed inode is soon given to another file, so the inode alone can
 /// name a file the person saved later. The device is left out on purpose: its number depends on
 /// the order disks were plugged in and changes across a reboot or a replug, which would make
-/// MDM's own files look like strangers. A filesystem that keeps no birth time gives no
-/// identity, and such files are never deleted by MDM; a start asks before writing to them.
+/// VDM's own files look like strangers. A filesystem that keeps no birth time gives no
+/// identity, and such files are never deleted by VDM; a start asks before writing to them.
 pub fn torrent_file_identity(file: &std::fs::File) -> std::io::Result<[u64; 5]> {
     use std::os::unix::fs::MetadataExt;
     let metadata = file.metadata()?;
@@ -33,10 +33,10 @@ pub fn torrent_file_identity(file: &std::fs::File) -> std::io::Result<[u64; 5]> 
     ])
 }
 
-/// The identity of the plain file or folder at `path` (the folders MDM made for a torrent are
+/// The identity of the plain file or folder at `path` (the folders VDM made for a torrent are
 /// recorded too). Anything else there (a pipe, a device, a link) has none and is not opened:
 /// opening a FIFO with nobody writing to it waits for ever, and the torrent would stay busy
-/// until MDM was restarted.
+/// until VDM was restarted.
 pub fn torrent_file_identity_at(path: &Path) -> std::io::Result<[u64; 5]> {
     use std::os::unix::fs::OpenOptionsExt;
     let kind = std::fs::symlink_metadata(path)?.file_type();
@@ -149,13 +149,13 @@ fn spawn(cmd: &mut Command) {
 fn startup_file() -> Option<PathBuf> {
     let home = PathBuf::from(std::env::var_os("HOME")?);
     if cfg!(target_os = "macos") {
-        Some(home.join("Library/LaunchAgents/io.github.anefzaoui.misterdownloadmanager.plist"))
+        Some(home.join("Library/LaunchAgents/io.github.mikailhossenimran.voltdownloadmanager.plist"))
     } else {
         let config = std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
             .filter(|p| p.is_absolute())
             .unwrap_or_else(|| home.join(".config"));
-        Some(config.join("autostart/misterdownloadmanager.desktop"))
+        Some(config.join("autostart/voltdownloadmanager.desktop"))
     }
 }
 
@@ -180,7 +180,7 @@ pub async fn terminated() {
 
 // ---- The session's end (Linux: logging out, shutting down; a `kill`; the display going away) ---
 
-/// Linux: why MDM's session ends, as the system says it (Windows: `win32::SessionEnd`; macOS's
+/// Linux: why VDM's session ends, as the system says it (Windows: `win32::SessionEnd`; macOS's
 /// logout quits the app through AppKit, which `App`'s drop saves, lib.rs).
 #[cfg(target_os = "linux")]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -188,9 +188,9 @@ pub enum SessionEnd {
     /// SIGTERM: logind ending the session's programs at logout or shutdown (systemd stops their
     /// scopes; SIGKILL follows 90 s later by default, sooner on some desktops), or a `kill`.
     Terminated,
-    /// SIGHUP: the terminal MDM was started from closed.
+    /// SIGHUP: the terminal VDM was started from closed.
     HungUp,
-    /// SIGINT: Ctrl+C in the terminal MDM was started from.
+    /// SIGINT: Ctrl+C in the terminal VDM was started from.
     Interrupted,
     /// The display went away: the X server's connection is lost (GNOME's X server ends at logout
     /// before logind's SIGTERM comes).
@@ -250,17 +250,17 @@ pub fn session_ending() -> Option<SessionEnd> {
     SessionEnd::of_code(END_ASKED.load(std::sync::atomic::Ordering::Acquire))
 }
 
-/// How long the window's thread has, once the end is asked for, before MDM ends without it: a
+/// How long the window's thread has, once the end is asked for, before VDM ends without it: a
 /// frame that never comes (the window's thread held up) must not hold the session's end until
 /// logind's SIGKILL. The end itself takes at most `App::end_session`'s 4 s and the log's 2 s.
 #[cfg(target_os = "linux")]
 const END_GRACE: std::time::Duration = std::time::Duration::from_secs(10);
 
-/// Linux: the session's end reaches MDM as a signal: logind's SIGTERM at logout and shutdown (and
+/// Linux: the session's end reaches VDM as a signal: logind's SIGTERM at logout and shutdown (and
 /// a `kill`), SIGHUP and SIGINT from the terminal it was started from. Each is run as Windows'
 /// session end is: `wake` brings the window's next frame, which saves as an Exit saves and ends
-/// MDM (lib.rs). A signal ignored when MDM started (`nohup`'s SIGHUP, a background job's SIGINT)
-/// stays ignored. Ctrl+C once more ends MDM at once, and so does a window that hasn't ended
+/// VDM (lib.rs). A signal ignored when VDM started (`nohup`'s SIGHUP, a background job's SIGINT)
+/// stays ignored. Ctrl+C once more ends VDM at once, and so does a window that hasn't ended
 /// within [`END_GRACE`]: then each download resumes from its last save, as before. Heard on
 /// `rt`, a signal handler itself only wakes it (tokio's).
 #[cfg(target_os = "linux")]
@@ -280,7 +280,7 @@ fn hear_signals(
     for why in SessionEnd::ALL {
         let Some(sig) = why.signal() else { continue };
         if ignored(sig) {
-            tracing::info!("{why:?}: its signal is ignored, as when MDM was started");
+            tracing::info!("{why:?}: its signal is ignored, as when VDM was started");
             continue;
         }
         let wake = wake.clone();
@@ -304,7 +304,7 @@ fn hear_signals(
 fn end_asked(why: SessionEnd, wake: &dyn Fn(), grace: Option<std::time::Duration>) {
     if !ask_end(why) {
         if again_ends_now(why) {
-            tracing::warn!("asked again to end ({why:?}): MDM ends now");
+            tracing::warn!("asked again to end ({why:?}): VDM ends now");
             end_now();
         }
         tracing::info!("asked again to end ({why:?}): the end is under way");
@@ -323,7 +323,7 @@ fn again_ends_now(why: SessionEnd) -> bool {
 }
 
 /// The end is asked of the window's thread: `wake` brings its next frame, which runs it; one
-/// that hasn't come within `grace` ends MDM without it.
+/// that hasn't come within `grace` ends VDM without it.
 #[cfg(target_os = "linux")]
 fn wait_for_the_window(wake: &dyn Fn(), grace: Option<std::time::Duration>) {
     wake();
@@ -332,7 +332,7 @@ fn wait_for_the_window(wake: &dyn Fn(), grace: Option<std::time::Duration>) {
         .name("session end".into())
         .spawn(move || {
             std::thread::sleep(grace);
-            tracing::warn!("the window didn't end within {grace:?}: MDM ends without it");
+            tracing::warn!("the window didn't end within {grace:?}: VDM ends without it");
             end_now();
         });
 }
@@ -352,16 +352,16 @@ pub fn exit_now(code: i32) -> ! {
     unsafe { libc::_exit(code) }
 }
 
-/// MDM ends at once, the list and the downloads as last saved: the session's end, not a crash.
+/// VDM ends at once, the list and the downloads as last saved: the session's end, not a crash.
 #[cfg(target_os = "linux")]
 fn end_now() -> ! {
     // yt-dlp and gallery-dl end with it (#1301).
-    mdm_tools::proc::end_all();
+    vdm_tools::proc::end_all();
     crate::crash::clean_exit();
     std::process::exit(1);
 }
 
-/// Whether the signal `sig` is ignored (SIG_IGN), as MDM was started.
+/// Whether the signal `sig` is ignored (SIG_IGN), as VDM was started.
 #[cfg(target_os = "linux")]
 #[allow(unsafe_code)]
 fn ignored(sig: libc::c_int) -> bool {
@@ -390,13 +390,13 @@ thread_local! {
 static XLIB_RETURNS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Linux, X11 (XWayland too): when the X server of `display` (eframe's creation context) goes
-/// away (GNOME's at logout, before logind's SIGTERM comes), MDM saves as an Exit does and ends:
+/// away (GNOME's at logout, before logind's SIGTERM comes), VDM saves as an Exit does and ends:
 /// `end` runs on the window's thread between two frames, or, when the display's end is found in
 /// the middle of one, the end waits for the next frame (`session_ending`), as a SIGTERM's does.
 /// Call it on the window's thread once the window is open. It is found two ways, whichever comes
 /// first: winit's own calls on the lost connection fail and panic on the window's thread
 /// (`inner_size`'s unwrap: crash.rs asks [`display_lost_panic`]); or Xlib sees it and calls its
-/// I/O error handler, whose default ends the program (`exit(1)`). Either way MDM ended unsaved,
+/// I/O error handler, whose default ends the program (`exit(1)`). Either way VDM ended unsaved,
 /// or with a crash report. Wayland's windows: winit's event loop ends on its own when the
 /// connection is lost, and eframe drops the app, which saves as an Exit does.
 #[cfg(target_os = "linux")]
@@ -469,7 +469,7 @@ unsafe extern "C" fn xlib_lost_display(_display: *mut std::ffi::c_void) -> libc:
         // An older Xlib ends the program once this returns: before it, as it is.
         tracing::warn!("in the middle of a frame: nothing more is saved");
         crate::crash::clean_exit();
-        mdm_crash::logs::flush(std::time::Duration::from_secs(1));
+        vdm_crash::logs::flush(std::time::Duration::from_secs(1));
         // SAFETY: ends the process, as Xlib's own handler would (with exit).
         unsafe { libc::_exit(1) }
     }
@@ -481,7 +481,7 @@ unsafe extern "C" fn xlib_lost_display(_display: *mut std::ffi::c_void) -> libc:
 extern "C" fn xlib_returns(_display: *mut std::ffi::c_void, _data: *mut std::ffi::c_void) {}
 
 /// Linux: whether a panic on `thread` is winit's on a lost display ([`on_display_lost`]): on the
-/// window's thread, with MDM's windows on X11 and its X server gone (a new connection to it is
+/// window's thread, with VDM's windows on X11 and its X server gone (a new connection to it is
 /// refused). Then it's the session's end, not a crash: [`display_lost`] instead of a report.
 #[cfg(target_os = "linux")]
 pub fn display_lost_panic(thread: &str) -> bool {
@@ -490,7 +490,7 @@ pub fn display_lost_panic(thread: &str) -> bool {
         && x11rb::rust_connection::RustConnection::connect(None).is_err()
 }
 
-/// The display went away. Between two frames: the end now ([`on_display_lost`]'s), and MDM ends
+/// The display went away. Between two frames: the end now ([`on_display_lost`]'s), and VDM ends
 /// at once, without the libraries' exit handlers, which would only touch the lost display again.
 /// In the middle of a frame (the app busy in it): the end is asked of the next frame, as a
 /// SIGTERM's is, and this returns; a panic of winit's then unwinds, which drops the app, and its
@@ -515,10 +515,10 @@ pub fn display_lost() {
     }
 }
 
-/// Whether MDM starts with the session: its startup entry is there, on, and starts this very
+/// Whether VDM starts with the session: its startup entry is there, on, and starts this very
 /// program (#1484). An entry turned off in the desktop's own startup settings (Cinnamon's,
 /// GNOME's, KDE's), one naming a program that is gone (a copy replaced by an upgrade while it
-/// ran, an AppImage moved) or another copy of MDM's isn't this one starting: Options says off,
+/// ran, an AppImage moved) or another copy of VDM's isn't this one starting: Options says off,
 /// and ticking it writes the entry for this program.
 pub fn run_at_startup() -> bool {
     let (Some(file), Some(exe)) = (startup_file(), program()) else {
@@ -547,7 +547,7 @@ enum StartupState {
     /// before an upgrade replaced it while it ran (`… (deleted)`), an AppImage since moved or
     /// deleted. Nothing starts.
     Stale,
-    /// Another copy of MDM that is still there (an AppImage elsewhere): not this one's to rewrite.
+    /// Another copy of VDM that is still there (an AppImage elsewhere): not this one's to rewrite.
     Other,
 }
 
@@ -574,7 +574,7 @@ fn startup_state(
     let this = resolve(&exe.to_string_lossy()).unwrap_or_else(|| exe.to_path_buf());
     if found != this {
         StartupState::Other
-    } else if text.contains(mdm_ipc::STARTUP) {
+    } else if text.contains(vdm_ipc::STARTUP) {
         StartupState::Ours
     } else {
         StartupState::Outdated
@@ -609,7 +609,7 @@ fn autostart_off(text: &str) -> bool {
 }
 
 /// What Linux adds to a running program's path once the file was replaced or removed (an
-/// upgrade by the package manager while MDM ran): `/proc/self/exe` then reads `<path> (deleted)`.
+/// upgrade by the package manager while VDM ran): `/proc/self/exe` then reads `<path> (deleted)`.
 const DELETED: &str = " (deleted)";
 
 /// A startup entry's program as the system finds it: an absolute path with its links followed,
@@ -627,12 +627,12 @@ fn resolve_program(program: &str) -> Option<PathBuf> {
         .find(|p| p.is_file())
         .and_then(|p| std::fs::canonicalize(p).ok())
 }
-/// The startup entry for the program `exe`: started with the session, MDM waits in the
+/// The startup entry for the program `exe`: started with the session, VDM waits in the
 /// notification area (`/startup`, #226). A LaunchAgent on macOS, an XDG autostart entry on
 /// Linux.
 fn startup_entry(exe: &Path, macos: bool) -> String {
     let exe = exe.display().to_string();
-    let arg = mdm_ipc::STARTUP;
+    let arg = vdm_ipc::STARTUP;
     if macos {
         let exe = exe
             .replace('&', "&amp;")
@@ -643,7 +643,7 @@ fn startup_entry(exe: &Path, macos: bool) -> String {
              <!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \
              \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n\
              <plist version=\"1.0\">\n<dict>\n\
-             \x20 <key>Label</key><string>io.github.anefzaoui.misterdownloadmanager</string>\n\
+             \x20 <key>Label</key><string>io.github.mikailhossenimran.voltdownloadmanager</string>\n\
              \x20 <key>ProgramArguments</key><array><string>{exe}</string>\
              <string>{arg}</string></array>\n\
              \x20 <key>RunAtLoad</key><true/>\n\
@@ -659,8 +659,8 @@ fn startup_entry(exe: &Path, macos: bool) -> String {
             })
             .collect();
         format!(
-            "[Desktop Entry]\nType=Application\nName=Mister Download Manager\n\
-             Exec=\"{quoted}\" {arg}\nIcon=misterdownloadmanager\nTerminal=false\n\
+            "[Desktop Entry]\nType=Application\nName=Volt Download Manager\n\
+             Exec=\"{quoted}\" {arg}\nIcon=voltdownloadmanager\nTerminal=false\n\
              X-GNOME-Autostart-enabled=true\n"
         )
     }
@@ -739,21 +739,21 @@ pub fn update_run_at_startup() {
     }
 }
 /// The browsers' helper program (crates/nmhost), beside this one.
-const HOST: &str = "misterdownloadmanager-nmhost";
+const HOST: &str = "voltdownloadmanager-nmhost";
 /// The manifest it writes in each browser's folder.
-const MANIFEST: &str = "com.misterdownloadmanager.host.json";
+const MANIFEST: &str = "com.voltdownloadmanager.host.json";
 /// How long the helper's `--repair` has at a start (it writes a few small files).
 const REGISTER_LIMIT: std::time::Duration = std::time::Duration::from_secs(20);
 
 /// Browser integration: the host's manifests in every installed browser's folder. There is no
 /// installer step on Linux and macOS, so this runs at each start, on a thread of its own: a
 /// moved app, a browser installed since, or a helper copy that went missing is repaired. A
-/// manifest that works naming another copy of MDM is left alone (the helper's `--repair`, #818):
+/// manifest that works naming another copy of VDM is left alone (the helper's `--repair`, #818):
 /// Set it up takes it.
 ///
 /// From an AppImage, whose programs sit in a mount that is gone once it quits, the host is first
 /// copied to the data folder with the AppImage's path beside it (`app-path`: the host starts
-/// that when MDM isn't running), and registered from there (#253).
+/// that when VDM isn't running), and registered from there (#253).
 pub fn register_browsers() {
     let started = std::thread::Builder::new()
         .name("register-browsers".into())
@@ -783,7 +783,7 @@ fn host_program() -> Result<PathBuf, String> {
             Err(format!("{}: not found", host.display()))
         };
     };
-    let data = mdm_ipc::data_dir().ok_or("no data folder to copy the helper to")?;
+    let data = vdm_ipc::data_dir().ok_or("no data folder to copy the helper to")?;
     install_host_copy(&host, &data.join("browser-host"), Path::new(&image))
 }
 
@@ -841,7 +841,7 @@ fn runs(path: &Path) -> bool {
 }
 
 /// Where browser integration stands (Options → General → Test browser integration): the
-/// manifests in the folders the browsers here read (mdm_ipc::browsers), for this user, or for
+/// manifests in the folders the browsers here read (vdm_ipc::browsers), for this user, or for
 /// everyone when no browser is there for this user, and the helper each names. A browser that
 /// reads the package's manifest for everyone naming this helper (#266) needs none of its own.
 pub fn host_registration() -> crate::extension::Registration {
@@ -852,10 +852,10 @@ pub fn host_registration() -> crate::extension::Registration {
         .unwrap_or_else(|| home.join(".config"));
     let mac = cfg!(target_os = "macos");
     let host = registered_host();
-    let user = mdm_ipc::browsers::host_dirs(&home, &config, mac, false, host.as_deref());
+    let user = vdm_ipc::browsers::host_dirs(&home, &config, mac, false, host.as_deref());
     if user.is_empty() {
         registration_in(
-            mdm_ipc::browsers::host_dirs(&home, &config, mac, true, None),
+            vdm_ipc::browsers::host_dirs(&home, &config, mac, true, None),
             true,
         )
     } else {
@@ -867,14 +867,14 @@ pub fn host_registration() -> crate::extension::Registration {
 /// from an AppImage its copy in the data folder.
 fn registered_host() -> Option<PathBuf> {
     if std::env::var_os("APPIMAGE").is_some_and(|i| !i.is_empty()) {
-        return mdm_ipc::data_dir().map(|d| d.join("browser-host").join(HOST));
+        return vdm_ipc::data_dir().map(|d| d.join("browser-host").join(HOST));
     }
     std::env::current_exe().ok().map(|e| e.with_file_name(HOST))
 }
 
 /// `host_registration` for the host folders `dirs`, everyone's (`all_users`) or one user's.
 fn registration_in(
-    dirs: Vec<(PathBuf, mdm_ipc::browsers::Family)>,
+    dirs: Vec<(PathBuf, vdm_ipc::browsers::Family)>,
     all_users: bool,
 ) -> crate::extension::Registration {
     registration_with(dirs, all_users, &|dir| {
@@ -882,9 +882,9 @@ fn registration_in(
     })
 }
 
-/// macOS refused to let MDM into the browser folder `dir` (#1218): its manifest, or the folder
+/// macOS refused to let VDM into the browser folder `dir` (#1218): its manifest, or the folder
 /// itself, can't be read, "Operation not permitted" (EPERM). macOS's protection of other apps'
-/// data says so; a folder that is simply not there, or not MDM's to read, says other errors.
+/// data says so; a folder that is simply not there, or not VDM's to read, says other errors.
 fn refused(dir: &Path) -> bool {
     let eperm = |e: std::io::Error| e.raw_os_error() == Some(libc::EPERM);
     std::fs::File::open(dir.join(MANIFEST))
@@ -896,7 +896,7 @@ fn refused(dir: &Path) -> bool {
 /// `registration_in`, with `refuses` telling a folder whose manifest is missing because the
 /// system refused it.
 fn registration_with(
-    dirs: Vec<(PathBuf, mdm_ipc::browsers::Family)>,
+    dirs: Vec<(PathBuf, vdm_ipc::browsers::Family)>,
     all_users: bool,
     refuses: &dyn Fn(&Path) -> bool,
 ) -> crate::extension::Registration {
@@ -908,10 +908,10 @@ fn registration_with(
     // that runs. Everyone's folders: one that works is enough.
     let (mut ready, mut missing, mut broken, mut refused) = (0, 0, None, None);
     for (dir, _) in dirs {
-        match mdm_ipc::browsers::Holder::of(&dir.join(MANIFEST)) {
-            mdm_ipc::browsers::Holder::Alive(_) => ready += 1,
-            mdm_ipc::browsers::Holder::ProgramGone(p) => broken = broken.or(Some(p)),
-            mdm_ipc::browsers::Holder::ManifestGone(_) => {
+        match vdm_ipc::browsers::Holder::of(&dir.join(MANIFEST)) {
+            vdm_ipc::browsers::Holder::Alive(_) => ready += 1,
+            vdm_ipc::browsers::Holder::ProgramGone(p) => broken = broken.or(Some(p)),
+            vdm_ipc::browsers::Holder::ManifestGone(_) => {
                 missing += 1;
                 if refused.is_none() && refuses(&dir) {
                     refused = Some(dir);
@@ -983,12 +983,12 @@ fn printed_within(cmd: &mut Command, secs: u64) -> Option<String> {
 /// The default browser (#668): the desktop's choice for web links (`xdg-settings`, else
 /// `mimeapps.list`), the program its `.desktop` file runs, and that program's version (Firefox's
 /// `application.ini` beside it, else its `--version`, on this thread, bounded in time). None when
-/// it isn't a browser MDM knows (MDM then speaks as Chrome).
+/// it isn't a browser VDM knows (VDM then speaks as Chrome).
 #[cfg(target_os = "linux")]
-pub fn default_browser() -> Option<mdm_engine::agent::Found> {
+pub fn default_browser() -> Option<vdm_engine::agent::Found> {
     use crate::defaultbrowser::{exec_program, mimeapps_https, version_in};
     use crate::xdgicons::{Dirs, ini_value};
-    use mdm_engine::agent::{Browser, Found};
+    use vdm_engine::agent::{Browser, Found};
     let var = |n: &str| std::env::var(n).ok().filter(|v| !v.is_empty());
     let home = var("HOME");
     let desktop = printed_within(
@@ -1036,7 +1036,7 @@ pub fn default_browser() -> Option<mdm_engine::agent::Found> {
     let browser = Browser::named(&desktop).or_else(|| base.as_deref().and_then(Browser::named))?;
     let firefox = matches!(browser, Browser::Firefox | Browser::FirefoxFork);
     // A Flatpak's launcher would start its sandbox, and its files are inside it: its version
-    // stays unknown (MDM's estimate of today's).
+    // stays unknown (VDM's estimate of today's).
     let program = program.filter(|_| base.as_deref() != Some("flatpak"));
     let install = program
         .as_deref()
@@ -1094,11 +1094,11 @@ fn firefox_install(program: &str, plain: bool) -> Option<PathBuf> {
 }
 
 /// The default browser (#668): the app macOS opens https links with (LaunchServices' handlers;
-/// none set is Safari), and its version (its Info.plist's). None when it isn't a browser MDM
-/// knows (MDM then speaks as Chrome).
+/// none set is Safari), and its version (its Info.plist's). None when it isn't a browser VDM
+/// knows (VDM then speaks as Chrome).
 #[cfg(target_os = "macos")]
-pub fn default_browser() -> Option<mdm_engine::agent::Found> {
-    use mdm_engine::agent::{Browser, Found};
+pub fn default_browser() -> Option<vdm_engine::agent::Found> {
+    use vdm_engine::agent::{Browser, Found};
     let handlers = printed_within(
         Command::new("defaults").args([
             "read",
@@ -1203,7 +1203,7 @@ pub fn show_in_folder(path: &Path) {
     });
 }
 
-/// Torrent settings → open magnet links and .torrent files with Mister Download Manager: Linux
+/// Torrent settings → open magnet links and .torrent files with Volt Download Manager: Linux
 /// records it with xdg-mime for the desktop entry the packages install, macOS with Launch
 /// Services for the app (`open_events::make_default`, #698). Turning it off leaves the choice to
 /// the desktop's settings (macOS: Finder's Get Info → Open with).
@@ -1216,13 +1216,13 @@ pub fn set_torrent_handlers(on: bool) {
     #[cfg(not(target_os = "macos"))]
     spawn(Command::new("xdg-mime").args([
         "default",
-        "misterdownloadmanager.desktop",
+        "voltdownloadmanager.desktop",
         "x-scheme-handler/magnet",
         "application/x-bittorrent",
     ]));
 }
 
-/// `win32::torrent_handler_is_ours`: is MDM what the desktop opens .torrent files with? Linux:
+/// `win32::torrent_handler_is_ours`: is VDM what the desktop opens .torrent files with? Linux:
 /// xdg-mime's default app for them is the packages' desktop entry; macOS: Launch Services'
 /// default for the type is this app (`open_events::is_default`). Asked once, to settle Torrent
 /// settings' switch (#1058).
@@ -1235,7 +1235,7 @@ pub fn torrent_handler_is_ours() -> bool {
         .stdin(Stdio::null())
         .stderr(Stdio::null())
         .output()
-        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "misterdownloadmanager.desktop")
+        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "voltdownloadmanager.desktop")
 }
 
 /// `win32::assistive_technology_listening`: Linux's AT-SPI adapter answers a screen reader with
@@ -1974,7 +1974,7 @@ const WAYLAND_LIBS: &[WindowLib] = &[
     },
 ];
 
-/// Linux: the display system MDM's windows use, decided once (`window_system`), and what the
+/// Linux: the display system VDM's windows use, decided once (`window_system`), and what the
 /// system lacks for it.
 #[cfg(target_os = "linux")]
 #[derive(Debug, Default, PartialEq, Eq)]
@@ -1982,9 +1982,9 @@ pub struct WindowSystem {
     /// Wayland's windows, not X11's (or XWayland's).
     pub wayland: bool,
     /// X11's windows in a Wayland session (XWayland): chosen there (winit is told so), or the only
-    /// display MDM was given, whose server is XWayland (`on_xwayland_server`).
+    /// display VDM was given, whose server is XWayland (`on_xwayland_server`).
     x11_over_wayland: bool,
-    /// X11 was MDM's choice, but these are missing: Wayland's windows instead.
+    /// X11 was VDM's choice, but these are missing: Wayland's windows instead.
     pub x11_missing: Vec<&'static WindowLib>,
     /// The chosen system lacks these: no window can open (#265).
     pub missing: Vec<&'static WindowLib>,
@@ -1994,9 +1994,9 @@ pub struct WindowSystem {
     pub why: &'static str,
 }
 
-/// Who chose the window system for this start, strongest first (#624): `MDM_WAYLAND=1` or `0`,
-/// else View → Window system (saved, so every way MDM starts agrees: its menu entry, the
-/// browser's helper, the session's autostart), else MDM itself (`Pick::Auto`).
+/// Who chose the window system for this start, strongest first (#624): `VDM_WAYLAND=1` or `0`,
+/// else View → Window system (saved, so every way VDM starts agrees: its menu entry, the
+/// browser's helper, the session's autostart), else VDM itself (`Pick::Auto`).
 #[cfg(target_os = "linux")]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Pick {
@@ -2007,15 +2007,15 @@ pub enum Pick {
 
 #[cfg(target_os = "linux")]
 impl Pick {
-    /// From `MDM_WAYLAND`'s value and the saved choice.
+    /// From `VDM_WAYLAND`'s value and the saved choice.
     pub fn of(
         env: Option<&std::ffi::OsStr>,
         saved: Option<crate::settings::WindowSystemPick>,
     ) -> Pick {
         use crate::settings::WindowSystemPick as Saved;
         match env.and_then(|v| v.to_str()).map(str::trim) {
-            Some("1") => return Pick::Wayland("MDM_WAYLAND=1"),
-            Some("0") => return Pick::X11("MDM_WAYLAND=0"),
+            Some("1") => return Pick::Wayland("VDM_WAYLAND=1"),
+            Some("0") => return Pick::X11("VDM_WAYLAND=0"),
             _ => {}
         }
         match saved {
@@ -2026,7 +2026,7 @@ impl Pick {
     }
 }
 
-/// How X11's windows would look in this Wayland session, for MDM's own choice (#624).
+/// How X11's windows would look in this Wayland session, for VDM's own choice (#624).
 #[cfg(target_os = "linux")]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum X11Fit {
@@ -2040,10 +2040,10 @@ pub enum X11Fit {
     Scaled,
 }
 
-/// The windows' system. In a Wayland session that runs XWayland too, `pick` decides; MDM's own
+/// The windows' system. In a Wayland session that runs XWayland too, `pick` decides; VDM's own
 /// choice (`Pick::Auto`) is X11 unless X11's windows would be scaled (`x11_fit`, #624):
 ///
-/// - X11 (XWayland) lets MDM place its menus and drop lists, windows of their own, under what
+/// - X11 (XWayland) lets VDM place its menus and drop lists, windows of their own, under what
 ///   was clicked (#50; override-redirect: exactly there on tiling compositors too, #267), and
 ///   hide its window in the notification area. Wayland lets no program place or hide its
 ///   windows, and winit 0.30 has no popup windows (xdg_popup) there: a menu opens where the
@@ -2140,7 +2140,7 @@ pub fn set_window_system_pick(saved: Option<crate::settings::WindowSystemPick>) 
     let _ = SAVED_PICK.set(saved);
 }
 
-/// Linux: the display system MDM's windows use (see `choose_window_system`), decided at the
+/// Linux: the display system VDM's windows use (see `choose_window_system`), decided at the
 /// first question, and said in the log.
 #[cfg(target_os = "linux")]
 pub fn window_system() -> &'static WindowSystem {
@@ -2151,7 +2151,7 @@ pub fn window_system() -> &'static WindowSystem {
             tracing::warn!("windows: chosen before the settings were read (View → Window system)");
         }
         let pick = Pick::of(
-            std::env::var_os("MDM_WAYLAND").as_deref(),
+            std::env::var_os("VDM_WAYLAND").as_deref(),
             SAVED_PICK.get().copied().flatten(),
         );
         let ws = on_xwayland_server(
@@ -2177,7 +2177,7 @@ pub fn window_system() -> &'static WindowSystem {
 /// How X11's windows would look here (#624): looked after by the desktop (a settings daemon owns
 /// XSETTINGS on the X server, or the desktop is one that starts one with XWayland,
 /// `desktop_looks_after_x11`), else scaled when a Wayland screen has a scale above 1
-/// (`wayland_scaled`; unknown: as at scale 1, MDM's choice until now).
+/// (`wayland_scaled`; unknown: as at scale 1, VDM's choice until now).
 #[cfg(target_os = "linux")]
 fn x11_fit() -> X11Fit {
     let desktop = std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default();
@@ -2312,13 +2312,13 @@ pub fn event_loop_hook() -> Option<eframe::EventLoopBuilderHook> {
     }
 }
 
-/// Linux: MDM's windows are Wayland's (not X11's or XWayland's), as `window_system` decided.
+/// Linux: VDM's windows are Wayland's (not X11's or XWayland's), as `window_system` decided.
 #[cfg(target_os = "linux")]
 pub fn on_wayland() -> bool {
     window_system().wayland
 }
 
-/// Linux: MDM's windows are X11's in a Wayland session (XWayland), its default there.
+/// Linux: VDM's windows are X11's in a Wayland session (XWayland), its default there.
 #[cfg(target_os = "linux")]
 pub fn on_xwayland() -> bool {
     window_system().x11_over_wayland
@@ -2347,7 +2347,7 @@ pub fn set_main_window(cc: &eframe::CreationContext<'_>) {
 /// already unmapped it, and keeps it, minimized, in its list (XFCE's window buttons showed it
 /// beside the tray icon). ICCCM (4.1.4) asks for both to withdraw a window: the unmap, and a
 /// synthetic UnmapNotify sent to the root window, which Xlib's XWithdrawWindow does and winit
-/// doesn't. Both here, on a connection of MDM's own, in that order; winit's own unmap after them
+/// doesn't. Both here, on a connection of VDM's own, in that order; winit's own unmap after them
 /// finds the window unmapped already, and showing it maps it again, as a new window.
 #[cfg(target_os = "linux")]
 pub fn withdraw_main_window() {
@@ -2386,7 +2386,7 @@ fn withdraw(window: u32) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-/// Linux, X11 and XWayland: MDM's window titled `title` made a dialog of the main window
+/// Linux, X11 and XWayland: VDM's window titled `title` made a dialog of the main window
 /// (`dialogs::window_of_main`, #1839): its WM_TRANSIENT_FOR the main window and its type a
 /// dialog's (EWMH), so the window manager keeps it over the main window, centred on it, and out
 /// of the taskbar and the window switcher, as Windows does with the windows the main window owns.
@@ -2432,7 +2432,7 @@ impl<E: std::error::Error> From<E> for Transient {
     }
 }
 
-/// [`belong_to_main`]'s work, on a connection of MDM's own: this process's top-level window
+/// [`belong_to_main`]'s work, on a connection of VDM's own: this process's top-level window
 /// named `title` (the root window's child while the window manager hasn't framed it yet, in its
 /// list of windows, `_NET_CLIENT_LIST`, once it has), made the transient of `main`. The window's
 /// id once done; None when there is no such window yet.
@@ -2505,13 +2505,13 @@ fn make_transient(main: u32, title: &str) -> Result<Option<u32>, Transient> {
     Ok(None)
 }
 
-/// Linux, XWayland only: a window of MDM's was clicked while it hasn't the keyboard (winit
+/// Linux, XWayland only: a window of VDM's was clicked while it hasn't the keyboard (winit
 /// saw it lose the X input focus, or never get it), so the X server's input focus goes to it:
-/// to the window under the pointer, when it is MDM's and the focus is elsewhere. A window manager
+/// to the window under the pointer, when it is VDM's and the focus is elsewhere. A window manager
 /// gives a clicked window the focus; Hyprland's (0.56) can leave the focus with another X11
 /// window than the one it shows active, and never sets it again since it takes that one for
 /// focused already: after another X11 program's window took the focus itself (Hyprland's revert
-/// then does nothing), or after MDM's main window was hidden in the notification area and shown
+/// then does nothing), or after VDM's main window was hidden in the notification area and shown
 /// again (the focus went with the window, and came back to none). Clicks kept working, keys went
 /// elsewhere: File Properties' boxes took the caret, but no typing and no Ctrl+V. Keys reach
 /// an X11 window only while the compositor gives XWayland the keyboard, so this never takes it
@@ -2539,7 +2539,7 @@ fn takes_keyboard_on_click(ws: &WindowSystem) -> bool {
     ws.x11_over_wayland && !ws.wayland
 }
 
-/// [`take_keyboard_on_click`]'s work, on a connection of MDM's own: the X input focus to this
+/// [`take_keyboard_on_click`]'s work, on a connection of VDM's own: the X input focus to this
 /// process's window under the pointer, unless it has it. Some(window) when it was given.
 #[cfg(target_os = "linux")]
 fn keyboard_to_window_under_pointer() -> Result<Option<u32>, Box<dyn std::error::Error>> {
@@ -2591,14 +2591,14 @@ pub fn gl_vendor(gl: &eframe::glow::Context) -> String {
     unsafe { gl.get_parameter_string(glow::VENDOR) }
 }
 
-/// Linux, X11 and XWayland (MDM's default): a menu's window as X11 menus are (GTK's, Qt's).
+/// Linux, X11 and XWayland (VDM's default): a menu's window as X11 menus are (GTK's, Qt's).
 /// Override-redirect: no window manager manages it, so it opens exactly where it's placed (a
 /// tiling compositor, sway, centred a managed one, #267), and compositors treat it as a menu:
 /// Hyprland gives it no border and doesn't slide or pop it in as it does a new window (it only
 /// fades it, as any X11 menu), where a managed one came down from the top of the screen (#277).
 /// Its type says which menu it is (`menu_window_type`), for the compositors that style each.
 /// Never activated either way: the main window keeps the keyboard, and the menu's keys reach it
-/// (chrome::popup). Native Wayland (`MDM_WAYLAND=1`) ignores both: winit 0.30 has no popup
+/// (chrome::popup). Native Wayland (`VDM_WAYLAND=1`) ignores both: winit 0.30 has no popup
 /// windows (xdg_popup) there, so a menu is a window the compositor places and animates as any.
 #[cfg(target_os = "linux")]
 pub fn menu_window(
@@ -2651,7 +2651,7 @@ fn installer(os_release: &str) -> Option<(usize, &'static str)> {
 }
 
 /// The command that installs `libs` on the distribution /etc/os-release (`os_release`) names;
-/// None for one MDM doesn't know.
+/// None for one VDM doesn't know.
 #[cfg(target_os = "linux")]
 fn install_command(libs: &[&WindowLib], os_release: &str) -> Option<String> {
     let (family, command) = installer(os_release)?;
@@ -2673,11 +2673,11 @@ pub fn missing_text(libs: &[&WindowLib], opening: bool) -> String {
     let names = ltr(&names.join(", "));
     let what = if opening {
         // i18n: Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-        t("Mister Download Manager can't open its window: this system lacks {libraries}.")
+        t("Volt Download Manager can't open its window: this system lacks {libraries}.")
     } else {
         // i18n: Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
         t(
-            "Mister Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.",
+            "Volt Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.",
         )
     };
     let what = fmt(what, &[("libraries", &names)]);
@@ -2688,19 +2688,19 @@ pub fn missing_text(libs: &[&WindowLib], opening: bool) -> String {
             t("To install what's missing: {command}"),
             &[("command", &ltr(&command))],
         ),
-        // i18n: Linux, after a missing library's name, on a distribution MDM doesn't know
+        // i18n: Linux, after a missing library's name, on a distribution VDM doesn't know
         None => t("Install what's missing from your distribution's packages.").to_owned(),
     };
     format!("{what}\n{how}")
 }
 
 /// Says `text` on the terminal, in the log and, when a display is there, in a message box
-/// (zenity or kdialog, the first there): MDM's own window can't open.
+/// (zenity or kdialog, the first there): VDM's own window can't open.
 #[cfg(target_os = "linux")]
 pub fn tell_window_failed(text: &str) {
     eprintln!("{text}");
     tracing::error!("{text}");
-    let title = "Mister Download Manager";
+    let title = "Volt Download Manager";
     // A program of the desktop's draws it: without isolates (#919).
     let text = &crate::i18n::os_text(text);
     let boxes: [(&str, Vec<&str>); 2] = [
@@ -2724,7 +2724,7 @@ pub fn tell_window_failed(text: &str) {
     }
 }
 
-/// Linux: a tray host is there to show MDM's icon (a StatusNotifierWatcher on the session bus:
+/// Linux: a tray host is there to show VDM's icon (a StatusNotifierWatcher on the session bus:
 /// KDE, waybar's tray, GNOME's AppIndicator extension), #59. Without one (MangoWC, plain
 /// window managers), closing the window would hide it where nothing can bring it back.
 ///
@@ -2854,10 +2854,10 @@ pub fn on_a_screen(_x: i32, _y: i32) -> bool {
 
 // ---- Dock progress (sysprogress.rs, #1777) ----------------------------------------------------
 
-/// `win32::taskbar_progress` on Linux and macOS: the running downloads' progress on MDM's icon
+/// `win32::taskbar_progress` on Linux and macOS: the running downloads' progress on VDM's icon
 /// in the dock, cleared with `None`. Linux docks that read the launcher interface show it (Ubuntu
 /// Dock and Dash to Dock, KDE Plasma's task manager, Latte, Plank); others show nothing, as
-/// before. macOS draws it on MDM's Dock icon. Called every tick; only changes reach the system.
+/// before. macOS draws it on VDM's Dock icon. Called every tick; only changes reach the system.
 pub fn dock_progress(progress: Option<f64>) {
     thread_local! {
         static SHOWN: std::cell::RefCell<crate::sysprogress::Shown> =
@@ -2873,10 +2873,10 @@ fn show_dock_progress(_value: Option<u32>) -> bool {
 }
 
 /// Linux: Unity's launcher interface (`com.canonical.Unity.LauncherEntry`), which the docks
-/// read: an `Update` signal naming MDM's desktop entry, with `progress` (0 to 1) and
+/// read: an `Update` signal naming VDM's desktop entry, with `progress` (0 to 1) and
 /// `progress-visible`. Sent from a thread of its own, since a stalled bus must not hold up the
 /// window; it sends only the latest value, and sends a shown one again every few seconds for a
-/// dock that started (or restarted) after it. When MDM ends, its bus name goes away and the docks
+/// dock that started (or restarted) after it. When VDM ends, its bus name goes away and the docks
 /// drop its progress themselves.
 #[cfg(target_os = "linux")]
 fn show_dock_progress(value: Option<u32>) -> bool {
@@ -2926,7 +2926,7 @@ fn launcher_entry_loop(rx: &std::sync::mpsc::Receiver<Option<u32>>) -> zbus::Res
         .collect();
         conn.emit_signal(
             None::<&str>,
-            "/com/canonical/unity/launcherentry/misterdownloadmanager",
+            "/com/canonical/unity/launcherentry/voltdownloadmanager",
             "com.canonical.Unity.LauncherEntry",
             "Update",
             &(uri.as_str(), properties),
@@ -2935,7 +2935,7 @@ fn launcher_entry_loop(rx: &std::sync::mpsc::Receiver<Option<u32>>) -> zbus::Res
     }
 }
 
-/// The desktop entry the docks know MDM by: `misterdownloadmanager.desktop`, the one the packages
+/// The desktop entry the docks know VDM by: `voltdownloadmanager.desktop`, the one the packages
 /// install (tools/installer/build-linux.sh), unless the launcher that started this very process
 /// named another (GLib's launchers, GNOME's among them, say which entry they started: an AppImage
 /// manager's renamed copy, for one). Only for this process: a terminal opened from the dock passes
@@ -2961,7 +2961,7 @@ fn launched_entry(file: Option<&std::ffi::OsStr>, pid: Option<&str>, ours: u32) 
     (name.len() > ".desktop".len() && name.ends_with(".desktop")).then(|| name.to_owned())
 }
 
-/// macOS: MDM's Dock icon with a bar along its bottom (the tile's content view, drawn by
+/// macOS: VDM's Dock icon with a bar along its bottom (the tile's content view, drawn by
 /// `display`); `None` gives the tile back its plain icon. AppKit on the main thread only, as
 /// [`ns_app`] says: elsewhere there is nothing to draw.
 #[cfg(target_os = "macos")]
@@ -3192,7 +3192,7 @@ fn ns_image_rgba(image: &objc2_app_kit::NSImage, side: usize) -> Option<Vec<u8>>
 /// `win32::thumbnail` on macOS: Finder's icon for the file itself (NSWorkspace `iconForFile`: a
 /// program's own, a folder's custom one), drawn at `px` pixels, marked as an icon. Not Quick
 /// Look's picture of the file's content: that is QuickLookThumbnailing's QLThumbnailGenerator,
-/// which answers later through a completion block, a framework MDM's macOS code doesn't bind
+/// which answers later through a completion block, a framework VDM's macOS code doesn't bind
 /// (it would bring objc2's QuickLookThumbnailing and block2 bindings), with no Mac at hand to
 /// try it on. The pane shows the file's icon there instead.
 #[cfg(target_os = "macos")]
@@ -3216,7 +3216,7 @@ pub fn thumbnail(path: &Path, px: u32) -> Option<crate::preview::Picture> {
 
 /// `win32::thumbnail` on Linux: the picture the desktop's file manager made of the file (the
 /// freedesktop thumbnail cache, GNOME's and KDE's), else one made here: a photo decoded and
-/// scaled down, a video's frame through the ffmpeg MDM uses for videos. None: the type's icon.
+/// scaled down, a video's frame through the ffmpeg VDM uses for videos. None: the type's icon.
 #[cfg(target_os = "linux")]
 pub fn thumbnail(path: &Path, px: u32) -> Option<crate::preview::Picture> {
     cached_thumbnail(path, px)
@@ -3307,7 +3307,7 @@ fn decoded_picture(path: &Path, px: u32) -> Option<crate::preview::Picture> {
 }
 
 /// A video's frame a few seconds in (its first when it is shorter), made by ffmpeg (the person's
-/// own, MDM's or the system's, as videos use) as a PNG on its output, `px` on its longer side.
+/// own, VDM's or the system's, as videos use) as a PNG on its output, `px` on its longer side.
 #[cfg(target_os = "linux")]
 fn video_frame(path: &Path, px: u32) -> Option<crate::preview::Picture> {
     let ext = path.extension()?.to_str()?.to_ascii_lowercase();
@@ -3329,9 +3329,9 @@ fn video_frame(path: &Path, px: u32) -> Option<crate::preview::Picture> {
     ) {
         return None;
     }
-    let ffmpeg = mdm_tools::tools_dir()
+    let ffmpeg = vdm_tools::tools_dir()
         .as_deref()
-        .and_then(mdm_tools::ffmpeg::installed)?;
+        .and_then(vdm_tools::ffmpeg::installed)?;
     let scale = format!("scale={px}:{px}:force_original_aspect_ratio=decrease");
     ["3", "0"].iter().find_map(|at| {
         let mut cmd = Command::new(&ffmpeg.exe);
@@ -3370,14 +3370,14 @@ fn rgba_picture(img: image::RgbaImage) -> Option<crate::preview::Picture> {
 }
 
 /// macOS hands an app what it should open (a .torrent double-clicked in Finder or dropped on
-/// MDM's icon in the Dock, a magnet link clicked in a browser) as Apple events, not on its
-/// command line, also to an MDM already running (#698). These receive them and send each one
+/// VDM's icon in the Dock, a magnet link clicked in a browser) as Apple events, not on its
+/// command line, also to an VDM already running (#698). These receive them and send each one
 /// down the command channel, as a .torrent or magnet link on Windows' or Linux's command line
-/// goes (`mdm_ipc::parse_args`): Add torrent opens for it. The app's Info.plist
-/// (tools/installer/build-macos.sh) tells macOS that MDM opens them.
+/// goes (`vdm_ipc::parse_args`): Add torrent opens for it. The app's Info.plist
+/// (tools/installer/build-macos.sh) tells macOS that VDM opens them.
 ///
-/// The same goes for MDM opened again while it runs (#1125): a click on its icon in the Dock,
-/// or MDM.app opened from Finder, Launchpad or Spotlight. macOS starts no second copy for that:
+/// The same goes for VDM opened again while it runs (#1125): a click on its icon in the Dock,
+/// or VDM.app opened from Finder, Launchpad or Spotlight. macOS starts no second copy for that:
 /// it sends the running one a reopen event, which brings the main window back as a second start
 /// does on Windows and Linux. So a window closed into the Dock always has its way back.
 #[cfg(target_os = "macos")]
@@ -3405,11 +3405,11 @@ pub mod open_events {
     /// kAEReopenApplication: the app opened again while it runs (its icon in the Dock clicked).
     const REOPEN: u32 = u32::from_be_bytes(*b"rapp");
 
-    /// Whether MDM receives the reopen event (its handler is installed as the app starts).
+    /// Whether VDM receives the reopen event (its handler is installed as the app starts).
     static REOPENS: AtomicBool = AtomicBool::new(false);
 
     pub struct Ivars {
-        tx: Sender<mdm_ipc::Incoming>,
+        tx: Sender<vdm_ipc::Incoming>,
         wake: Arc<dyn Fn() + Send + Sync>,
     }
 
@@ -3429,7 +3429,7 @@ pub mod open_events {
             fn will_finish_launching(&self, _note: &NSNotification) {
                 let manager = NSAppleEventManager::sharedAppleEventManager();
                 // SAFETY: both selectors are this class's, taking (event, reply) as the manager
-                // calls them; the handler lives as long as MDM (`start`). The event codes are
+                // calls them; the handler lives as long as VDM (`start`). The event codes are
                 // AEEventClass and AEEventID, 32-bit codes.
                 unsafe {
                     let _: () = msg_send![&*manager, setEventHandler: self,
@@ -3470,8 +3470,8 @@ pub mod open_events {
             #[unsafe(method(reopen:withReplyEvent:))]
             fn reopen(&self, _event: &NSAppleEventDescriptor, _reply: &NSAppleEventDescriptor) {
                 tracing::info!("opened again from the system (the Dock): the window comes back");
-                let _ = self.ivars().tx.send(mdm_ipc::Incoming {
-                    cmd: mdm_ipc::Command::default(),
+                let _ = self.ivars().tx.send(vdm_ipc::Incoming {
+                    cmd: vdm_ipc::Command::default(),
                     reply: None,
                 });
                 (self.ivars().wake)();
@@ -3479,9 +3479,9 @@ pub mod open_events {
         }
     );
 
-    /// Whether a click on MDM's icon in the Dock brings a hidden main window back: the reopen
+    /// Whether a click on VDM's icon in the Dock brings a hidden main window back: the reopen
     /// event's handler is in place. Closing can then leave the window in the Dock, as Mac apps
-    /// do, whether the menu bar shows MDM's icon or not.
+    /// do, whether the menu bar shows VDM's icon or not.
     pub fn dock_reopens() -> bool {
         REOPENS.load(Ordering::Acquire)
     }
@@ -3489,10 +3489,10 @@ pub mod open_events {
     impl OpenEvents {
         /// A .torrent's path or a magnet link to the app, as its command line would.
         fn hand(&self, item: String) {
-            match mdm_ipc::parse_args(std::slice::from_ref(&item)) {
+            match vdm_ipc::parse_args(std::slice::from_ref(&item)) {
                 Some(cmd) => {
                     tracing::info!("opened from the system: {item}");
-                    let _ = self.ivars().tx.send(mdm_ipc::Incoming { cmd, reply: None });
+                    let _ = self.ivars().tx.send(vdm_ipc::Incoming { cmd, reply: None });
                     (self.ivars().wake)();
                 }
                 None => tracing::info!("opened from the system, not a torrent: {item}"),
@@ -3502,7 +3502,7 @@ pub mod open_events {
 
     /// Receive the open-documents and get-URL events from now on (`app` calls it on the main
     /// thread, before the window's event loop starts).
-    pub fn start(tx: Sender<mdm_ipc::Incoming>, wake: Arc<dyn Fn() + Send + Sync>) {
+    pub fn start(tx: Sender<vdm_ipc::Incoming>, wake: Arc<dyn Fn() + Send + Sync>) {
         let Some(mtm) = MainThreadMarker::new() else {
             return;
         };
@@ -3520,13 +3520,13 @@ pub mod open_events {
             );
         }
         // Neither the notification centre nor the event manager keeps its observer or handler:
-        // this one lives as long as MDM.
+        // this one lives as long as VDM.
         std::mem::forget(this);
     }
 
     /// The app's identifier and the .torrent file type, as Info.plist names them
     /// (tools/installer/build-macos.sh).
-    pub const BUNDLE_ID: &str = "io.github.anefzaoui.misterdownloadmanager";
+    pub const BUNDLE_ID: &str = "io.github.mikailhossenimran.voltdownloadmanager";
     pub const TORRENT_TYPE: &str = "org.bittorrent.torrent";
 
     #[link(name = "CoreServices", kind = "framework")]
@@ -3558,7 +3558,7 @@ pub mod open_events {
         handler.is_some_and(|h| h.to_string().eq_ignore_ascii_case(BUNDLE_ID))
     }
 
-    /// MDM the default app for magnet links and .torrent files (Torrent settings' switch). A
+    /// VDM the default app for magnet links and .torrent files (Torrent settings' switch). A
     /// copy started outside its app (`cargo run`) has nothing to register: the log says so.
     pub fn make_default() {
         let id = NSString::from_str(BUNDLE_ID);
@@ -3575,7 +3575,7 @@ pub mod open_events {
         };
         if magnet != 0 || file != 0 {
             tracing::info!(
-                "torrents: Launch Services didn't take MDM for magnet links ({magnet}) or                  .torrent files ({file})"
+                "torrents: Launch Services didn't take VDM for magnet links ({magnet}) or                  .torrent files ({file})"
             );
         }
     }
@@ -3613,7 +3613,7 @@ pub mod open_events {
         use objc2_foundation::NSURL;
 
         /// #698: the files of an open-documents event, as Finder sends them, and a magnet
-        /// link's get-URL event become what MDM's command line takes.
+        /// link's get-URL event become what VDM's command line takes.
         #[test]
         fn finder_events_become_commands() {
             let list = NSAppleEventDescriptor::listDescriptor();
@@ -3638,31 +3638,31 @@ pub mod open_events {
                     "/tmp/a b/u\u{308}.torrent"
                 ]
             );
-            let cmd = mdm_ipc::parse_args(&paths[..1]).unwrap();
+            let cmd = vdm_ipc::parse_args(&paths[..1]).unwrap();
             assert_eq!(cmd.url.as_deref(), Some(files[0]));
 
             let magnet = "magnet:?xt=urn:btih:7acf8fb590b2060dd9c3146ef770169d593433b0&dn=x";
             let d = NSAppleEventDescriptor::descriptorWithString(&NSString::from_str(magnet));
             let got = link(&d).unwrap();
             assert_eq!(got, magnet);
-            let cmd = mdm_ipc::parse_args(&[got]).unwrap();
+            let cmd = vdm_ipc::parse_args(&[got]).unwrap();
             assert_eq!(cmd.url.as_deref(), Some(magnet));
             assert!(file_paths(&NSAppleEventDescriptor::listDescriptor()).is_empty());
         }
     }
 }
 
-// ---- Crash reports (crash.rs, mdm-crash) -------------------------------------------------------
+// ---- Crash reports (crash.rs, vdm-crash) -------------------------------------------------------
 
-static CRASH_HANDLER: std::sync::OnceLock<mdm_crash::crash_handler::CrashHandler> =
+static CRASH_HANDLER: std::sync::OnceLock<vdm_crash::crash_handler::CrashHandler> =
     std::sync::OnceLock::new();
 
 /// Catch native crashes (SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT on Linux; Mach exceptions on
 /// macOS) and have `reporter`'s monitor dump this process when one comes. On Linux only the
 /// monitor may read this process (ptrace).
 #[allow(unsafe_code)]
-pub fn attach_crash_handler(reporter: std::sync::Arc<mdm_crash::client::Reporter>) -> bool {
-    use mdm_crash::crash_handler::{CrashEventResult, CrashHandler, make_crash_event};
+pub fn attach_crash_handler(reporter: std::sync::Arc<vdm_crash::client::Reporter>) -> bool {
+    use vdm_crash::crash_handler::{CrashEventResult, CrashHandler, make_crash_event};
     #[cfg(target_os = "linux")]
     let monitor = reporter.monitor_pid();
     // SAFETY: the closure runs in the signal / exception handler; it only sends the dump request
@@ -3693,7 +3693,7 @@ pub fn attach_crash_handler(reporter: std::sync::Arc<mdm_crash::client::Reporter
 // a copy of this module, from this line to the end mark, that crates/crash/tests/in_frame.rs
 // checks is the same.
 /// crash-handler's signal handler, kept inside the signal's frame where the kernel's is smaller
-/// than the context it copies (no XSAVE: mdm_crash::frame says how). Linux only: crash-handler
+/// than the context it copies (no XSAVE: vdm_crash::frame says how). Linux only: crash-handler
 /// takes Mach exceptions on macOS, with no signal frame.
 #[cfg(target_os = "linux")]
 #[allow(unsafe_code)]
@@ -3788,14 +3788,14 @@ pub mod in_frame {
         let on_alt_stack = unsafe { libc::sigaltstack(std::ptr::null(), &mut ss) } == 0
             && ss.ss_flags & libc::SS_ONSTACK != 0;
         let stack = on_alt_stack.then(|| ss.ss_sp as usize..ss.ss_sp as usize + ss.ss_size);
-        let len = mdm_crash::frame::context_len();
-        let readable = mdm_crash::frame::readable(uc as usize, len, stack);
+        let len = vdm_crash::frame::context_len();
+        let readable = vdm_crash::frame::readable(uc as usize, len, stack);
         if readable == len {
             // SAFETY: crash-handler's handler with the kernel's own arguments, as without this.
             unsafe { theirs(sig, info, uc) };
             return;
         }
-        mdm_crash::frame::with_copy(|copy| {
+        vdm_crash::frame::with_copy(|copy| {
             // SAFETY: the first `readable` bytes at `uc` are the kernel's frame, inside the
             // alternate stack; `copy` is a zeroed context of the type crash-handler reads, `len`
             // bytes, more than `readable`.
@@ -3811,7 +3811,7 @@ pub mod in_frame {
 /// Have the monitor dump this process now (a panic, a freeze): every thread, this one asking.
 /// The process goes on.
 pub fn dump_now() -> bool {
-    use mdm_crash::crash_handler::CrashEventResult;
+    use vdm_crash::crash_handler::CrashEventResult;
     CRASH_HANDLER.get().is_some_and(|h| {
         #[cfg(target_os = "linux")]
         return matches!(
@@ -3872,7 +3872,7 @@ pub fn remember_window_thread() {
 }
 
 /// The calling thread's Mach port. Not a new reference: the process's own name for the thread,
-/// valid as long as the thread lives (the window thread is the main thread: as long as MDM).
+/// valid as long as the thread lives (the window thread is the main thread: as long as VDM).
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 fn this_thread_port() -> libc::mach_port_t {
@@ -3880,7 +3880,7 @@ fn this_thread_port() -> libc::mach_port_t {
     unsafe { libc::pthread_mach_thread_np(libc::pthread_self()) }
 }
 
-/// The window thread's processor time so far, with the whole of MDM's page faults and page-ins
+/// The window thread's processor time so far, with the whole of VDM's page faults and page-ins
 /// (pages read from disk) so far (crash.rs's freeze notes). `_tid` is 0 on macOS: the thread is
 /// the one [`remember_window_thread`] saw. None before that, or when the kernel doesn't answer.
 #[cfg(target_os = "macos")]
@@ -3934,12 +3934,12 @@ const TASK_EVENTS_INFO: libc::task_flavor_t = 2;
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 unsafe extern "C" {
-    /// MDM's own task port, which <mach/mach_init.h>'s `mach_task_self()` reads (libc's copy is
-    /// deprecated for the mach2 crate, which MDM doesn't otherwise need).
+    /// VDM's own task port, which <mach/mach_init.h>'s `mach_task_self()` reads (libc's copy is
+    /// deprecated for the mach2 crate, which VDM doesn't otherwise need).
     static mach_task_self_: libc::mach_port_t;
 }
 
-/// MDM's own page faults and page-ins so far.
+/// VDM's own page faults and page-ins so far.
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 fn task_events() -> Option<TaskEventsInfo> {
@@ -3947,7 +3947,7 @@ fn task_events() -> Option<TaskEventsInfo> {
     let mut count = (size_of::<TaskEventsInfo>() / size_of::<libc::natural_t>())
         as libc::mach_msg_type_number_t;
     // SAFETY: `events` is a task_events_info and `count` its size in integers, as task_info asks;
-    // the task is MDM's own, its port set by the system before MDM runs.
+    // the task is VDM's own, its port set by the system before VDM runs.
     let kr = unsafe {
         libc::task_info(
             mach_task_self_,
@@ -4073,7 +4073,7 @@ pub fn to_trash(files: &[PathBuf]) -> bool {
         if run(Command::new("trash").args(files)) {
             return true;
         }
-        // The Finder moves them as a person would (it may ask once to let MDM drive it).
+        // The Finder moves them as a person would (it may ask once to let VDM drive it).
         let list: Vec<String> = files
             .iter()
             .map(|f| {
@@ -4176,14 +4176,14 @@ pub fn graphics_drivers() -> Option<Vec<(String, String, bool)>> {
     }
 }
 
-/// End process `pid` (a frozen MDM the user chose to close from the crash report).
+/// End process `pid` (a frozen VDM the user chose to close from the crash report).
 #[allow(unsafe_code)]
 pub fn end_process(pid: u32) -> bool {
     // SAFETY: a signal to a process id we were given.
     unsafe { libc::kill(pid as libc::pid_t, libc::SIGKILL) == 0 }
 }
 
-/// The crash test's segmentation fault (MDM_CRASH_TEST=1, `/show crash-test:crash`).
+/// The crash test's segmentation fault (VDM_CRASH_TEST=1, `/show crash-test:crash`).
 #[allow(unsafe_code)]
 pub fn crash_now() {
     // SAFETY: none: a write through a null pointer, on purpose, to test the crash reports.
@@ -4210,18 +4210,18 @@ pub fn browsers() -> Vec<(String, PathBuf)> {
             .unwrap_or_default()
     };
     // A Flatpak browser (`app.zen_browser.zen` …) isn't listed: its sandbox can't start the
-    // native host, so the extension couldn't reach MDM (docs/browser-help.md). Nor is a Chromium
+    // native host, so the extension couldn't reach VDM (docs/browser-help.md). Nor is a Chromium
     // browser that runs as a Snap (Ubuntu's Chromium): it starts the host inside its sandbox,
-    // which can't read MDM's data folder (~/.local/share is hidden from Snaps) and so started a
-    // second, sandboxed MDM. The Snap Firefox is listed: it starts the host through the desktop
+    // which can't read VDM's data folder (~/.local/share is hidden from Snaps) and so started a
+    // second, sandboxed VDM. The Snap Firefox is listed: it starts the host through the desktop
     // portal, outside its sandbox.
-    mdm_ipc::browsers::BROWSERS
+    vdm_ipc::browsers::BROWSERS
         .iter()
         .filter_map(|b| {
             let names = if mac { b.mac_apps } else { b.linux_cmds };
             found(names, &dirs).map(|p| (b, p))
         })
-        .filter(|(b, p)| mac || b.family == mdm_ipc::browsers::Family::Gecko || !is_snap(p))
+        .filter(|(b, p)| mac || b.family == vdm_ipc::browsers::Family::Gecko || !is_snap(p))
         .map(|(b, p)| (b.name.to_owned(), p))
         .collect()
 }
@@ -4261,7 +4261,7 @@ pub fn mark_downloaded(path: &Path, url: &str, referrer: Option<&str>) {
         set_xattr(
             path,
             "com.apple.quarantine",
-            &format!("0081;{now:x};Mister Download Manager;"),
+            &format!("0081;{now:x};Volt Download Manager;"),
         );
         let _ = url;
     }
@@ -4478,8 +4478,8 @@ pub fn macos_hide_window() {
     }
 }
 
-/// Whether bringing a dialog or progress window forward on macOS should activate MDM and order
-/// that window front: true when MDM is inactive, hidden, or that window isn't key yet.
+/// Whether bringing a dialog or progress window forward on macOS should activate VDM and order
+/// that window front: true when VDM is inactive, hidden, or that window isn't key yet.
 #[cfg(any(target_os = "macos", test))]
 fn macos_window_needs_lift(app_active: bool, app_hidden: bool, window_key: bool) -> bool {
     !app_active || app_hidden || !window_key
@@ -4507,7 +4507,7 @@ unsafe fn activate_nsapp(app: *mut objc2::runtime::AnyObject, all_windows: bool)
     }
 }
 
-/// macOS: activates MDM without pulling up minimized or tray-hidden windows (for `dialogs::raise`).
+/// macOS: activates VDM without pulling up minimized or tray-hidden windows (for `dialogs::raise`).
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 pub fn macos_activate_app() {
@@ -4519,7 +4519,7 @@ pub fn macos_activate_app() {
     }
 }
 
-/// macOS: activates MDM and orders a newly shown visible window matching `title` (already stripped
+/// macOS: activates VDM and orders a newly shown visible window matching `title` (already stripped
 /// via [`crate::i18n::os_text`]) to the foreground in front of browsers and other apps without
 /// deminiaturizing or showing unrelated windows. Returns `Some(lifted)` once the window is
 /// visible, or `None` while winit has not yet applied `Visible(true)` (`keep_theme` retries across
@@ -4582,9 +4582,9 @@ pub fn macos_bring_window_forward(title: &str) -> Option<bool> {
     }
 }
 
-/// macOS: whether MDM's titled window named `title` is miniaturized into the Dock now (None: no
+/// macOS: whether VDM's titled window named `title` is miniaturized into the Dock now (None: no
 /// such window). egui reads it only as the window opens (egui#3494); the freeze watchdog asks at
-/// each frame's logic whether anything of MDM's is on screen (#1481).
+/// each frame's logic whether anything of VDM's is on screen (#1481).
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 pub fn macos_window_miniaturized(title: &str) -> Option<bool> {
@@ -4624,7 +4624,7 @@ pub fn macos_window_miniaturized(title: &str) -> Option<bool> {
     }
 }
 
-/// macOS: brings MDM and its windows to the topmost foreground in front of all other apps when
+/// macOS: brings VDM and its windows to the topmost foreground in front of all other apps when
 /// woken from the menu bar icon or the global hotkey (#558).
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
@@ -4969,10 +4969,10 @@ mod dock_progress_tests {
     /// The entry a launcher named counts only for the process it started (#1777).
     #[test]
     fn the_launched_entry_is_ours_only_when_its_pid_is() {
-        let renamed = OsStr::new("/home/u/.local/share/applications/appimagekit_0f-mdm.desktop");
+        let renamed = OsStr::new("/home/u/.local/share/applications/appimagekit_0f-vdm.desktop");
         assert_eq!(
             launched_entry(Some(renamed), Some("4242"), 4242).as_deref(),
-            Some("appimagekit_0f-mdm.desktop")
+            Some("appimagekit_0f-vdm.desktop")
         );
         // A terminal started from the dock hands its own entry down to what runs in it.
         let terminal = OsStr::new("/usr/share/applications/org.gnome.Terminal.desktop");
@@ -5035,7 +5035,7 @@ mod tests {
         lib.names[0] != X11_KEYBOARD
     }
 
-    /// MDM's own choice, with the desktop looking after X11 programs (GNOME, KDE Plasma).
+    /// VDM's own choice, with the desktop looking after X11 programs (GNOME, KDE Plasma).
     const CARED: fn() -> X11Fit = || X11Fit::CaredFor;
 
     /// #265: without libxkbcommon-x11, an X11 session can't open the window (said, not a
@@ -5056,7 +5056,7 @@ mod tests {
         let fine = choose_window_system(true, true, Pick::Auto, CARED, |_| true);
         assert!(!fine.wayland && fine.x11_over_wayland && fine.missing.is_empty());
         let asked =
-            choose_window_system(true, true, Pick::Wayland("MDM_WAYLAND=1"), CARED, |_| true);
+            choose_window_system(true, true, Pick::Wayland("VDM_WAYLAND=1"), CARED, |_| true);
         assert!(asked.wayland && !asked.x11_over_wayland && asked.x11_missing.is_empty());
 
         // Nothing loads: on Wayland, its own libraries are named.
@@ -5065,8 +5065,8 @@ mod tests {
         assert_eq!(none.missing[0].names[0], "libxkbcommon.so.0");
     }
 
-    /// #624: MDM_WAYLAND first (1 or 0), then View → Window system's saved choice, then MDM's
-    /// own: the same however MDM is started, as the saved choice goes with every start.
+    /// #624: VDM_WAYLAND first (1 or 0), then View → Window system's saved choice, then VDM's
+    /// own: the same however VDM is started, as the saved choice goes with every start.
     #[test]
     fn the_window_system_is_picked_the_same_way_at_every_start() {
         use crate::settings::WindowSystemPick as Saved;
@@ -5091,12 +5091,12 @@ mod tests {
         assert!(matches!(Pick::of(env("0"), None), Pick::X11(_)));
     }
 
-    /// #624: MDM chooses X11 (XWayland: its menus placed under their titles, its window hidden in
+    /// #624: VDM chooses X11 (XWayland: its menus placed under their titles, its window hidden in
     /// the tray) unless X11's windows would be scaled up, blurry: a scaled screen, and nothing
     /// to tell X11 programs (Hyprland at 1.5, labwc or sway at 2). A choice made wins either
     /// way; the desktop is only asked when it decides.
     #[test]
-    fn mdm_chooses_wayland_where_x11_windows_would_be_scaled() {
+    fn vdm_chooses_wayland_where_x11_windows_would_be_scaled() {
         let ok = |_: &WindowLib| true;
         let scaled = choose_window_system(true, true, Pick::Auto, || X11Fit::Scaled, ok);
         assert!(scaled.wayland && scaled.both, "{scaled:?}");
@@ -5116,10 +5116,10 @@ mod tests {
         assert!(wayland_only.wayland && !wayland_only.both);
     }
 
-    /// Started without WAYLAND_DISPLAY in a Wayland session, MDM sees an X11 session only: its
+    /// Started without WAYLAND_DISPLAY in a Wayland session, VDM sees an X11 session only: its
     /// windows are XWayland's when the X server is (they swap without waiting there, so a dialog
     /// answers a click at once while the main window is out of sight). The server is asked only
-    /// for an X11-only session MDM can open its windows in.
+    /// for an X11-only session VDM can open its windows in.
     #[test]
     fn an_x11_only_session_on_xwayland_is_xwaylands() {
         let ok = |_: &WindowLib| true;
@@ -5373,7 +5373,7 @@ ID_LIKE=arch
     }
 
     /// The child of [`show_in_folder_never_waits_for_the_file_manager`]: the file it shows.
-    const SHOW_CHILD: &str = "MDM_TEST_SHOW_IN_FOLDER_CHILD";
+    const SHOW_CHILD: &str = "VDM_TEST_SHOW_IN_FOLDER_CHILD";
 
     /// #222: a file manager that never answers ShowItems (here a `gdbus` that hangs for 30 s)
     /// leaves `show_in_folder` returning at once, and the folder is opened instead after
@@ -5398,7 +5398,7 @@ ID_LIKE=arch
             }
             return;
         }
-        let root = std::env::temp_dir().join(format!("mdm-show-222-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("vdm-show-222-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let (bin, folder) = (root.join("bin"), root.join("Downloads"));
         std::fs::create_dir_all(&bin).unwrap();
@@ -5503,7 +5503,7 @@ mod session_end_tests {
     #[allow(unsafe_code)]
     fn a_signal_asks_for_the_end_and_wakes_the_window_once() {
         if ignored(libc::SIGHUP) {
-            // Run under nohup: MDM leaves an ignored SIGHUP ignored, so nothing would come.
+            // Run under nohup: VDM leaves an ignored SIGHUP ignored, so nothing would come.
             return;
         }
         assert_eq!(session_ending(), None);
@@ -5550,7 +5550,7 @@ mod session_end_tests {
 mod host_copy_tests {
     use super::{HOST, MANIFEST, install_host_copy, registration_in, registration_with, runs};
     use crate::extension::Registration;
-    use mdm_ipc::browsers::Family;
+    use vdm_ipc::browsers::Family;
     use std::path::Path;
 
     fn program(dir: &Path, name: &str, body: &str) -> std::path::PathBuf {
@@ -5568,18 +5568,18 @@ mod host_copy_tests {
         let t = tempfile::tempdir().unwrap();
         let from = program(t.path(), "mount-host", "echo one");
         let dir = t.path().join("data/browser-host");
-        let image = Path::new("/home/u/Apps/MDM.AppImage");
+        let image = Path::new("/home/u/Apps/VDM.AppImage");
         let copy = install_host_copy(&from, &dir, image).unwrap();
         assert_eq!(copy, dir.join(HOST));
         assert!(runs(&copy));
         assert_eq!(std::fs::read(&copy).unwrap(), std::fs::read(&from).unwrap());
         assert_eq!(
             std::fs::read_to_string(dir.join("app-path")).unwrap(),
-            "/home/u/Apps/MDM.AppImage"
+            "/home/u/Apps/VDM.AppImage"
         );
         // Moved by an AppImage manager, and the copy deleted: both put right.
         std::fs::remove_file(&copy).unwrap();
-        let moved = Path::new("/home/u/Applications/mdm.appimage");
+        let moved = Path::new("/home/u/Applications/vdm.appimage");
         install_host_copy(&from, &dir, moved).unwrap();
         assert!(runs(&copy));
         assert_eq!(
@@ -5657,7 +5657,7 @@ mod host_copy_tests {
         }
         let write = |dir: &Path, path: &Path| {
             let json =
-                serde_json::json!({ "name": "com.misterdownloadmanager.host", "path": path });
+                serde_json::json!({ "name": "com.voltdownloadmanager.host", "path": path });
             std::fs::write(dir.join(MANIFEST), json.to_string()).unwrap();
         };
         let dirs = || vec![(a.clone(), Family::Chromium), (b.clone(), Family::Gecko)];
@@ -5676,7 +5676,7 @@ mod host_copy_tests {
         );
         write(&b, &helper);
         assert_eq!(registration_in(dirs(), false), Registration::Ready);
-        let gone = t.path().join("gone/misterdownloadmanager-nmhost");
+        let gone = t.path().join("gone/voltdownloadmanager-nmhost");
         write(&b, &gone);
         assert_eq!(
             registration_in(dirs(), false),
@@ -5694,7 +5694,7 @@ mod host_copy_tests {
         let helper = program(t.path(), HOST, "true");
         let (a, b) = (t.path().join("a"), t.path().join("b"));
         std::fs::create_dir_all(&a).unwrap();
-        let json = serde_json::json!({ "name": "com.misterdownloadmanager.host", "path": helper });
+        let json = serde_json::json!({ "name": "com.voltdownloadmanager.host", "path": helper });
         std::fs::write(a.join(MANIFEST), json.to_string()).unwrap();
         let dirs = || vec![(a.clone(), Family::Chromium), (b.clone(), Family::Chromium)];
         let refuses_b = |d: &Path| d == b;
@@ -5722,7 +5722,7 @@ mod host_copy_tests {
 #[cfg(target_os = "linux")]
 static SESSION_LOCKED: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
 
-/// Linux: why MDM's pop-ups wait now: the session locked (logind's `LockedHint`, which GNOME's
+/// Linux: why VDM's pop-ups wait now: the session locked (logind's `LockedHint`, which GNOME's
 /// and KDE's lock screens set), or the active X11 window full screen (`_NET_WM_STATE_FULLSCREEN`:
 /// a game, a video, a presentation; on Wayland, the programs that run on XWayland, as most games
 /// do). A Wayland program's own full screen can't be seen: Wayland tells no program about
@@ -5903,14 +5903,14 @@ mod startup_tests {
         startup_state(text, Path::new(exe), macos, |p| Some(PathBuf::from(p)))
     }
 
-    /// The autostart entry and the LaunchAgent start MDM with `/startup` (#226), and name the
+    /// The autostart entry and the LaunchAgent start VDM with `/startup` (#226), and name the
     /// program as it is, quoting and all.
     #[test]
-    fn the_startup_entries_start_mdm_in_the_tray() {
+    fn the_startup_entries_start_vdm_in_the_tray() {
         for exe in [
-            "/home/ana/Apps/Mister Download Manager.AppImage",
-            "/opt/mdm/misterdownloadmanager",
-            "/Applications/Mister Download Manager.app/Contents/MacOS/misterdownloadmanager",
+            "/home/ana/Apps/Volt Download Manager.AppImage",
+            "/opt/vdm/voltdownloadmanager",
+            "/Applications/Volt Download Manager.app/Contents/MacOS/voltdownloadmanager",
             "/home/a\"b$c/m&d<m>",
         ] {
             for macos in [false, true] {
@@ -5920,25 +5920,25 @@ mod startup_tests {
                 assert_eq!(state(&text, exe, macos), StartupState::Ours, "{text}");
             }
         }
-        let desktop = startup_entry(Path::new("/opt/mdm/misterdownloadmanager"), false);
-        assert!(desktop.contains("Exec=\"/opt/mdm/misterdownloadmanager\" /startup\n"));
-        let plist = startup_entry(Path::new("/opt/mdm/misterdownloadmanager"), true);
+        let desktop = startup_entry(Path::new("/opt/vdm/voltdownloadmanager"), false);
+        assert!(desktop.contains("Exec=\"/opt/vdm/voltdownloadmanager\" /startup\n"));
+        let plist = startup_entry(Path::new("/opt/vdm/voltdownloadmanager"), true);
         assert!(plist.contains(
-            "<array><string>/opt/mdm/misterdownloadmanager</string><string>/startup</string></array>"
+            "<array><string>/opt/vdm/voltdownloadmanager</string><string>/startup</string></array>"
         ));
     }
 
     /// An entry of a version before 0.5.0 for this program is written again; another copy's is not.
     #[test]
     fn old_startup_entries_are_rewritten() {
-        let exe = "/home/ana/Apps/Mister Download Manager.AppImage";
+        let exe = "/home/ana/Apps/Volt Download Manager.AppImage";
         for macos in [false, true] {
             assert_eq!(
                 state(&old_entry(exe, macos), exe, macos),
                 StartupState::Outdated
             );
             assert_eq!(
-                state(&old_entry("/elsewhere/mdm.AppImage", macos), exe, macos),
+                state(&old_entry("/elsewhere/vdm.AppImage", macos), exe, macos),
                 StartupState::Other
             );
         }
@@ -5949,11 +5949,11 @@ mod startup_tests {
     /// again at the next start, or when Options turns it on); so is one naming no program.
     #[test]
     fn an_entry_naming_a_program_that_is_gone_is_stale() {
-        let exe = "/usr/bin/misterdownloadmanager";
+        let exe = "/usr/bin/voltdownloadmanager";
         let replaced = format!("{exe}{DELETED}");
         let text = startup_entry(Path::new(&replaced), false);
         assert_eq!(state(&text, exe, false), StartupState::Stale, "{text}");
-        let moved = "/home/ana/Apps/MDM-0.5.1.AppImage";
+        let moved = "/home/ana/Apps/VDM-0.5.1.AppImage";
         let gone = |p: &str| (p != moved).then(|| PathBuf::from(p));
         for macos in [false, true] {
             let text = startup_entry(Path::new(moved), macos);
@@ -5972,10 +5972,10 @@ mod startup_tests {
     /// The program named through a link (/usr/bin to /opt) is this one all the same.
     #[test]
     fn a_link_to_this_program_is_this_program() {
-        let exe = "/opt/mdm/misterdownloadmanager";
-        let text = startup_entry(Path::new("/usr/bin/misterdownloadmanager"), false);
+        let exe = "/opt/vdm/voltdownloadmanager";
+        let text = startup_entry(Path::new("/usr/bin/voltdownloadmanager"), false);
         let links = |p: &str| {
-            Some(PathBuf::from(if p == "/usr/bin/misterdownloadmanager" {
+            Some(PathBuf::from(if p == "/usr/bin/voltdownloadmanager" {
                 exe
             } else {
                 p
@@ -5992,7 +5992,7 @@ mod startup_tests {
     /// off, whatever it starts; only the [Desktop Entry] group counts.
     #[test]
     fn an_entry_turned_off_in_the_desktops_settings_is_off() {
-        let exe = "/usr/bin/misterdownloadmanager";
+        let exe = "/usr/bin/voltdownloadmanager";
         let on = startup_entry(Path::new(exe), false);
         assert!(on.contains("X-GNOME-Autostart-enabled=true"));
         let off = on.replace(
@@ -6031,12 +6031,12 @@ mod startup_tests {
     #[test]
     fn a_replaced_programs_path_is_where_its_new_file_is() {
         assert_eq!(
-            present(PathBuf::from(format!("/nowhere/mdm-test-program{DELETED}"))),
-            PathBuf::from("/nowhere/mdm-test-program")
+            present(PathBuf::from(format!("/nowhere/vdm-test-program{DELETED}"))),
+            PathBuf::from("/nowhere/vdm-test-program")
         );
         assert_eq!(
-            present(PathBuf::from("/usr/bin/misterdownloadmanager")),
-            PathBuf::from("/usr/bin/misterdownloadmanager")
+            present(PathBuf::from("/usr/bin/voltdownloadmanager")),
+            PathBuf::from("/usr/bin/voltdownloadmanager")
         );
         // A file that really is named so stays as it is.
         let dir = tempfile::tempdir().unwrap();
@@ -6047,7 +6047,7 @@ mod startup_tests {
 }
 // Sign-in secrets in the system's keychain (#44, secrets.rs). Linux: the Secret Service
 // (GNOME Keyring, KeePassXC, KDE's wallet in its Secret Service mode) over D-Bus, its default
-// collection only, and only while it is unlocked: MDM never unlocks it nor answers a prompt
+// collection only, and only while it is unlocked: VDM never unlocks it nor answers a prompt
 // (desktops that log in on their own often have a locked keyring, #164), so a locked or missing
 // keyring leaves the secrets in the owner-only settings. macOS: the login keychain's generic
 // passwords (SecItemAdd / SecItemCopyMatching, through security-framework).
@@ -6087,8 +6087,8 @@ mod secret_service {
     const COLLECTION: &str = "org.freedesktop.Secret.Collection";
     const ITEM: &str = "org.freedesktop.Secret.Item";
     const SESSION: &str = "org.freedesktop.Secret.Session";
-    /// Groups MDM's entries in Seahorse and the like.
-    const SCHEMA: &str = "io.github.anefzaoui.misterdownloadmanager.Secret";
+    /// Groups VDM's entries in Seahorse and the like.
+    const SCHEMA: &str = "io.github.mikailhossenimran.voltdownloadmanager.Secret";
 
     /// The D-Bus error's kind; its text (the service's own words) is never kept.
     fn fault(e: zbus::Error) -> Fault {
@@ -6172,7 +6172,7 @@ mod secret_service {
             Ok(path)
         }
 
-        /// MDM's items of `service` (one account's, or all): (unlocked, locked).
+        /// VDM's items of `service` (one account's, or all): (unlocked, locked).
         fn find(
             &self,
             service: &str,
@@ -6363,7 +6363,7 @@ mod mac_keychain {
 #[cfg(target_os = "linux")]
 const WAKEALARM: &str = "/sys/class/rtc/rtc0/wakealarm";
 
-/// Whether MDM may wake this computer.
+/// Whether VDM may wake this computer.
 pub fn wake_support() -> crate::wake::Support {
     #[cfg(target_os = "linux")]
     {
@@ -6379,7 +6379,7 @@ pub fn wake_support() -> crate::wake::Support {
             Support::NeedsAdmin
         }
     }
-    // macOS: `pmset schedule wake` and IOPMSchedulePowerEvent need an administrator, and MDM
+    // macOS: `pmset schedule wake` and IOPMSchedulePowerEvent need an administrator, and VDM
     // never asks for one by itself.
     #[cfg(target_os = "macos")]
     {
@@ -6406,12 +6406,12 @@ fn rtc_offset() -> i64 {
     }
 }
 
-/// Wake the computer at `at` (seconds since 1970, UTC), or cancel MDM's wake (None).
+/// Wake the computer at `at` (seconds since 1970, UTC), or cancel VDM's wake (None).
 #[cfg(target_os = "linux")]
 pub fn wake_at(at: Option<i64>) -> Result<(), String> {
-    // The alarm MDM set (in the chip's time), to tell it from another program's: kept in the
-    // data folder, so an alarm left by an MDM that was killed (or signed out of) is still ours.
-    let file = mdm_ipc::data_dir().map(|d| d.join("wake-alarm"));
+    // The alarm VDM set (in the chip's time), to tell it from another program's: kept in the
+    // data folder, so an alarm left by an VDM that was killed (or signed out of) is still ours.
+    let file = vdm_ipc::data_dir().map(|d| d.join("wake-alarm"));
     let mut ours = file
         .as_ref()
         .and_then(|f| std::fs::read_to_string(f).ok())
@@ -6511,7 +6511,7 @@ pub fn keep_awake(reason: Option<&str>) -> bool {
         )?;
         logind.call(
             "Inhibit",
-            &("sleep", "Mister Download Manager", reason, "block"),
+            &("sleep", "Volt Download Manager", reason, "block"),
         )
     };
     match take() {
@@ -6534,7 +6534,7 @@ pub fn keep_awake(reason: Option<&str>) -> bool {
     }
 }
 
-/// macOS: `caffeinate -i` (no idle sleep) for as long as MDM runs, ended when not needed.
+/// macOS: `caffeinate -i` (no idle sleep) for as long as VDM runs, ended when not needed.
 #[cfg(target_os = "macos")]
 pub fn keep_awake(reason: Option<&str>) -> bool {
     use std::sync::Mutex;
@@ -6583,7 +6583,7 @@ pub fn copied_files(paths: &[&Path]) -> Option<(String, String, String)> {
 }
 
 /// Put `paths` on the clipboard as a file manager's Copy does (#1496), [`copied_files`]. X11
-/// keeps no copy: the program that copied answers each paste, so a thread of MDM's owns the
+/// keeps no copy: the program that copied answers each paste, so a thread of VDM's owns the
 /// clipboard and answers until another program takes it (the thread then ends). Over XWayland
 /// in a Wayland session too: the compositor hands it to Wayland programs. Without an X11
 /// display (a Wayland session with no XWayland) it can't be done this way.
@@ -6639,7 +6639,7 @@ fn serve_copied_files(
     let utf8 = atom("UTF8_STRING")?;
     let gnome_files = atom("x-special/gnome-copied-files")?;
     let uris = atom("text/uri-list")?;
-    let stamp = atom("MDM_CLIPBOARD_TIME")?;
+    let stamp = atom("VDM_CLIPBOARD_TIME")?;
     let window = conn.generate_id()?;
     conn.create_window(
         x11rb::COPY_DEPTH_FROM_PARENT,
@@ -6751,7 +6751,7 @@ fn serve_copied_files(
 }
 
 /// macOS's share sheet for the file at `path` (#1496): AppKit's sharing service picker, shown
-/// from a window of MDM's own at the pointer (1×1, transparent: the picker needs a view to
+/// from a window of VDM's own at the pointer (1×1, transparent: the picker needs a view to
 /// stand by). On the main thread (the app answers the browser there). The window stays, hidden
 /// behind the picker, until the next share.
 #[cfg(target_os = "macos")]

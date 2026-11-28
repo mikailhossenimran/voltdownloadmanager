@@ -1,13 +1,13 @@
-// The toolbar button's popup: whether the browser reaches Mister Download Manager (and, when it
-// doesn't, a link to the help page's section for why), then three tabs (#1496): Downloads (MDM's
+// The toolbar button's popup: whether the browser reaches Volt Download Manager (and, when it
+// doesn't, a link to the help page's section for why), then three tabs (#1496): Downloads (VDM's
 // newest downloads, popup-downloads.js), This page (the media the tab loaded, #38, each to
 // download; its images to Link grabber, #1781; leaving its site to the browser, #404) and Settings (pausing capture, the browser's
-// proxy, the video button in full screen, where downloads go, #157; MDM's Options). background.js
+// proxy, the video button in full screen, where downloads go, #157; VDM's Options). background.js
 // does the work; popup-ui.js has the shared pieces.
 const ext = globalThis.browser ?? globalThis.chrome;
-const HELP = "https://misterdownloadmanager.com/help/browser-help.html";
-// The creator's GitHub Sponsors page (the app's Help → Support MDM): a plain link, in a new tab.
-const SPONSORS = "https://github.com/sponsors/anefzaoui";
+const HELP = "https://vdm.mikaillab.com/help/browser-help.html";
+// The creator's GitHub Sponsors page (the app's Help → Support VDM): a plain link, in a new tab.
+const SPONSORS = "https://github.com/mikailhossenimran/voltdownloadmanager";
 const t = (key, ...subs) => ext.i18n.getMessage(key, subs) || key;
 const $ = (id) => document.getElementById(id);
 const ask = (m) => ext.runtime.sendMessage(m).catch(() => ({ ok: false }));
@@ -93,7 +93,7 @@ async function currentTab() {
   return tab || null;
 }
 
-// ---- the header: connected, to which MDM -----------------------------------------------------
+// ---- the header: connected, to which VDM -----------------------------------------------------
 
 async function show() {
   const s = await ask({ type: "state" });
@@ -134,7 +134,7 @@ async function show() {
   $("take").disabled = !s.connected;
   $("open").disabled = $("options").disabled = $("gear").disabled = !s.connected || Boolean(s.remote);
   $("version").textContent = s.version ? `v${s.version}` : "";
-  // Send downloads to: this computer, or another MDM (#157).
+  // Send downloads to: this computer, or another VDM (#157).
   const remotes = Array.isArray(s.remotes) ? s.remotes : [];
   renderRemotes(remotes, s.remote);
   $("to-here").checked = !s.remote && $("remote-form").hidden;
@@ -186,7 +186,7 @@ async function showExcluded(site, connected) {
   };
 }
 
-// The last download left to the browser by MDM's Options, and which one (#208); a later one
+// The last download left to the browser by VDM's Options, and which one (#208); a later one
 // taken clears it (background.js noteLeft). A reason this version can't name says no more.
 function showDeclined(d) {
   const box = $("declined");
@@ -501,7 +501,7 @@ $("open").addEventListener("click", async () => {
   await ask({ type: "open-app" });
   window.close();
 });
-// Options in MDM: the Settings tab's button, and the header's gear.
+// Options in VDM: the Settings tab's button, and the header's gear.
 for (const id of ["options", "gear"]) {
   $(id).addEventListener("click", async () => {
     await ask({ type: "open-options" });
@@ -561,7 +561,7 @@ function renderRemotes(remotes, activeUrl) {
   }
 }
 
-// Send downloads to (#157): another MDM is paired here with its address and a code it shows.
+// Send downloads to (#157): another VDM is paired here with its address and a code it shows.
 const openRemoteForm = () => {
   $("remote-form").hidden = false;
   $("remote-url").focus();

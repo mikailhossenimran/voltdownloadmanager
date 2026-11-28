@@ -3,7 +3,7 @@
 //! event log. Every engine error is named here, so a new one can't reach the list untranslated.
 //! Data inside a message (status codes, paths, sizes) goes in as isolates (crate::i18n::fmt).
 
-use mdm_engine::{CertProblem, CertRefusal, Error, NetKind, Refusal};
+use vdm_engine::{CertProblem, CertRefusal, Error, NetKind, Refusal};
 
 use crate::i18n::{fmt, ltr, t};
 
@@ -62,13 +62,13 @@ pub fn describe(e: &Error) -> String {
         ),
         Error::DriveGone => t("the drive or network share is no longer available").to_owned(),
         Error::PathTooLong(path) => path_too_long(path),
-        // i18n: why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
+        // i18n: why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; VDM's browser extension then hands the real file back to VDM
         Error::GotWebPage => t(
-            "the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to MDM",
+            "the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to VDM",
         )
         .to_owned(),
         Error::NotTheFile { size, sent } => fmt(
-            // i18n: why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when MDM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
+            // i18n: why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when VDM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
             t(
                 "the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): Alt+click the link to let the browser download it",
             ),
@@ -123,16 +123,16 @@ pub fn describe(e: &Error) -> String {
 
 /// Why a file can't be taken out of a ZIP on its server (#1775), or the ZIP's files can't be
 /// listed there, with what to do instead: the whole archive downloads as any file does.
-pub fn zip_problem(p: &mdm_engine::remotezip::Problem) -> String {
-    use mdm_engine::remotezip::Problem as P;
+pub fn zip_problem(p: &vdm_engine::remotezip::Problem) -> String {
+    use vdm_engine::remotezip::Problem as P;
     match p {
-        // i18n: Zip preview (#1775): the server doesn't send parts of a file (HTTP ranges), so MDM can't fetch only some files from inside a ZIP; the whole archive still downloads
+        // i18n: Zip preview (#1775): the server doesn't send parts of a file (HTTP ranges), so VDM can't fetch only some files from inside a ZIP; the whole archive still downloads
         P::NoRanges => t("the server can't send parts of the ZIP, so its files can't be downloaded one by one: download the whole archive").to_owned(),
-        // i18n: Zip preview (#1775): the address isn't a ZIP archive whose list of files MDM can read on the server
-        P::NotZip => t("this isn't a ZIP archive MDM can look inside on the server: download the whole file").to_owned(),
+        // i18n: Zip preview (#1775): the address isn't a ZIP archive whose list of files VDM can read on the server
+        P::NotZip => t("this isn't a ZIP archive VDM can look inside on the server: download the whole file").to_owned(),
         // i18n: Zip preview (#1775): a ZIP split over several files (volumes): its files can't be fetched one by one
         P::Spanned => t("this ZIP is split over several files, so its files can't be downloaded one by one: download every part").to_owned(),
-        // i18n: Zip preview (#1775): the ZIP's list of files (its table of contents) is larger than MDM reads from a server
+        // i18n: Zip preview (#1775): the ZIP's list of files (its table of contents) is larger than VDM reads from a server
         P::TooBig => t("this ZIP's list of files is too large to read from the server: download the whole archive").to_owned(),
         // i18n: Zip preview (#1775): the ZIP's list of files (its table of contents) doesn't add up
         P::Damaged(_) => t("this ZIP's list of files is damaged: download the whole archive").to_owned(),
@@ -141,9 +141,9 @@ pub fn zip_problem(p: &mdm_engine::remotezip::Problem) -> String {
         // i18n: why a file can't be taken out of a ZIP on its server (#1775): it is encrypted (password-protected) in the ZIP
         P::Encrypted => t("this file is encrypted in the ZIP: download the whole archive and open it with its password").to_owned(),
         P::Method(m) => fmt(
-            // i18n: why a file can't be taken out of a ZIP on its server (#1775): it is compressed with a method MDM doesn't unpack there; {method} is the method's name (BZIP2, LZMA, Deflate64…)
-            t("this file is packed in a way MDM can't unpack from the server ({method}): download the whole archive"),
-            &[("method", &ltr(&mdm_engine::remotezip::method_name(*m)))],
+            // i18n: why a file can't be taken out of a ZIP on its server (#1775): it is compressed with a method VDM doesn't unpack there; {method} is the method's name (BZIP2, LZMA, Deflate64…)
+            t("this file is packed in a way VDM can't unpack from the server ({method}): download the whole archive"),
+            &[("method", &ltr(&vdm_engine::remotezip::method_name(*m)))],
         ),
         // i18n: why a file can't be taken out of a ZIP on its server (#1775): the ZIP no longer holds it
         P::Missing => t("this file is no longer in the ZIP on the server").to_owned(),
@@ -156,9 +156,9 @@ pub fn zip_problem(p: &mdm_engine::remotezip::Problem) -> String {
 /// bytes on Linux and macOS). The files saved beside it while it downloads count: a part file, a
 /// video's streams and yt-dlp's own.
 fn path_too_long(path: &std::path::Path) -> String {
-    let limits = mdm_engine::naming::Limits::here();
+    let limits = vdm_engine::naming::Limits::here();
     let path = ltr(&path.display().to_string());
-    if cfg!(windows) && !mdm_engine::naming::long_paths() {
+    if cfg!(windows) && !vdm_engine::naming::long_paths() {
         return fmt(
             // i18n: why a download failed (#1102): the folder and file name together are longer than Windows allows ({limit} characters, 259), counting the temporary files saved beside the file while it downloads (their names are longer). {path} = the path
             t(
@@ -196,7 +196,7 @@ pub fn certificate(refusal: &CertRefusal) -> String {
                     // i18n: why a download failed: the site's security certificate expired on {date} (YYYY-MM-DD)
                     return crate::i18n::fmt(
                         t(
-                            "the site's security certificate expired on {date}, so MDM can't be sure it's the real site (your browser warns about it too)",
+                            "the site's security certificate expired on {date}, so VDM can't be sure it's the real site (your browser warns about it too)",
                         ),
                         &[("date", date)],
                     );
@@ -205,7 +205,7 @@ pub fn certificate(refusal: &CertRefusal) -> String {
             CertProblem::Untrusted if info.self_signed => {
                 // i18n: why a download failed: the site's security certificate is self-signed
                 return t(
-                    "the site's security certificate is self-signed, so MDM can't be sure it's the real site (your browser warns about it too)",
+                    "the site's security certificate is self-signed, so VDM can't be sure it's the real site (your browser warns about it too)",
                 )
                 .to_owned();
             }
@@ -215,7 +215,7 @@ pub fn certificate(refusal: &CertRefusal) -> String {
     match refusal.problem {
         // i18n: why a download failed: the site's security certificate (what proves a secure, HTTPS, site is the one it says) is past its end date. Browsers warn about the same site
         CertProblem::Expired => t(
-            "the site's security certificate has expired, so MDM can't be sure it's the real site (your browser warns about it too)",
+            "the site's security certificate has expired, so VDM can't be sure it's the real site (your browser warns about it too)",
         ),
         // i18n: why a download failed: the site's security certificate's validity hasn't begun; usually this computer's date or time is wrong
         CertProblem::NotYetValid => t(
@@ -223,23 +223,23 @@ pub fn certificate(refusal: &CertRefusal) -> String {
         ),
         // i18n: why a download failed: the site's security certificate was signed by the site itself or by an issuer this computer doesn't trust. Browsers warn about the same site
         CertProblem::Untrusted => t(
-            "the site's security certificate isn't trusted (it's self-signed or from an unknown issuer), so MDM can't be sure it's the real site (your browser warns about it too)",
+            "the site's security certificate isn't trusted (it's self-signed or from an unknown issuer), so VDM can't be sure it's the real site (your browser warns about it too)",
         ),
         // i18n: why a download failed: the site's security certificate was made for other site names than the one in the address
         CertProblem::WrongName => t(
-            "the site's security certificate is for another site name, so MDM can't be sure it's the real site (your browser warns about it too)",
+            "the site's security certificate is for another site name, so VDM can't be sure it's the real site (your browser warns about it too)",
         ),
         CertProblem::Revoked => {
             // i18n: why a download failed: the issuer of the site's security certificate took it back
-            t("the site's security certificate was revoked by its issuer, so MDM won't trust it")
+            t("the site's security certificate was revoked by its issuer, so VDM won't trust it")
         }
         // i18n: why a download failed: the site's security certificate is made for other uses than a website (its "extended key usage" leaves out web servers)
         CertProblem::NotForWebsites => t(
-            "the site's security certificate isn't made for websites, so MDM can't be sure it's the real site",
+            "the site's security certificate isn't made for websites, so VDM can't be sure it's the real site",
         ),
         // i18n: why a download failed: the site's security certificate was refused for another reason (a bad signature, a broken certificate)
         CertProblem::Other => t(
-            "the site's security certificate was refused, so MDM can't be sure it's the real site",
+            "the site's security certificate was refused, so VDM can't be sure it's the real site",
         ),
     }
     .to_owned()
@@ -247,8 +247,8 @@ pub fn certificate(refusal: &CertRefusal) -> String {
 
 /// A site's refusal to give the file (Google Drive, #34), with what to do about it.
 /// A debrid service's refusal (#44), `{service}` its name ("Real-Debrid").
-pub fn service(service: &str, fault: &mdm_engine::ServiceFault) -> String {
-    use mdm_engine::ServiceFault as F;
+pub fn service(service: &str, fault: &vdm_engine::ServiceFault) -> String {
+    use vdm_engine::ServiceFault as F;
     let text = match fault {
         // i18n: a download's error through a debrid account (Real-Debrid…): its sign-in no longer works
         F::SignIn => t("{service}: sign in again (Options → Accounts)"),
@@ -258,15 +258,15 @@ pub fn service(service: &str, fault: &mdm_engine::ServiceFault) -> String {
         F::AccountBlocked => t("{service}: the account is locked or not activated"),
         // i18n: a debrid service's error: the account has no premium (or it ended)
         F::NotPremium => t("{service}: this needs a premium account"),
-        // i18n: a debrid service's error: it can't reach the file's host now; MDM retries later
+        // i18n: a debrid service's error: it can't reach the file's host now; VDM retries later
         F::HostDown => {
-            t("{service} can't reach this file host right now; MDM will try again later")
+            t("{service} can't reach this file host right now; VDM will try again later")
         }
         // i18n: a debrid service's error: the account's limit (traffic) for this host is used up
         F::LimitReached => t("{service}: your limit for this file host is used up for now"),
         // i18n: a debrid service's error: too many downloads at once through the account
         F::TooManyActive => {
-            t("{service}: too many downloads at once through your account; MDM will try again")
+            t("{service}: too many downloads at once through your account; VDM will try again")
         }
         // i18n: a debrid service's error: it refuses this computer's address (a VPN or a server address)
         F::IpRefused => t("{service} refuses this connection (a VPN or server address?)"),
@@ -276,8 +276,8 @@ pub fn service(service: &str, fault: &mdm_engine::ServiceFault) -> String {
         F::FileRefused => t("{service} won't give this file"),
         // i18n: a debrid service's error: the file has a password
         F::PasswordNeeded => t("{service}: this file is password-protected"),
-        // i18n: a debrid service's error: too many requests; MDM waits and retries
-        F::TooManyRequests(_) => t("{service} asks to slow down; MDM will try again in a minute"),
+        // i18n: a debrid service's error: too many requests; VDM waits and retries
+        F::TooManyRequests(_) => t("{service} asks to slow down; VDM will try again in a minute"),
         // i18n: a debrid service's error: it isn't answering
         F::ServiceDown => t("{service} is not responding; try again later"),
         // i18n: a debrid service's error: it can't get the torrent sent to it (nobody shares it any more, or its magnet link can't be read)
@@ -342,7 +342,7 @@ fn refusal(r: &Refusal) -> String {
             &[("site", &ltr(site))],
         ),
         Refusal::NotTaken { site } => fmt(
-            // i18n: a download's error: a video site kept answering MDM's request for the file with its download page again; {site} = the site's name (LuluStream)
+            // i18n: a download's error: a video site kept answering VDM's request for the file with its download page again; {site} = the site's name (LuluStream)
             t("{site} didn't give the file this time: try again in a moment"),
             &[("site", &ltr(site))],
         ),
@@ -352,8 +352,8 @@ fn refusal(r: &Refusal) -> String {
 
 /// Why a torrent couldn't be listed or added, in the interface language. librqbit's own errors
 /// (`Engine`) come in its English.
-pub fn torrent(e: &mdm_torrent::TorrentError) -> String {
-    use mdm_torrent::TorrentError as E;
+pub fn torrent(e: &vdm_torrent::TorrentError) -> String {
+    use vdm_torrent::TorrentError as E;
     match e {
         E::NotATorrent => t("this is not a magnet link or a .torrent file").to_owned(),
         E::BadPieces => {
@@ -372,8 +372,8 @@ pub fn torrent(e: &mdm_torrent::TorrentError) -> String {
 }
 
 /// Why the chosen network adapter (#35) didn't let a connection open, in the interface language.
-pub fn adapter(e: &mdm_engine::NetError) -> String {
-    use mdm_engine::NetError as N;
+pub fn adapter(e: &vdm_engine::NetError) -> String {
+    use vdm_engine::NetError as N;
     match e {
         N::Down { label } => fmt(
             // i18n: an error: the network adapter chosen in Options (a VPN's, usually) is off or gone; {adapter} its name
@@ -402,10 +402,10 @@ pub fn adapter(e: &mdm_engine::NetError) -> String {
     }
 }
 
-/// Why yt-dlp or ffmpeg couldn't be installed, in the interface language (mdm-tools words its
+/// Why yt-dlp or ffmpeg couldn't be installed, in the interface language (vdm-tools words its
 /// errors in English, for the command line). File and build names stay as they are.
-pub fn tools(e: &mdm_tools::Error) -> String {
-    use mdm_tools::Error as E;
+pub fn tools(e: &vdm_tools::Error) -> String {
+    use vdm_tools::Error as E;
     // ffmpeg's list says it is the list that couldn't be fetched, then the server and why.
     if !matches!(e, E::FfmpegList(_) | E::MesaList(_))
         && let Some((host, fault)) = e.network()
@@ -439,12 +439,12 @@ pub fn tools(e: &mdm_tools::Error) -> String {
             version,
             oldest,
         } => fmt(
-            // i18n: error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one MDM can use
-            t("{name} {version} is too old: MDM needs {oldest} or newer"),
+            // i18n: error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one VDM can use
+            t("{name} {version} is too old: VDM needs {oldest} or newer"),
             &[("name", name), ("version", version), ("oldest", oldest)],
         ),
         E::Busy(name) => fmt(
-            // i18n: error: a helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is being downloaded already, by MDM's automatic update or another copy of MDM; {name} = its name
+            // i18n: error: a helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is being downloaded already, by VDM's automatic update or another copy of VDM; {name} = its name
             t("{name} is being downloaded already: try again in a moment"),
             &[("name", name)],
         ),
@@ -453,73 +453,73 @@ pub fn tools(e: &mdm_tools::Error) -> String {
     }
 }
 
-/// Why MDM's list of the software renderers it checked (Mesa's llvmpipe, #476) let none in, in
+/// Why VDM's list of the software renderers it checked (Mesa's llvmpipe, #476) let none in, in
 /// the interface language.
-fn mesa_list(why: &mdm_tools::ffmpeg::ListError) -> String {
-    use mdm_tools::ffmpeg::ListError as L;
+fn mesa_list(why: &vdm_tools::ffmpeg::ListError) -> String {
+    use vdm_tools::ffmpeg::ListError as L;
     match why {
         L::Unavailable(e) => fmt(
-            // i18n: error installing Mesa's software renderer (it draws MDM's windows where there is no graphics card): MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-            t("MDM's list of checked software renderers could not be downloaded: {error}"),
+            // i18n: error installing Mesa's software renderer (it draws VDM's windows where there is no graphics card): VDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+            t("VDM's list of checked software renderers could not be downloaded: {error}"),
             &[("error", &tools(e))],
         ),
         L::Unsigned => t(
-            // i18n: error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
-            "MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed",
+            // i18n: error installing Mesa's software renderer: the list of builds VDM accepts doesn't carry VDM's own signature
+            "VDM's list of checked software renderers isn't signed by VDM's key, so nothing was installed",
         )
         .to_owned(),
         L::Older { .. } => t(
-            // i18n: error installing Mesa's software renderer: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
-            "MDM's list of checked software renderers is older than one already used, so nothing was installed",
+            // i18n: error installing Mesa's software renderer: the list of builds VDM accepts is older than one this copy of VDM already used (it never goes back to an older list)
+            "VDM's list of checked software renderers is older than one already used, so nothing was installed",
         )
         .to_owned(),
         L::Unreadable(detail) => fmt(
-            // i18n: error installing Mesa's software renderer: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
-            t("MDM's list of checked software renderers can't be read ({detail})"),
+            // i18n: error installing Mesa's software renderer: the list of builds VDM accepts couldn't be read; {detail} = the technical detail, in English
+            t("VDM's list of checked software renderers can't be read ({detail})"),
             &[("detail", detail)],
         ),
         L::NoBuild(_) => t(
-            // i18n: error installing Mesa's software renderer: the list of builds MDM accepts has none for this computer's system and processor
-            "MDM's list of checked software renderers has none for this computer",
+            // i18n: error installing Mesa's software renderer: the list of builds VDM accepts has none for this computer's system and processor
+            "VDM's list of checked software renderers has none for this computer",
         )
         .to_owned(),
         L::NotListed => t(
-            // i18n: error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
-            "the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed",
+            // i18n: error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds VDM accepts (its checksum differs), so it was thrown away
+            "the downloaded software renderer isn't the build VDM's list of checked builds names, so it wasn't installed",
         )
         .to_owned(),
     }
 }
 
-/// Why MDM's list of the ffmpeg builds it checked let none in, in the interface language.
-fn ffmpeg_list(why: &mdm_tools::ffmpeg::ListError) -> String {
-    use mdm_tools::ffmpeg::ListError as L;
+/// Why VDM's list of the ffmpeg builds it checked let none in, in the interface language.
+fn ffmpeg_list(why: &vdm_tools::ffmpeg::ListError) -> String {
+    use vdm_tools::ffmpeg::ListError as L;
     match why {
         L::Unavailable(e) => fmt(
-            // i18n: error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-            t("MDM's list of checked ffmpeg builds could not be downloaded: {error}"),
+            // i18n: error installing ffmpeg: VDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+            t("VDM's list of checked ffmpeg builds could not be downloaded: {error}"),
             &[("error", &tools(e))],
         ),
         L::Unsigned => t(
-            // i18n: error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
-            "MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed",
+            // i18n: error installing ffmpeg: the list of builds VDM accepts doesn't carry VDM's own signature
+            "VDM's list of checked ffmpeg builds isn't signed by VDM's key, so ffmpeg wasn't installed",
         )
         .to_owned(),
         L::Older { .. } => t(
-            // i18n: error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
-            "MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed",
+            // i18n: error installing ffmpeg: the list of builds VDM accepts is older than one this copy of VDM already used (it never goes back to an older list)
+            "VDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed",
         )
         .to_owned(),
         L::Unreadable(detail) => fmt(
-            // i18n: error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
-            t("MDM's list of checked ffmpeg builds can't be read ({detail})"),
+            // i18n: error installing ffmpeg: the list of builds VDM accepts couldn't be read; {detail} = the technical detail, in English
+            t("VDM's list of checked ffmpeg builds can't be read ({detail})"),
             &[("detail", detail)],
         ),
-        // i18n: error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
-        L::NoBuild(_) => t("MDM's list of checked ffmpeg builds has none for this computer").to_owned(),
+        // i18n: error installing ffmpeg: the list of builds VDM accepts has none for this computer's system and processor
+        L::NoBuild(_) => t("VDM's list of checked ffmpeg builds has none for this computer").to_owned(),
         L::NotListed => t(
-            // i18n: error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
-            "the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed",
+            // i18n: error installing ffmpeg: the file downloaded isn't the build named in the list of builds VDM accepts (its checksum differs), so it was thrown away
+            "the downloaded ffmpeg isn't the build VDM's list of checked builds names, so it wasn't installed",
         )
         .to_owned(),
     }
@@ -528,13 +528,13 @@ fn ffmpeg_list(why: &mdm_tools::ffmpeg::ListError) -> String {
 /// Why a helper's server (`host`) couldn't be reached, by the kind of failure (#816): a failed
 /// connection through the proxy set in Options is that proxy's. `cause`: the system's words,
 /// kept for a failure of no known kind.
-fn reach(host: &str, fault: mdm_engine::fault::Fault, cause: Option<&str>) -> String {
-    use mdm_engine::fault::Fault as F;
+fn reach(host: &str, fault: vdm_engine::fault::Fault, cause: Option<&str>) -> String {
+    use vdm_engine::fault::Fault as F;
     if connecting(fault)
         && let Some(proxy) = own_proxy()
     {
         return fmt(
-            // i18n: a helper (yt-dlp, ffmpeg) couldn't be downloaded: the proxy set in Options ({proxy}, its address) didn't let MDM connect
+            // i18n: a helper (yt-dlp, ffmpeg) couldn't be downloaded: the proxy set in Options ({proxy}, its address) didn't let VDM connect
             t("could not connect through the proxy {proxy}"),
             &[("proxy", &ltr(&proxy))],
         );
@@ -584,8 +584,8 @@ fn reach(host: &str, fault: mdm_engine::fault::Fault, cause: Option<&str>) -> St
 }
 
 /// Whether `fault` is a connection that didn't open (through a proxy, the proxy's).
-fn connecting(fault: mdm_engine::fault::Fault) -> bool {
-    use mdm_engine::fault::Fault as F;
+fn connecting(fault: vdm_engine::fault::Fault) -> bool {
+    use vdm_engine::fault::Fault as F;
     matches!(
         fault,
         F::NoSuchHost | F::Refused | F::Reset | F::Unreachable | F::TimedOut
@@ -596,7 +596,7 @@ fn connecting(fault: mdm_engine::fault::Fault) -> bool {
 /// connections, which the helpers' all are.
 fn own_proxy() -> Option<String> {
     match crate::settings::own_net().proxy {
-        mdm_engine::Proxy::Manual {
+        vdm_engine::Proxy::Manual {
             url, https: true, ..
         } => {
             let u = url::Url::parse(&url).ok()?;
@@ -611,8 +611,8 @@ fn own_proxy() -> Option<String> {
 }
 
 /// The system's words for a network failure of `e` (its deepest cause), without an address.
-fn cause_of(e: &mdm_tools::Error) -> Option<String> {
-    let mdm_tools::Error::Http(e) = e else {
+fn cause_of(e: &vdm_tools::Error) -> Option<String> {
+    let vdm_tools::Error::Http(e) = e else {
         return None;
     };
     let mut cause = None;
@@ -628,15 +628,15 @@ fn cause_of(e: &mdm_tools::Error) -> Option<String> {
 
 /// What to do when helper `name` (yt-dlp, ffmpeg, gallery-dl) couldn't be downloaded (#816), for
 /// why; None when its message says it all (a disk's error, a release not as expected).
-pub fn tools_advice(e: &mdm_tools::Error, name: &str) -> Option<String> {
-    use mdm_engine::fault::Fault as F;
-    use mdm_tools::ffmpeg::ListError;
+pub fn tools_advice(e: &vdm_tools::Error, name: &str) -> Option<String> {
+    use vdm_engine::fault::Fault as F;
+    use vdm_tools::ffmpeg::ListError;
     let fault = match e {
-        mdm_tools::Error::BadChecksum => F::CutShort,
+        vdm_tools::Error::BadChecksum => F::CutShort,
         // ffmpeg's list: what the failure to fetch it calls for, else another try later.
-        mdm_tools::Error::FfmpegList(ListError::Unavailable(e))
-        | mdm_tools::Error::MesaList(ListError::Unavailable(e)) => return tools_advice(e, name),
-        mdm_tools::Error::FfmpegList(_) | mdm_tools::Error::MesaList(_) => F::CutShort,
+        vdm_tools::Error::FfmpegList(ListError::Unavailable(e))
+        | vdm_tools::Error::MesaList(ListError::Unavailable(e)) => return tools_advice(e, name),
+        vdm_tools::Error::FfmpegList(_) | vdm_tools::Error::MesaList(_) => F::CutShort,
         _ => e.network()?.1,
     };
     let text = match fault {
@@ -671,7 +671,7 @@ pub fn tools_advice(e: &mdm_tools::Error, name: &str) -> Option<String> {
 
 /// [`tools`], then [`tools_advice`] when there is some: one text for a window that has room for
 /// it (or shows it whole on hover).
-pub fn tools_and_advice(e: &mdm_tools::Error, name: &str) -> String {
+pub fn tools_and_advice(e: &vdm_tools::Error, name: &str) -> String {
     let problem = tools(e);
     match tools_advice(e, name) {
         Some(advice) => fmt(
@@ -758,7 +758,7 @@ mod tests {
     /// #762: a refused certificate says it is the certificate, and what is wrong with it.
     #[test]
     fn a_refused_certificate_is_named() {
-        use mdm_engine::CertProblem as P;
+        use vdm_engine::CertProblem as P;
         let all = [
             P::Expired,
             P::NotYetValid,
@@ -784,7 +784,7 @@ mod tests {
 
         let expired = describe(&Error::Certificate(CertRefusal {
             problem: P::Expired,
-            info: Some(Box::new(mdm_engine::CertInfo {
+            info: Some(Box::new(vdm_engine::CertInfo {
                 host: "nas.local".into(),
                 port: 8443,
                 sha256: "ab".repeat(32),
@@ -797,7 +797,7 @@ mod tests {
 
         let self_signed = describe(&Error::Certificate(CertRefusal {
             problem: P::Untrusted,
-            info: Some(Box::new(mdm_engine::CertInfo {
+            info: Some(Box::new(vdm_engine::CertInfo {
                 host: "nas.local".into(),
                 port: 8443,
                 sha256: "cd".repeat(32),
@@ -812,7 +812,7 @@ mod tests {
     /// #816: a helper that couldn't be downloaded names the server and why, and says what to do.
     #[test]
     fn a_helper_failure_names_its_server() {
-        let e = mdm_tools::Error::Download {
+        let e = vdm_tools::Error::Download {
             host: "api.github.com".into(),
             error: Error::Status(reqwest::StatusCode::FORBIDDEN),
         };
@@ -826,12 +826,12 @@ mod tests {
             advice.contains("yt-dlp") && advice.contains("Use another program"),
             "{advice}"
         );
-        let cut = mdm_tools::Error::Download {
+        let cut = vdm_tools::Error::Download {
             host: "github.com".into(),
             error: Error::ShortBody,
         };
         assert!(tools(&cut).contains("cut short"));
-        let disk = mdm_tools::Error::Io(std::io::Error::other("full"));
+        let disk = vdm_tools::Error::Io(std::io::Error::other("full"));
         assert!(tools_advice(&disk, "yt-dlp").is_none());
     }
 
@@ -839,22 +839,22 @@ mod tests {
     /// what to do; one that couldn't be fetched names the server and why, as any helper's does.
     #[test]
     fn ffmpeg_refused_by_its_list_says_why() {
-        use mdm_tools::ffmpeg::ListError as L;
-        let list = |why| mdm_tools::Error::FfmpegList(why);
-        let gone = list(L::Unavailable(Box::new(mdm_tools::Error::Download {
+        use vdm_tools::ffmpeg::ListError as L;
+        let list = |why| vdm_tools::Error::FfmpegList(why);
+        let gone = list(L::Unavailable(Box::new(vdm_tools::Error::Download {
             host: "github.com".into(),
             error: Error::Status(reqwest::StatusCode::NOT_FOUND),
         })));
         let text = tools(&gone);
         assert!(
-            text.starts_with("MDM's list of checked ffmpeg builds could not be downloaded")
+            text.starts_with("VDM's list of checked ffmpeg builds could not be downloaded")
                 && text.contains("github.com")
                 && text.contains("404"),
             "the list's download failure isn't worded as expected"
         );
         assert!(tools_advice(&gone, "ffmpeg").unwrap().contains("ffmpeg"));
         for (why, says) in [
-            (L::Unsigned, "isn't signed by MDM's key"),
+            (L::Unsigned, "isn't signed by VDM's key"),
             (
                 L::Older { got: 4, seen: 5 },
                 "is older than one already used",

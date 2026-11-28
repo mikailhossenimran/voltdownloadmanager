@@ -1,5 +1,5 @@
 //! Torrents through the service (#44): a magnet link goes to the user's account, the service
-//! downloads the torrent on its own servers, and its files then come over HTTP through MDM's
+//! downloads the torrent on its own servers, and its files then come over HTTP through VDM's
 //! engine (every connection, resume). Nothing connects to peers from this computer. A `.torrent`
 //! file is sent as its magnet link (the app makes it: its hash, name and trackers).
 //!
@@ -21,8 +21,8 @@ use std::path::{Component, Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use mdm_engine::download::{SegmentView, State};
-use mdm_engine::{Destination, Download, ServiceFault, Snapshot};
+use vdm_engine::download::{SegmentView, State};
+use vdm_engine::{Destination, Download, ServiceFault, Snapshot};
 use serde::Deserialize;
 use tokio_util::sync::CancellationToken;
 use url::Url;
@@ -38,7 +38,7 @@ pub enum Status {
         what: String,
     },
     /// Done on its servers: the torrent's name and files; `partial` when the service's list of
-    /// them was cut short (Premiumize: more folders than MDM lists), the files found still are.
+    /// them was cut short (Premiumize: more folders than VDM lists), the files found still are.
     Ready {
         name: String,
         files: Vec<RemoteFile>,
@@ -171,7 +171,7 @@ impl Debrid {
 }
 
 /// A path from the service, made safe to write under the torrent's folder: each part a file
-/// name MDM accepts, no `..`, no root, nothing empty. None: nothing usable is left.
+/// name VDM accepts, no `..`, no root, nothing empty. None: nothing usable is left.
 pub fn safe_path(path: &str) -> Option<PathBuf> {
     let mut out = PathBuf::new();
     for part in path.split(['/', '\\']) {
@@ -182,7 +182,7 @@ pub fn safe_path(path: &str) -> Option<PathBuf> {
         if part == ".." {
             return None;
         }
-        let clean = mdm_engine::naming::sanitize(part);
+        let clean = vdm_engine::naming::sanitize(part);
         if clean.is_empty()
             || Path::new(&clean)
                 .components()
@@ -215,7 +215,7 @@ pub struct Order {
     pub files: Option<Vec<String>>,
     /// The downloads' options (connections, proxy, DNS, adapter, speed limit); the unlocker is
     /// set here.
-    pub net: mdm_engine::Options,
+    pub net: vdm_engine::Options,
     /// How often the service is asked while it works.
     pub poll: Duration,
 }
@@ -415,7 +415,7 @@ impl RemoteTorrent {
         let unlocker = match s.account.service {
             ServiceKind::Premiumize | ServiceKind::TorBox => None,
             _ => Some(Arc::new(crate::AccountUnlocker { session: s.clone() })
-                as Arc<dyn mdm_engine::Unlocker>),
+                as Arc<dyn vdm_engine::Unlocker>),
         };
         // As torrent programs do: one file goes into the folder itself, several into a folder
         // named after the torrent (a path that already starts with that name isn't doubled).
@@ -453,7 +453,7 @@ impl RemoteTorrent {
         for f in &files {
             let link = Url::parse(&f.link).map_err(|_| {
                 Fault::Service(ServiceFault::Other(
-                    "the service gave a link MDM can't read".into(),
+                    "the service gave a link VDM can't read".into(),
                 ))
             })?;
             let chosen_rel = if !multi {
@@ -484,7 +484,7 @@ impl RemoteTorrent {
             // downloads beside it, under the engine's next numbered name.
             if !dest.as_os_str().is_empty()
                 && dest.is_file()
-                && !mdm_engine::state::state_path(&dest).exists()
+                && !vdm_engine::state::state_path(&dest).exists()
                 && (f.size == 0 || std::fs::metadata(&dest).is_ok_and(|m| m.len() == f.size))
             {
                 let mut sh = self.shared.lock().unwrap();
@@ -496,11 +496,11 @@ impl RemoteTorrent {
                 }
                 continue;
             }
-            let opts = mdm_engine::Options {
+            let opts = vdm_engine::Options {
                 unlocker: unlocker.clone(),
                 ..order.net.clone()
             };
-            let state = mdm_engine::state::state_path(&dest);
+            let state = vdm_engine::state::state_path(&dest);
             let dl = if !dest.as_os_str().is_empty() && state.exists() {
                 Download::resume(state, Default::default(), opts.clone())
                     .unwrap_or_else(|_| Download::start(request(&link, &dest, &folder), opts))
@@ -541,7 +541,7 @@ impl RemoteTorrent {
                 return Err(cancelled());
             }
             let out = dl.wait().await.map_err(|e| match e {
-                mdm_engine::Error::Refused(mdm_engine::Refusal::Service { fault, .. }) => {
+                vdm_engine::Error::Refused(vdm_engine::Refusal::Service { fault, .. }) => {
                     Fault::Service(fault)
                 }
                 e => Fault::Service(ServiceFault::Other(e.to_string())),
@@ -647,7 +647,7 @@ impl RemoteTorrent {
             .cloned()
             .chain(running)
             .enumerate()
-            .map(|(i, (at, text))| mdm_engine::download::Event {
+            .map(|(i, (at, text))| vdm_engine::download::Event {
                 seq: i as u64 + 1,
                 at,
                 text,
@@ -674,7 +674,7 @@ impl RemoteTorrent {
             error: sh.error.clone(),
             // Said in the interface language by the app, as a link's refusal is.
             failure: sh.failure.clone().map(|fault| {
-                mdm_engine::Error::Refused(mdm_engine::Refusal::Service {
+                vdm_engine::Error::Refused(vdm_engine::Refusal::Service {
                     service: sh.service.to_owned(),
                     fault,
                 })
@@ -726,8 +726,8 @@ pub(crate) fn chosen(
         .collect())
 }
 
-fn request(link: &Url, dest: &Path, folder: &Path) -> mdm_engine::Request {
-    mdm_engine::Request {
+fn request(link: &Url, dest: &Path, folder: &Path) -> vdm_engine::Request {
+    vdm_engine::Request {
         url: link.clone(),
         headers: Default::default(),
         dest: if dest.as_os_str().is_empty() {
@@ -955,7 +955,7 @@ mod tests {
         assert_eq!(safe_path("ok/../../evil"), None);
         assert_eq!(safe_path(""), None);
         assert_eq!(safe_path("///"), None);
-        // Each part a name MDM writes: no drive, no reserved characters.
+        // Each part a name VDM writes: no drive, no reserved characters.
         let p = safe_path("C:/x<y>.txt").unwrap();
         assert!(
             p.components().all(|c| matches!(c, Component::Normal(_))),

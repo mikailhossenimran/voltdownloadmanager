@@ -1,4 +1,4 @@
-# Mister Download Manager in Cherokee (ᏣᎳᎩ): tools/i18n/translate.py
+# Volt Download Manager in Cherokee (ᏣᎳᎩ): tools/i18n/translate.py
 # writes the rows marked '#, machine'; a native speaker deletes that line after checking.
 # context	source	translation (craft-i18n format, rows as in en.tsv)
 @id	language.name	ᏣᎳᎩ
@@ -8,7 +8,7 @@
 #, machine
 @plural	Also delete the {n} file from disk|Also delete the {n} files from disk	ᎠᏍᏉᏯ {n} ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ|ᎠᏍᏉᏯ {n} ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ
 #. count in cnl.rs
-#. Click'n'Load window: a page whose web site the browser doesn't name, so MDM can't tell which site it is
+#. Click'n'Load window: a page whose web site the browser doesn't name, so VDM can't tell which site it is
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	An unknown site wants to send {n} link to Link grabber.|An unknown site wants to send {n} links to Link grabber.	ᏂᎦᏔᎲᎾ ས་ᏚᏓᏢᏒᎢ ᎤᏚᎵᎭ {n} ᎠᏕᎳᏗᏗᏍᏙᏗ ᎦᏟᏐᏗᏱ ᎦᏟᏐᏗᏍᎩ.|ᏂᎦᏔᎲᎾ ས་ᏚᏓᏢᏒᎢ ᎤᏚᎵᎭ {n} ᎠᏕᎳᏗᏗᏍᏙᏗ ᎦᏟᏐᏗᏱ ᎦᏟᏐᏗᏍᎩ.
@@ -26,7 +26,7 @@
 #. never shown for a single download
 #. {n} = a number (keep the braces as they are)
 #, machine
-@plural	Are you sure you want to delete {n} download from Mister Download Manager list of downloads?|Are you sure you want to delete these {n} downloads from Mister Download Manager list of downloads?	ᏣᎪᏩᏛᏗᏍᎪ ᏣᏚᎵᎭ {n} ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ Mister Download Manager ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ?|ᏣᎪᏩᏛᏗᏍᎪ ᏣᏚᎵᎭ {n} ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ Mister Download Manager ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ?
+@plural	Are you sure you want to delete {n} download from Volt Download Manager list of downloads?|Are you sure you want to delete these {n} downloads from Volt Download Manager list of downloads?	ᏣᎪᏩᏛᏗᏍᎪ ᏣᏚᎵᎭ {n} ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ Volt Download Manager ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ?|ᏣᎪᏩᏛᏗᏍᎪ ᏣᏚᎵᎭ {n} ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ Volt Download Manager ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ?
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers that answered
 #. {n} = a number (keep the braces as they are)
@@ -177,7 +177,7 @@
 #, machine
 @plural	{n} tracker: {peers}|{n} trackers: {peers}	{n} ᏚᏓᏟᏌᏅᎯ: {peers}|{n} ᏚᏓᏟᏌᏅᎯ: {peers}
 #. count in the main window
-#. the tip of MDM's notification area (tray) icon: {n} windows of MDM (Download complete...) wait while a full-screen game, app or presentation is on, and show when the user is back
+#. the tip of VDM's notification area (tray) icon: {n} windows of VDM (Download complete...) wait while a full-screen game, app or presentation is on, and show when the user is back
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} window waits until you're back|{n} windows wait until you're back	{n} ᏗᎦᏘᏓ ᎢᎪᎯᏛ ᎭᎷᎩ|{n} ᏗᎦᏘᏓ ᎢᎪᎯᏛ ᎭᎷᎩ
@@ -213,7 +213,7 @@
 #. text in the Options window
 #. tooltip of "Don't show pop-ups while a full-screen app or presentation is running"
 #, machine
-	"Download complete" and the other windows MDM opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show	“ᎠᏍᏆᏙᏅᎯ” ᎠᎴ ᎠᏂᏐᎢ MDM ᎤᏩᏒᏉ ᏧᏍᏚᎢᏍᏗ ᏗᎦᎴᏴᏗᏍᏗ ᏓᎦᏘᏓ ᎢᏳᏃ ᎤᏍᏆᏂᎪᏗ ᎢᏗᏓᏍᏗ, ᎢᏗᏓᏍᏗ ᎠᎴ ᏗᎧᏃᎩᏍᏗ, ᏗᏓᎾᏄᎪᏫᏍᏗ ᎠᎴ ᎤᏍᏚᎢᏛ ᏗᏓᎴᏴᏗᏍᏗ ᎨᏒᎢ, ᎠᎴ ᏓᎾᏄᎪᏥ ᎢᏳᏃ ᎢᎯᎷᏨᎭ. ᏗᎦᎴᏴᏗᏍᏗ ᏂᎯ ᎢᏍᏚᎢᏍᏗ, ᎠᎴ ᏗᏕᏙᏗ ᎢᏣᏛᎿᏗᏍᏗ ᎨᏒᎢ, ᏂᎪᎯᎸ ᏓᎾᏄᎪᏥ.
+	"Download complete" and the other windows VDM opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show	“ᎠᏍᏆᏙᏅᎯ” ᎠᎴ ᎠᏂᏐᎢ VDM ᎤᏩᏒᏉ ᏧᏍᏚᎢᏍᏗ ᏗᎦᎴᏴᏗᏍᏗ ᏓᎦᏘᏓ ᎢᏳᏃ ᎤᏍᏆᏂᎪᏗ ᎢᏗᏓᏍᏗ, ᎢᏗᏓᏍᏗ ᎠᎴ ᏗᎧᏃᎩᏍᏗ, ᏗᏓᎾᏄᎪᏫᏍᏗ ᎠᎴ ᎤᏍᏚᎢᏛ ᏗᏓᎴᏴᏗᏍᏗ ᎨᏒᎢ, ᎠᎴ ᏓᎾᏄᎪᏥ ᎢᏳᏃ ᎢᎯᎷᏨᎭ. ᏗᎦᎴᏴᏗᏍᏗ ᏂᎯ ᎢᏍᏚᎢᏍᏗ, ᎠᎴ ᏗᏕᏙᏗ ᎢᏣᏛᎿᏗᏍᏗ ᎨᏒᎢ, ᏂᎪᎯᎸ ᏓᎾᏄᎪᏥ.
 #. text in the settings
 #. Options → DNS: a server address typed isn't an IP address; {what} is what was typed
 #, machine
@@ -302,7 +302,7 @@
 #. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 #, machine
-	A debrid service downloads a file host's link with your own paid account and gives MDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Debrid service ᏓвантаᎭ ᏗᎦᎪᏗ ᏗᏍᏆᏂᎪᏗᏍᎩ ᎤᏤᎵ ᑲᏕᎬ ᏣᏤᎵ ᎠᎫᏴᏛ ᏗᏣᏙᎳᎥᏍᏙᏗ ᎬᏗ, ᎠᎴ MDM ᎦᏯᎳᏗᏍᏗ ᑲᏕᎬ ᎠძლᎰ. ᏣᏤᎵ ᎤᏩᏒ ᏗᏣᏙᎳᎥᏍᏙᏗ ᏕᏣᏙᏔᏅᎭ: ᏗᏣᏙᎳᎥᏍᏙᏗ ᎠᎴ ᎤᏤᎵ ᑲᏕᎬᎢ ᎠᏂᏐᎢ ᏗᏁᏗ ᏗᎦᎸᏫᏍᏓᏁᏗ ᎤᏤᎵ ᏗᎧᏃᏩᏛᏍᏗ ᎠᏲᏍᏗᎭ ᎠᎴ ᎤᏂᏑᎳᎪᏙᏗ ᏱᎩ. ᏗᏓвантаᏗ ᏗᏟᎶᏍᏙᏗ ᎦᏳᎳ ᎤᎴᏅᎲᎢ ᎾᏍᎩᏯᏉ ᎨᏒᎢ.
+	A debrid service downloads a file host's link with your own paid account and gives VDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	Debrid service ᏓвантаᎭ ᏗᎦᎪᏗ ᏗᏍᏆᏂᎪᏗᏍᎩ ᎤᏤᎵ ᑲᏕᎬ ᏣᏤᎵ ᎠᎫᏴᏛ ᏗᏣᏙᎳᎥᏍᏙᏗ ᎬᏗ, ᎠᎴ VDM ᎦᏯᎳᏗᏍᏗ ᑲᏕᎬ ᎠძლᎰ. ᏣᏤᎵ ᎤᏩᏒ ᏗᏣᏙᎳᎥᏍᏙᏗ ᏕᏣᏙᏔᏅᎭ: ᏗᏣᏙᎳᎥᏍᏙᏗ ᎠᎴ ᎤᏤᎵ ᑲᏕᎬᎢ ᎠᏂᏐᎢ ᏗᏁᏗ ᏗᎦᎸᏫᏍᏓᏁᏗ ᎤᏤᎵ ᏗᎧᏃᏩᏛᏍᏗ ᎠᏲᏍᏗᎭ ᎠᎴ ᎤᏂᏑᎳᎪᏙᏗ ᏱᎩ. ᏗᏓвантаᏗ ᏗᏟᎶᏍᏙᏗ ᎦᏳᎳ ᎤᎴᏅᎲᎢ ᎾᏍᎩᏯᏉ ᎨᏒᎢ.
 #. text in a download's progress window
 #. reason shown on the Rename box when the entered name ends with a period
 #, machine
@@ -349,7 +349,7 @@
 #, machine
 	A single-file torrent keeps its name	ᏌᏉ ᎪᏪᎵ torrent ᏚᏙᎥ ᎠᏍᏆᏂᎪᏗ
 #. text in the Add torrent window
-#. Add trackers: MDM never contacts a tracker on this computer or the local network
+#. Add trackers: VDM never contacts a tracker on this computer or the local network
 #, machine
 	A tracker on this computer or the local network is never contacted: {line}	ᏗᎦᏙᎯ ᎯᎠ ᎢᏗᏓᏟᏌᏅᎢ ᎠᎴ ᎾᎥᎢ ᏚᎾᏓᏟᏌᏅᎢ ᎥᏝ ᎢᎸᎯᏳ ᏱᏚᎾᏓᏟᏌᏅ: {line}
 #. text in extracting archives (a download's log, the Archive password window)
@@ -358,7 +358,7 @@
 	a volume of it is missing	ᎤᏓᎦᎵᏍᏔᏅᎯ ᎤᏓᎷᎸᎢ
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	About Mister Download Manager	Mister Download Manager ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ
+	About Volt Download Manager	Volt Download Manager ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ
 #. text in whereis.rs
 #. a download's server's round trip: {ms} a number of milliseconds, {reach} near, medium or far
 #, machine
@@ -418,7 +418,7 @@
 #. window title in extension.rs
 #. title of the window that offers the browser extension
 #, machine
-	Add Mister Download Manager to your browser	Mister Download Manager ᎢᏣᎳᎩᏍᎩ ᏗᏟᎶᏍᏔᏅᎯ ᏗᎪᏪᎵ
+	Add Volt Download Manager to your browser	Volt Download Manager ᎢᏣᎳᎩᏍᎩ ᏗᏟᎶᏍᏔᏅᎯ ᏗᎪᏪᎵ
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
 #, machine
@@ -484,9 +484,9 @@
 #, machine
 	Added.	ᏃᎮᏛ.
 #. text in remote.rs
-#. remote control page (on a phone): a magnet link or .torrent file was added; MDM reads the torrent's files first
+#. remote control page (on a phone): a magnet link or .torrent file was added; VDM reads the torrent's files first
 #, machine
-	Added. MDM is reading the torrent: it joins the list in a moment.	ᏃᎮᏛ. MDM ᏓᎪᎵᏰᎠ ᎤᏃᎴᎢ: ᏂᎪᎯᎸᎾ ᏓᎪᏢᏂ.
+	Added. VDM is reading the torrent: it joins the list in a moment.	ᏃᎮᏛ. VDM ᏓᎪᎵᏰᎠ ᎤᏃᎴᎢ: ᏂᎪᎯᎸᎾ ᏓᎪᏢᏂ.
 #. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
 #. noun: the web address (URL)
 #. column title: the web address (URL)
@@ -570,7 +570,7 @@
 #, machine
 	Already reported as issue #{number}: {title}	ᎢᎬᏱ ᎦᎴᏴᏍᏔᏅᎯ ᎾᏍᎩ ᎤᎾᏕᏯᏔᏛᎢ #{number}: {title}
 #. checkbox in crashui.rs
-#. crash report window: checkbox; the .dmp file holds what MDM had in memory
+#. crash report window: checkbox; the .dmp file holds what VDM had in memory
 #, machine
 	Also attach the crash data (.dmp): it may hold addresses, cookies and passwords	ᎠᎴ ᎦᎸᎳᏗᏢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ (.dmp): ᎾᏍᎩ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ, ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ, ᎠᎴ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ
 #. text in a dialog box
@@ -589,7 +589,7 @@
 	Always into a folder named after it	ᏂᎪᎯᎸᎢ ᎢᏗᎦᎴᏴᏔᏅᎯ ᏚᏙᎥ ᎢᏗᎦᎴᏴᏔᏅᎯ
 #. checkbox in a dialog box
 #, machine
-	Always turn on Speed Limiter on Mister Download Manager startup	ᏂᎪᎯᎸ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ Mister Download Manager ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ
+	Always turn on Speed Limiter on Volt Download Manager startup	ᏂᎪᎯᎸ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ Volt Download Manager ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ
 #. text in regional.rs; text in the Scheduler window
 #. before noon, after a time of day (12-hour clock). Its pair is "PM": write both the same way (this language's own short marks, or both kept as AM and PM)
 #, machine
@@ -655,7 +655,7 @@
 #. text in a dialog box
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Are you sure you want to delete "{name}" from Mister Download Manager list of downloads?	ᏣᎪᏩᏛᏗᏍᎪ ᏣᏚᎵᎭ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ "{name}" ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ Mister Download Manager ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ?
+	Are you sure you want to delete "{name}" from Volt Download Manager list of downloads?	ᏣᎪᏩᏛᏗᏍᎪ ᏣᏚᎵᎭ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ "{name}" ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ Volt Download Manager ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ?
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -717,7 +717,7 @@
 	Austria	ᎠᏍᏟᏯ
 #. checkbox in the Options window; text in the Options window
 #. Options → Download panels → Button size: the round button in a feed and over a small video, the button with its words over a big one (the default)
-#. checkbox: the User-Agent is the default browser's, which MDM finds itself
+#. checkbox: the User-Agent is the default browser's, which VDM finds itself
 #, machine
 	Automatic	ᎪᎯᎨ
 #. text in remote.rs
@@ -804,7 +804,7 @@
 	Bosnia and Herzegovina	ᏉᏍᏂᎠ ᎠᎴ ᎲᏤᎪᏫᎾ
 #. text in helpers.rs
 #, machine
-	Both are open source. MDM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	ᎢᏧᎳ ᏂᏚᎾᏓᏁᎸᎾ. MDM ᏚᎾᏓᏁᎸᎢ ᏗᏓᏂᏱᏍᎩ ᏕᎬᏔᏗᏍᎪᎢ ᎠᎴ ᏕᎦᏁᎷᎩᏍᎪᎢ ᏂᏓᏓᏁᎸᎢ ᏚᏙᎥᎢ ᎢᎬᏱ ᏂᏚᎾᏓᏁᎸᎾ. 100 MB ᎢᏴᏛ, ᏌᏉ.
+	Both are open source. VDM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	ᎢᏧᎳ ᏂᏚᎾᏓᏁᎸᎾ. VDM ᏚᎾᏓᏁᎸᎢ ᏗᏓᏂᏱᏍᎩ ᏕᎬᏔᏗᏍᎪᎢ ᎠᎴ ᏕᎦᏁᎷᎩᏍᎪᎢ ᏂᏓᏓᏁᎸᎢ ᏚᏙᎥᎢ ᎢᎬᏱ ᏂᏚᎾᏓᏁᎸᎾ. 100 MB ᎢᏴᏛ, ᏌᏉ.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -833,12 +833,12 @@
 #, machine
 	Browse...	ᏗᏯᏛᎯᏍᏗ...
 #. text in setup.rs
-#. a step of the first start's setup window: the extension that hands the browser's downloads to MDM
+#. a step of the first start's setup window: the extension that hands the browser's downloads to VDM
 #, machine
 	Browser extension	ᏗᏓᏟᎶᏍᏗ ᏗᎪᏪᎵ
 #. text in extension.rs
 #, machine
-	Browser integration isn't set up on this computer, so no browser can reach Mister Download Manager yet.	ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᎥᏝ ᏱᏚᎾᏙᏢᏒᎢ ᎯᎠ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ, ᎾᏍᎩ ᎢᏳᏍᏗ ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ Mister Download Manager ᎢᏯᏍᏗ.
+	Browser integration isn't set up on this computer, so no browser can reach Volt Download Manager yet.	ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᎥᏝ ᏱᏚᎾᏙᏢᏒᎢ ᎯᎠ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ, ᎾᏍᎩ ᎢᏳᏍᏗ ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ Volt Download Manager ᎢᏯᏍᏗ.
 #. page title in the Options window
 #, machine
 	Browser/System Integration	ᏗᏃᏔᏍᎩ/ᎠᏍᏆᏗᏍᏗ ᏗᏙᏯᏅᎯᏍᏗ
@@ -967,20 +967,20 @@
 #, machine
 	Check feeds every	ᏂᏓᏙᏓᏈᏒ ᏗᎦᎴᏴᏔᏅ ᏓᏓᏁᏟᏴᏏ
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in helpers.rs
-#. Helpers: button: look for newer versions of MDM's own helpers now, and install them
+#. Helpers: button: look for newer versions of VDM's own helpers now, and install them
 #, machine
 	Check for updates	ᏗᎦᏃᏍᏓᏅᎢ ᏚᎾᏓᏁᏟᏴᏒᎢ
 #. checkbox in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. check box in the update window: look for a new version every time MDM starts
+#. check box in the update window: look for a new version every time VDM starts
 #, machine
 	Check for updates at every start	ᎠᏓᎴᏂᏍᎬᎢ ᏂᎦᎥ ᎢᏳᏩᎪᏗ ᎢᏥᎧᏃᏗᏱ ᎢᏤᎢᏳᏍᏗ.
 #. text in helpers.rs
 #, machine
 	Check your connection, then try again, or get them later from the video window.	ᎢᏣᏙᎴᎰᎯ ᎢᏣᏓᏚᏓᏢᏒᎢ, ᎿᏉᏃ ᏔᎵᏁ ᎢᏣᏛᏅᎢᏍᏓ, ᎠᎴ ᎣᏂᏱ ᎢᏥᏩᏛᏗ ᎤᏃᎴᎢ ᏗᎧᏃᎩᏍᏗ ᏗᏓᏟᎶᏍᏗ ᎨᏒᎢ.
 #. text in the Options window
-#. tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
+#. tooltip of the close-setting: checked keeps VDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
 #, machine
-	Checked, closing the window keeps MDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits MDM	ᎢᏳᏃ ᎯᎠ ᎾᏍᎩ ᎧᏁᏌᎢ ᏚᏓᎷᏢᏔᏅᎯ ᎨᏎᏍᏗ, ᎿᏉ MDM ᏙᏱᏗᏢ ᏂᎦᎵᏍᏗᏍᎬᎾ ᎨᏎᏍᏗ ᎢᏳᏃ ᎾᏍᎩ ᎧᏁᏌᎢ ᎢᏍᏚᏢᏍᎨᏍᏗ: ᎾᏍᎩ ᎤᏕᎵᏛ ᎨᏎᏍᏗ ᎾᎿ ᎢᏳᏃ ᎾᏍᎩ ᎢᎬᏩᏛᏁᏗ ᎨᏎᏍᏗ, ᎠᎴ ᎢᏳᏃ ᎾᏍᎩ ᎢᎬᏩᏛᏁᏗ ᏂᎨᏒᎾ ᎨᏎᏍᏗ, ᎿᏉ ᎾᏍᎩ ᎤᏍᏗᎨᏍᏗ ᎨᏎᏍᏗ ᎾᎿ taskbar, ᎠᎴ downloads ᎢᎬᏱᏗᏢ ᏂᎦᎵᏍᏗᏍᎨᏍᏗ; ᎢᏳᏃ ᎯᎠ ᎾᏍᎩ ᎧᏁᏌᎢ ᏚᏓᎷᏢᏔᏅᎯ ᏂᎨᏒᎾ ᎨᏎᏍᏗ, ᎿᏉ ᎾᏍᎩ ᎧᏁᏌᎢ ᎢᏍᏚᏢᏍᎨᏍᏗ ᎿᏉ MDM ᏙᏱᏗᏢ ᏂᎦᎵᏍᏗᏍᎨᏍᏗ.
+	Checked, closing the window keeps VDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits VDM	ᎢᏳᏃ ᎯᎠ ᎾᏍᎩ ᎧᏁᏌᎢ ᏚᏓᎷᏢᏔᏅᎯ ᎨᏎᏍᏗ, ᎿᏉ VDM ᏙᏱᏗᏢ ᏂᎦᎵᏍᏗᏍᎬᎾ ᎨᏎᏍᏗ ᎢᏳᏃ ᎾᏍᎩ ᎧᏁᏌᎢ ᎢᏍᏚᏢᏍᎨᏍᏗ: ᎾᏍᎩ ᎤᏕᎵᏛ ᎨᏎᏍᏗ ᎾᎿ ᎢᏳᏃ ᎾᏍᎩ ᎢᎬᏩᏛᏁᏗ ᎨᏎᏍᏗ, ᎠᎴ ᎢᏳᏃ ᎾᏍᎩ ᎢᎬᏩᏛᏁᏗ ᏂᎨᏒᎾ ᎨᏎᏍᏗ, ᎿᏉ ᎾᏍᎩ ᎤᏍᏗᎨᏍᏗ ᎨᏎᏍᏗ ᎾᎿ taskbar, ᎠᎴ downloads ᎢᎬᏱᏗᏢ ᏂᎦᎵᏍᏗᏍᎨᏍᏗ; ᎢᏳᏃ ᎯᎠ ᎾᏍᎩ ᎧᏁᏌᎢ ᏚᏓᎷᏢᏔᏅᎯ ᏂᎨᏒᎾ ᎨᏎᏍᏗ, ᎿᏉ ᎾᏍᎩ ᎧᏁᏌᎢ ᎢᏍᏚᏢᏍᎨᏍᏗ ᎿᏉ VDM ᏙᏱᏗᏢ ᏂᎦᎵᏍᏗᏍᎨᏍᏗ.
 #. message or event log entry in the main window
 #. event log entry after Recheck: {have} and {total} are sizes ("1.2 GB of 4 GB there")
 #, machine
@@ -990,7 +990,7 @@
 #, machine
 	Checking every piece again	ᏂᎦᎥ ᎦᏅᎯᏓ ᏔᎵᏁ ᏚᎾᏓᏟᏌᏅ
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in helpers.rs
-#. Helpers: MDM is asking whether a newer version of a helper exists
+#. Helpers: VDM is asking whether a newer version of a helper exists
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Checking for updates...	ᏓᎦᏃᏍᏓᏅᎢ ᏚᎾᏓᏁᏟᏴᏒᎢ...
@@ -1010,7 +1010,7 @@
 #, machine
 	Checking the program...	ᎢᎬᎾᎯᏍᏗᏍᎬ...
 #. text in the Checksum window; text in extension.rs; text in the Link grabber window; text in helpers.rs; text in the Options window
-#. in the browser extension's window, while it reads whether the browsers can reach MDM (a moment, usually)
+#. in the browser extension's window, while it reads whether the browsers can reach VDM (a moment, usually)
 #. Test browser integration, while it reads where browser integration stands (a moment, usually)
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -1041,7 +1041,7 @@
 	Choose a language	ᎦᎴᏴᏍᏗ ᎦᏬᏂᎯᏍᏗ
 #. text in langpick.rs
 #, machine
-	Choose the language Mister Download Manager shows its windows in:	ᎦᎴᏴᏍᏗ ᎦᏬᏂᎯᏍᏗ Mister Download Manager ᏧᎾᏄᎪᏫᏍᏗ ᏚᎾ finestra ᎾᎿ:
+	Choose the language Volt Download Manager shows its windows in:	ᎦᎴᏴᏍᏗ ᎦᏬᏂᎯᏍᏗ Volt Download Manager ᏧᎾᏄᎪᏫᏍᏗ ᏚᎾ finestra ᎾᎿ:
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the title of the window, and the tooltip of the button, that pick a browser profile's folder
 #, machine
@@ -1152,7 +1152,7 @@
 #, machine
 	Connect over uTP too (UDP)	uTP ᎾᏍᏉ ᏗᎬᏔᏅᎯ ᏗᏙᏓᏕᏏ (UDP)
 #. text in extension.rs
-#. in the browser extension's window, beside a browser whose extension reached MDM
+#. in the browser extension's window, beside a browser whose extension reached VDM
 #, machine
 	Connected	ᏚᎾᏙᏢᏒᎢ
 #. text in extension.rs
@@ -1228,7 +1228,7 @@
 #, machine
 	Could not be read: {error}	ᎥᏝ ᏰᎵ ᏱᎪᎵᏰᏗ: {error}
 #. text in errors.rs
-#. a helper (yt-dlp, ffmpeg) couldn't be downloaded: the proxy set in Options ({proxy}, its address) didn't let MDM connect
+#. a helper (yt-dlp, ffmpeg) couldn't be downloaded: the proxy set in Options ({proxy}, its address) didn't let VDM connect
 #, machine
 	could not connect through the proxy {proxy}	ᎥᏝ ᏗᏙᏓᏕᏒᏗ ᏱᎩ proxy {proxy} ᎬᏔᏅᎯ
 #. text in errors.rs
@@ -1242,16 +1242,16 @@
 #, machine
 	could not reach {host} ({cause})	ᎥᏝ {host} ᏱᎦᎷᏩᏛᎮ ({cause})
 #. text in helpers.rs
-#. Helpers: the last update check failed (no network...); MDM checks again later by itself
+#. Helpers: the last update check failed (no network...); VDM checks again later by itself
 #, machine
-	Couldn't check for updates: MDM tries again later	ᎥᏝ ᎢᎬᏙᏗ ᏱᎩ ᏚᎾᏓᏁᏟᏴᏒᎢ: MDM ᏔᎵᏁ ᏓᎪᎵᏰᏏ ᎣᏂ
+	Couldn't check for updates: VDM tries again later	ᎥᏝ ᎢᎬᏙᏗ ᏱᎩ ᏚᎾᏓᏁᏟᏴᏒᎢ: VDM ᏔᎵᏁ ᏓᎪᎵᏰᏏ ᎣᏂ
 #. text in extracting archives (a download's log, the Archive password window)
 #. in a download's log: {name} is the archive's file name, {why} the reason
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	Couldn't extract {name}: {why}	ᎥᏝ ᎢᏗᎦᎴᏴᏔᏅᎯ {name}: {why}
 #. message or event log entry in the main window
-#. a video's or gallery's log: MDM couldn't look for a newer yt-dlp (or gallery-dl); {name} = its name, {error} = why
+#. a video's or gallery's log: VDM couldn't look for a newer yt-dlp (or gallery-dl); {name} = its name, {error} = why
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 #, machine
 	Couldn't look for a newer {name}: {error}	ᎥᏝ ᎢᎬᏙᏗ ᏱᎩ ᎢᏤ {name} ᏗᎪᎵᏰᏗ: {error}
@@ -1284,13 +1284,13 @@
 	Customize "Download progress" dialog	ᏗᎪᏢᏍᏗ "ᏗᎦᏃᏍᏓᏅᎢ ᎤᎾᏓᏟᏌᏅᎢ" ᏗᏓᏃᎮᏗ
 #. text in the Options window
 #, machine
-	Customize keys to prevent or force downloading with MDM	ᏗᎪᏢᏍᏗ ᏗᏍᏚᎢᏍᏗ ᏗᎦᏘᎴᏍᏗ ᎠᎴ ᏗᎦᏃᏍᏓᏅᎢ ᎤᎾᏓᏟᏌᏅᎢ MDM ᎢᎬᏗ
+	Customize keys to prevent or force downloading with VDM	ᏗᎪᏢᏍᏗ ᏗᏍᏚᎢᏍᏗ ᏗᎦᏘᎴᏍᏗ ᎠᎴ ᏗᎦᏃᏍᏓᏅᎢ ᎤᎾᏓᏟᏌᏅᎢ VDM ᎢᎬᏗ
 #. text in the Options window
 #, machine
-	Customize MDM Download panels in browsers	ᏗᎪᏢᏍᏗ MDM ᏗᎦᏃᏍᏓᏅᎢ ᏗᏓᏁᏟᏴᏍᏗ ᏗᏃᏔᏍᎩ ᎾᎿ
+	Customize VDM Download panels in browsers	ᏗᎪᏢᏍᏗ VDM ᏗᎦᏃᏍᏓᏅᎢ ᏗᏓᏁᏟᏴᏍᏗ ᏗᏃᏔᏍᎩ ᎾᎿ
 #. text in the Options window
 #, machine
-	Customize MDM menu items in context menu of browsers	ᏗᎪᏢᏍᏗ MDM ᏗᏓᏁᏟᏴᏍᏗ ᏗᏓᏁᏟᏴᏍᏗ ᏗᏃᏔᏍᎩ ᎾᎿ
+	Customize VDM menu items in context menu of browsers	ᏗᎪᏢᏍᏗ VDM ᏗᏓᏁᏟᏴᏍᏗ ᏗᏓᏁᏟᏴᏍᏗ ᏗᏃᏔᏍᎩ ᎾᎿ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1457,7 +1457,7 @@
 #, machine
 	Don't ask again	ᎢᎬᏱᏗᏢ ᎢᎦᏓᏛᏍᏗ
 #. text in the Options window
-#. checkbox, Options → Downloads: Download complete and MDM's other windows that open by themselves wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when the user is back
+#. checkbox, Options → Downloads: Download complete and VDM's other windows that open by themselves wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when the user is back
 #, machine
 	Don't show pop-ups while a full-screen app or presentation is running	ᏞᏍᏗ ᏚᎾᏓᎴᏅᏔᏅᎯ ᏗᏂᏃᏗᏱ ᎢᎬᏂᎨᏒ ᎢᎬᏁᎸᎩ ᎢᏳᏃ ᏂᎦᏛ-ᎠᏯᏔᏍᏗ ᎢᏗᏓᏛᏁᎯ ᎠᎴ ᏗᎧᏃᏗᏱ ᎢᎬᏂᎨᏒ ᎢᎬᏁᏗ ᏕᎦᎸᏫᏍᏓᏁᎮᏍᏗ
 #. checkbox in a dialog box
@@ -1495,9 +1495,9 @@
 #, machine
 	Download complete	ᏗᏗᏍᎪᏗᏱ ᎤᏍᏆᏛ
 #. text in the Options window
-#. Options, Downloads, under "Show download complete dialog": snoozed with "Until MDM restarts"
+#. Options, Downloads, under "Show download complete dialog": snoozed with "Until VDM restarts"
 #, machine
-	Download complete is snoozed until MDM restarts	ᏗᎦᎴᏴᏔᏅᎢ ᎤᏍᏆᏛᎯ ᎤᎸᏅᎯ MDM ᏔᎵᏁ ᎤᎴᏅᎲᎩ
+	Download complete is snoozed until VDM restarts	ᏗᎦᎴᏴᏔᏅᎢ ᎤᏍᏆᏛᎯ ᎤᎸᏅᎯ VDM ᏔᎵᏁ ᎤᎴᏅᎲᎩ
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": {time} when the snooze ends, like "14:30"
 #. {time} = a time of day (keep the braces as they are)
@@ -1614,14 +1614,14 @@
 #, machine
 	Downloading and verifying yt-dlp...	ᎠᎾᏛᏗ ᎠᎴ ᎠᎾᏙᎴᎰᏍᎬ yt-dlp...
 #. text in helpers.rs
-#. Video helpers: MDM's own yt-dlp is being downloaded
+#. Video helpers: VDM's own yt-dlp is being downloaded
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading MDM's own copy...	MDM ᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ...
+	Downloading VDM's own copy...	VDM ᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ...
 #. text in helpers.rs
-#. Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
+#. Helpers: VDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
 #, machine
-	Downloading MDM's own copy... {percent}%	MDM ᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ... {percent}%
+	Downloading VDM's own copy... {percent}%	VDM ᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ... {percent}%
 #. text in archtest.rs
 #. in a download's log: after its archive test found damaged files, only their bytes are downloaded again from the same server; {size} like "1.20 MB"
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1648,13 +1648,13 @@
 #, machine
 	Downloads complete	ᏗᎦᎴᏴᏔᏅᎢ ᎤᏍᏆᏛᎯ
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what Volt Download Manager is
 #, machine
 	Downloads files, videos and torrents	ᏕᎦᎸᏫᏍᏓᏁᎭ ᏗᏙᏓᏕᏒᎢ, ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎠᎴ torrents
 #. message or event log entry in the main window
-#. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
+#. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in VDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after MDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎤᏤᎵᎦ ᏗᎧᏃᏗᏱ ᏗᏙᏓᏕᏒᎢ ᏕᎦᎸᏫᏍᏓᏁᎭ MDM ᎤᏤᎵᎦ ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎾᏍᎩᏯ, MDM ᏔᎵᏁ ᎢᎬᎴᏅᎯ ᎾᏍᏉ; ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎥᏝ ᎢᏳᏩᎯᏓᏍᏗ ᏱᎩ. ᎾᏍᎩ ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎤᏩᏒ ᎢᏳᏩᎯᏓᏍᏗ ᎢᏳᎵᏍᏙᏗᏱ, ᏞᏍᏗ ᎢᎬᏂᎨᏒ ᎢᎬᏁᎸᎩ {options} → {general} → {checkbox}.
+	Downloads from a browser's private window stay in VDM's list like any other, also after VDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎤᏤᎵᎦ ᏗᎧᏃᏗᏱ ᏗᏙᏓᏕᏒᎢ ᏕᎦᎸᏫᏍᏓᏁᎭ VDM ᎤᏤᎵᎦ ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎾᏍᎩᏯ, VDM ᏔᎵᏁ ᎢᎬᎴᏅᎯ ᎾᏍᏉ; ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎥᏝ ᎢᏳᏩᎯᏓᏍᏗ ᏱᎩ. ᎾᏍᎩ ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎤᏩᏒ ᎢᏳᏩᎯᏓᏍᏗ ᎢᏳᎵᏍᏙᏗᏱ, ᏞᏍᏗ ᎢᎬᏂᎨᏒ ᎢᎬᏁᎸᎩ {options} → {general} → {checkbox}.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -1685,14 +1685,14 @@
 	Drag the file into a folder or an app	ᏙᎾᏏᏔ ᎠᏰᎵ ᎢᏗᏢ ᏗᎪᏪᎵ ᏗᏟᏴᏍᏗᏱ ᎠᎴ ᎢᏗᏢ ᎢᏓᏟᏴᏍᏗᏱ
 #. message or event log entry in the main window
 #, machine
-	Dragged out of Download complete and moved to a place MDM couldn't learn	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎢᏴᏛ ᏂᏨᎦ ᎠᎴ ᎢᏴᏛ ᏂᏨᎦ ᎾᏍᎩ MDM ᎥᏝ ᏱᎦᏙᎴᎰᏍᎨ
+	Dragged out of Download complete and moved to a place VDM couldn't learn	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎢᏴᏛ ᏂᏨᎦ ᎠᎴ ᎢᏴᏛ ᏂᏨᎦ ᎾᏍᎩ VDM ᎥᏝ ᏱᎦᏙᎴᎰᏍᎨ
 #. message or event log entry in the main window
 #, machine
 	Dragged out of Download complete and moved to {folder}	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎢᏴᏛ ᏂᏨᎦ ᎠᎴ ᎢᏴᏛ ᏂᏨᎦ {folder}
 #. message or event log entry in the main window
-#. a download's note: its file was dragged out of the download list and moved somewhere MDM can't tell (a program took it, the Recycle Bin)
+#. a download's note: its file was dragged out of the download list and moved somewhere VDM can't tell (a program took it, the Recycle Bin)
 #, machine
-	Dragged out of the list and moved to a place MDM couldn't learn	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎢᏴᏛ ᏂᏨᎦ ᎠᎴ ᎢᏴᏛ ᏂᏨᎦ ᎾᏍᎩ MDM ᎥᏝ ᏱᎦᏙᎴᎰᏍᎨ
+	Dragged out of the list and moved to a place VDM couldn't learn	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎢᏴᏛ ᏂᏨᎦ ᎠᎴ ᎢᏴᏛ ᏂᏨᎦ ᎾᏍᎩ VDM ᎥᏝ ᏱᎦᏙᎴᎰᏍᎨ
 #. message or event log entry in the main window
 #. a download's note: its file was dragged out of the download list and moved to that folder
 #, machine
@@ -1764,9 +1764,9 @@
 #, machine
 	Empty: the browser's, or the one set in Options	ᎤᏩᏒ: ᏗᎧᏃᏗᏱ ᎤᏤᎵᎦ, ᎠᎴ ᎾᏍᎩ Options ᏗᎧᏃᏗᏱ ᎢᏗᏢᏅᏙᏗ
 #. text in crashui.rs
-#. crash report window button: end the frozen MDM and start it again
+#. crash report window button: end the frozen VDM and start it again
 #, machine
-	End and restart MDM	ᎠᎴᏅᏗ ᎠᎴ ᏔᎵᏁ ᎤᎴᏅᏗ MDM
+	End and restart VDM	ᎠᎴᏅᏗ ᎠᎴ ᏔᎵᏁ ᎤᎴᏅᏗ VDM
 #. text in the Add torrent window
 #, machine
 	Enter a magnet link or choose a .torrent file	ᎪᏪᎶᏗ magnet link ᎾᏍᎩᎾᏃ ᎦᏑᏰᏍᏗ .torrent ᎢᏗᏢ
@@ -1857,7 +1857,7 @@
 	Exit	ᎠᏯᏙᎯᏍᏗ
 #. checkbox in a download's progress window; checkbox in the Scheduler window
 #, machine
-	Exit Mister Download Manager when done	ᎤᏓᏅᏍᏗ Mister Download Manager ᎿᏉ ᎤᏍᏆᏛᎯ
+	Exit Volt Download Manager when done	ᎤᏓᏅᏍᏗ Volt Download Manager ᎿᏉ ᎤᏍᏆᏛᎯ
 #. text in the Checksum window
 #, machine
 	Expected checksum (MD5, SHA-1, SHA-256, SHA-512 or CRC32):	ᎤᏚᎩ ᎢᎬᏒᎯ checksum (MD5, SHA-1, SHA-256, SHA-512 ᎾᏍᎩᎾᏃ CRC32):
@@ -2034,7 +2034,7 @@
 #, machine
 	Find	ᎤᎾᏙᎴᎰᎯᏍᏗ
 #. text in the Options window
-#. Options → Archives: button, shown once a 7-Zip program was chosen with "Use another program...": go back to the 7-Zip MDM finds on the computer by itself
+#. Options → Archives: button, shown once a 7-Zip program was chosen with "Use another program...": go back to the 7-Zip VDM finds on the computer by itself
 #, machine
 	Find 7-Zip automatically	7-Zip ᎤᏩᏒ ᎢᏗᏢᏅᏙᏗ
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -2121,7 +2121,7 @@
 #, machine
 	For example:  {address}	ᎾᏍᎩᏯ: {address}
 #. text in the Add torrent window
-#. Torrent settings, under the switch that makes MDM open magnet links and .torrent files (macOS, Linux)
+#. Torrent settings, under the switch that makes VDM open magnet links and .torrent files (macOS, Linux)
 #, machine
 	For your account only. Another app set as the default stays first.	ᏣᏤᎵ ᎠᏎᏍᏗᏉ. ᏅᏩᏓᎴ ᎢᏗᎬᏔᏅᎯ ᎢᎬᏱᏱ ᎨᏐᎢ.
 #. text in the Add torrent window
@@ -2131,7 +2131,7 @@
 #, machine
 	Force processes to terminate	ᏗᏓᎴᏂᏍᏗ ᏗᏓᎴᏂᏍᏗ ᏗᏓᎴᏂᏍᏗ
 #. text in remote.rs
-#. remote control page (on a phone): menu command: unpair this phone or computer from MDM
+#. remote control page (on a phone): menu command: unpair this phone or computer from VDM
 #, machine
 	Forget this device	ᎤᏅᏓᏗᏍᏗ ᎯᎠ ᎠᏓᏁᏟᏴᏍᏗ
 #. text in remote.rs
@@ -2188,11 +2188,11 @@
 #, machine
 	from a playlist (yt-dlp)	ᏗᏟᎶᏍᏔᏅᎯ ᎢᎬᎾᏗ (yt-dlp)
 #. text in the download list (sizes, speeds, status)
-#. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when MDM closes
+#. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and it is in memory only, gone from the list when VDM closes
 #, machine
-	From a private window: in memory only, gone from the list when MDM closes	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎤᏩᏒ ᎢᏳᏩᎯᏓᏍᏗ, MDM ᎢᏴᏛ ᏂᏨᎦ ᎢᏳᏃ MDM ᎢᏴᏛ ᏂᏨᎦ
+	From a private window: in memory only, gone from the list when VDM closes	ᏗᏙᏓᏕᏒᎢ ᏗᎧᏃᏗᏱ ᎤᏩᏒ ᎢᏳᏩᎯᏓᏍᏗ, VDM ᎢᏴᏛ ᏂᏨᎦ ᎢᏳᏃ VDM ᎢᏴᏛ ᏂᏨᎦ
 #. text in the download list (sizes, speeds, status)
-#. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and MDM's list keeps it after a restart (Options → General → Keep private-window downloads in the list)
+#. tooltip of the mark (a mask) before a download's status in the list: it came from a browser's private (incognito) window, and VDM's list keeps it after a restart (Options → General → Keep private-window downloads in the list)
 #, machine
 	From a private window: kept in the list	Ꮕ приватный window: ᎢᎬᏱᏗᏢ ᎢᎬᏁᎸᎢ
 #. message or event log entry in the main window
@@ -2376,11 +2376,11 @@
 #, machine
 	Help	ᏗᏓᎴᏂᏍᏗ
 #. window title in helpers.rs
-#. window title: where MDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
+#. window title: where VDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
 #, machine
 	Helpers	ᏗᏓᏍᏕᎵᏍᎩ
 #. text in errors.rs; button in gallerydlg.rs; button in the Download video window
-#. button in Download video: where MDM takes yt-dlp and ffmpeg from
+#. button in Download video: where VDM takes yt-dlp and ffmpeg from
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Helpers...	ᎢᎬᎾᎯᏍᏗᏍᎩ...
@@ -2414,7 +2414,7 @@
 	Hide web pages	ᎠᏍᏚᎢᏍᏔᏅᎯ ᎢᏗᎦᎴᏴᏔᏅᎯ
 #. text in the Options window
 #, machine
-	Hold Alt while clicking a link to let the browser download it instead of Mister Download Manager.	Alt ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ Mister Download Manager.
+	Hold Alt while clicking a link to let the browser download it instead of Volt Download Manager.	Alt ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ Volt Download Manager.
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Home page	ᏗᏓᎴᏂᏍᏗ ᏗᏓᎴᏂᏍᏗ
@@ -2455,7 +2455,7 @@
 	Hungary	ᎲᏂᎦᎵ
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	I download with Mister Download Manager: fast, free, and it looks like the download manager you already know. {link}	ᎠᏴ ᏕᎦᏥᏃᎯᏍᏗᎭ Mister Download Manager ᎢᎬᏗᏍᎬ: ᎾᏞᎬ, ឥតᎨᎶᏗ, ᎠᎴ ᎾᏍᎩᏯᏉ ᏗᎧᏃᎩᏍᏗ ᏗᎦᏘᏂᏙᎯ ᎾᏍᎩ ᎦᏳᎳ ᏥᎦᏔᎭ. {link}
+	I download with Volt Download Manager: fast, free, and it looks like the download manager you already know. {link}	ᎠᏴ ᏕᎦᏥᏃᎯᏍᏗᎭ Volt Download Manager ᎢᎬᏗᏍᎬ: ᎾᏞᎬ, ឥតᎨᎶᏗ, ᎠᎴ ᎾᏍᎩᏯᏉ ᏗᎧᏃᎩᏍᏗ ᏗᎦᏘᏂᏙᎯ ᎾᏍᎩ ᎦᏳᎳ ᏥᎦᏔᎭ. {link}
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2492,7 +2492,7 @@
 #, machine
 	In the categories: the selected category's menu	ᏗᎦᏃᏍᏓᏗᏍᏗ ᎢᎬᎾᏗ: ᎢᏳᏍᏗ ᏗᎦᏃᏍᏓᏗᏍᏗ ᎤᏤᎵ ᎢᎬᎾᏗ
 #. text in the Options window
-#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; MDM never unlocks it
+#. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; VDM never unlocks it
 #, machine
 	in the locked keyring	ᎤᏍᏚᏢᏛ ᏗᏟᎶᏍᏔᏅᎢ
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -2545,7 +2545,7 @@
 #, machine
 	Install Node.js	ᎠᎵᎪᏗ Node.js
 #. text in unix.rs
-#. Linux, after a missing library's name, on a distribution MDM doesn't know
+#. Linux, after a missing library's name, on a distribution VDM doesn't know
 #, machine
 	Install what's missing from your distribution's packages.	ᏣᏁᎳᏗᏍᎩ ᎾᏍᎩ ᏂᎨᏒᎾ ᎨᏒᎢ.
 #. text in extracting archives (a download's log, the Archive password window)
@@ -2557,7 +2557,7 @@
 #, machine
 	Install yt-dlp	yt-dlp ᎦᏴᏍᏗ
 #. text in helpers.rs
-#. the first start's video helpers: beside a helper that is there already (MDM's own copy or the system's)
+#. the first start's video helpers: beside a helper that is there already (VDM's own copy or the system's)
 #, machine
 	Installed	ᎠᎦᏔᏅᎯ
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -2612,7 +2612,7 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
-	it is not an archive MDM extracts	ᎥᏝ ᎢᏗᎦᎴᏴᏔᏅᎯ ᎢᏗᎦᎴᏴᏔᏅᎯ MDM ᎢᏗᎦᎴᏴᏔᏅᎯ
+	it is not an archive VDM extracts	ᎥᏝ ᎢᏗᎦᎴᏴᏔᏅᎯ ᎢᏗᎦᎴᏴᏔᏅᎯ VDM ᎢᏗᎦᎴᏴᏔᏅᎯ
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2637,7 +2637,7 @@
 #. text in the Batch download window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to MDM download queue. Use the asterisk wildcard for the file name pattern.	ᎢᎦᎢ ᏗᏓᏟᎶᏍᏗ ᏚᏙᎥ ᎢᏳᏍᏗ img001.jpg, img002.jpg, ᎢᏳᏍᏗ,\nimg100.jpg MDM ᎦᏴᏍᏗ ᏗᏓᏟᎶᏍᏗ ᏗᏙᎳᎩ ᎨᏒᎢ. ផ្ᏈᏍᏗ ᎤᏍᏓᎦᎶᏗ ᏗᏓᏟᎶᏍᏗ ᏚᏙᎥ ᎢᏳᏍᏗ ᎢᏗᏴᏍᏗ.
+	It's possible to add a group of sequential file names like img001.jpg, img002.jpg, etc.,\nimg100.jpg to VDM download queue. Use the asterisk wildcard for the file name pattern.	ᎢᎦᎢ ᏗᏓᏟᎶᏍᏗ ᏚᏙᎥ ᎢᏳᏍᏗ img001.jpg, img002.jpg, ᎢᏳᏍᏗ,\nimg100.jpg VDM ᎦᏴᏍᏗ ᏗᏓᏟᎶᏍᏗ ᏗᏙᎳᎩ ᎨᏒᎢ. ផ្ᏈᏍᏗ ᎤᏍᏓᎦᎶᏗ ᏗᏓᏟᎶᏍᏗ ᏚᏙᎥ ᎢᏳᏍᏗ ᎢᏗᏴᏍᏗ.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2716,15 +2716,15 @@
 #, machine
 	KBytes/sec	KB/ᎠᏏᎬᏅ
 #. text in helpers.rs
-#. Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
+#. Helpers: checkbox: VDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 #, machine
-	Keep MDM's helpers up to date automatically	MDM ᎤᏩᏒ ᏗᏍᏕᎵᏍᎩ ᏂᎪᎯᎸ ᏂᏓᏙᏢᏍᎬᎢ
+	Keep VDM's helpers up to date automatically	VDM ᎤᏩᏒ ᏗᏍᏕᎵᏍᎩ ᏂᎪᎯᎸ ᏂᏓᏙᏢᏍᎬᎢ
 #. message or event log entry in the main window; text in the Options window
-#. checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
+#. checkbox: downloads started from a browser's private (incognito) window are saved in VDM's download list like any other, so they are still there after VDM restarts
 #, machine
 	Keep private-window downloads in the list	ᎤᏕᎵᏛ-መስᎥᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎢ ᏗᎦᎴᏴᏔᏅ
 #. text in the Options window
-#. checkbox: closing keeps MDM running, in the notification area when available or else the taskbar, instead of quitting
+#. checkbox: closing keeps VDM running, in the notification area when available or else the taskbar, instead of quitting
 #, machine
 	Keep running when closing the window	ᎢᎬᏱᏗᏢ ᏂᎦᎵᏍᏗᏍᎨᏍᏗ ᎢᏳᏃ ᎾᏍᎩ ᎧᏁᏌᎢ ᎢᏍᏚᏢᏍᎨᏍᏗ
 #. checkbox in the Add torrent window
@@ -2742,7 +2742,7 @@
 #, machine
 	Keyboard shortcuts	ᏗᏙᎳᎩ ᏗᏓᏟᎶᏍᏗ
 #. window title in the Options window
-#. window title: the keys that force or prevent downloading with MDM
+#. window title: the keys that force or prevent downloading with VDM
 #, machine
 	Keys	ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ
 #. button in the Options window
@@ -2778,14 +2778,14 @@
 #, machine
 	Laos	ᎳᎣᏍ
 #. message or event log entry in the main window
-#. RSS: a feed bigger than MDM reads (5 MB)
+#. RSS: a feed bigger than VDM reads (5 MB)
 #, machine
 	larger than a feed can be	ᎤᏟ ᎠᏔᎴᏒᎢ ᎡᏍᎦᏉ ᎤᎾᎵᏍᏓᏴᏗ ᏰᎵ ᎢᎬᏩᎵᏍᏙᏗ
 #. text in the Batch download window
 #, machine
 	Last file:	ᎤᎵᏍᏆᏛ ᏗᏓᏟᎶᏍᏗ:
 #. text in the Options window
-#. column title: when the device last reached MDM
+#. column title: when the device last reached VDM
 #, machine
 	Last seen	ᎤᎵᏍᏆᎸᏗ ᎢᏗᏢ
 #. text in a download's Properties window
@@ -2803,7 +2803,7 @@
 	Latvia	ᎳᏘᏫᏯ
 #. text in the Options window
 #, machine
-	Launch Mister Download Manager on startup	Mister Download Manager ᎢᎬᏱᏱ ᎢᏗᏴᏍᏗ
+	Launch Volt Download Manager on startup	Volt Download Manager ᎢᎬᏱᏱ ᎢᏗᏴᏍᏗ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2815,7 +2815,7 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 #, machine
-	Let phones and computers on the local network control MDM	ᎤᎾᏕᏗ ᏗᏓᏚᎪᏗ ᎠᎴ ᏗᏓᏚᎪᏗ ᎢᏗᏢ ᎤᏃᎴᎢ ᎢᏗᏢ MDM
+	Let phones and computers on the local network control VDM	ᎤᎾᏕᏗ ᏗᏓᏚᎪᏗ ᎠᎴ ᏗᏓᏚᎪᏗ ᎢᏗᏢ ᎤᏃᎴᎢ ᎢᏗᏢ VDM
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -2855,10 +2855,10 @@
 #, machine
 	Line {line}: a header's name has letters, digits and dashes only	Line {line}: ᎤᎵᏍᏆᎸᏗ ᎤᎾᏕᎳᎰᎯᏍᏗ ᏗᎦᏟᎶᏍᏗ, ᏗᎦᏟᎶᏍᏗ ᎠᎴ ᏗᎦᏟᎶᏍᏗ ᎢᏴᏓ
 #. text in requestedit.rs
-#. Site rule / a download's Connection settings: a header MDM sets itself for each request (Range, Host…) can't be typed; {line} is the line's number, {name} the header's name
+#. Site rule / a download's Connection settings: a header VDM sets itself for each request (Range, Host…) can't be typed; {line} is the line's number, {name} the header's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Line {line}: Mister Download Manager sets {name} itself	Line {line}: Mister Download Manager ᎤᎾᏕᎳᎰᎯᏍᏗ {name} ᎢᏴᏓ
+	Line {line}: Volt Download Manager sets {name} itself	Line {line}: Volt Download Manager ᎤᎾᏕᎳᎰᎯᏍᏗ {name} ᎢᏴᏓ
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: a header's value (or the User-Agent) holds a control character; {line} is the line's number
 #, machine
@@ -2889,7 +2889,7 @@
 #, machine
 	List the rest	ᎤᏓᎷᎸ ᎢᎬᎾᏗ
 #. text in the Options window
-#. Options → Remote: label before the choice of the address MDM listens on
+#. Options → Remote: label before the choice of the address VDM listens on
 #, machine
 	Listen on:	ᎢᏗᏢ ᎢᏗᏢ:
 #. text in playlistdlg.rs
@@ -2944,7 +2944,7 @@
 #, machine
 	Look up the new address first	ᎢᎬᏱᏱ ᎢᏗᎪᏩᏛᏗ ᎢᏤ ᏗᎦᏛᏗ
 #. text in helpers.rs
-#. Video helpers: MDM is asking the JavaScript runtimes on the computer (Node.js, Deno...) for their versions, to see which one yt-dlp can use
+#. Video helpers: VDM is asking the JavaScript runtimes on the computer (Node.js, Deno...) for their versions, to see which one yt-dlp can use
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Looking for a JavaScript runtime on this computer...	ᎠᏓᏕᎶᎰᏍᎦ JavaScript ᎢᏴᏓ ᎾᎿ ᎯᎠ ᏗᎦᏟᎶᏍᏗ...
@@ -2962,7 +2962,7 @@
 #, machine
 	Looking for your default browser...	ᎢᏣᏤᎵ ᎢᎬᏱᏱ ᏗᎪᏪᎵᏍᎩ ᏓᎦᏁᏍᎪᎢ...
 #. text in a dialog box
-#. tooltip of Download File Info's greyed Preview button while MDM asks the server whether it can look inside the ZIP (#1775)
+#. tooltip of Download File Info's greyed Preview button while VDM asks the server whether it can look inside the ZIP (#1775)
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Looking inside the ZIP...	ᎠᏓᏕᎶᎰᏍᎦ ᎾᎿ ZIP...
@@ -2988,13 +2988,13 @@
 #, machine
 	macOS checks the files marked this way: Gatekeeper before a program first opens. Unticked, no download is marked.	macOS ᏚᎪᎵᏯ ᎾᏍᎩᏯᎢ ᎢᏗᏟᏍᏍᏔᏅᎯ ᏗᏟᏍᏙᏗ: Gatekeeper ᎢᎬᏱᏱ ᎢᏗᏟᏍᏙᏗ ᏂᏚᏂᏍᏚᎢᏒᎾ. ᎢᏳᏃ ᏂᏓᏙᏢᎾ, ᎥᏝ ᎢᏗᏟᏍᏙᏗ ᏗᏂᏃᎩᏍᏗ ᏱᏚᎾᏙᏢ.
 #. text in extension.rs
-#. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write a browser's folder (where the browser finds MDM's helper)
+#. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let VDM read or write a browser's folder (where the browser finds VDM's helper)
 #, machine
-	macOS keeps Mister Download Manager out of a browser's folder.	macOS ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ Mister Download Manager.
+	macOS keeps Volt Download Manager out of a browser's folder.	macOS ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ Volt Download Manager.
 #. text in extension.rs
-#. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write {browser}'s folder (where the browser finds MDM's helper); {browser} is a browser's name
+#. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let VDM read or write {browser}'s folder (where the browser finds VDM's helper); {browser} is a browser's name
 #, machine
-	macOS keeps Mister Download Manager out of {browser}'s folder.	macOS ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ Mister Download Manager ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ {browser}.
+	macOS keeps Volt Download Manager out of {browser}'s folder.	macOS ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ Volt Download Manager ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ {browser}.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3042,7 +3042,7 @@
 #. text in the Add torrent window
 #. Torrent settings: the hover text of "Connect over uTP too (UDP)"
 #, machine
-	Many peers take only uTP. Without it, MDM can't reach them.	ᎤᏂᏣᏘ ᏗᎦᎴᏴᏔᏅᎯ uTP ᎢᎬᏱᏗᏢ ᎤᎾᏚᎵᎭ. ᎢᏳᏃ ᎥᏝ ᏱᏚᎾᏗᏔᏂ, MDM ᎥᏝ ᏱᏚᎾᏗᏔᏂ.
+	Many peers take only uTP. Without it, VDM can't reach them.	ᎤᏂᏣᏘ ᏗᎦᎴᏴᏔᏅᎯ uTP ᎢᎬᏱᏗᏢ ᎤᎾᏚᎵᎭ. ᎢᏳᏃ ᎥᏝ ᏱᏚᎾᏗᏔᏂ, VDM ᎥᏝ ᏱᏚᎾᏗᏔᏂ.
 #. checkbox in the Add torrent window
 #. Torrent settings: ask the router (UPnP) to forward the port
 #, machine
@@ -3104,65 +3104,65 @@
 #. text in the Options window
 #. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
 #, machine
-	MDM can't be reached on the network now: Options → Remote says why.	MDM ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ ᎤᏃᎴᎢ ᎢᏗᏢ: ᎢᏗᏢ → ᎢᏗᏢ ᎢᏗᏢ.
+	VDM can't be reached on the network now: Options → Remote says why.	VDM ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ ᎤᏃᎴᎢ ᎢᏗᏢ: ᎢᏗᏢ → ᎢᏗᏢ ᎢᏗᏢ.
 #. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one MDM downloads (not http, https, ftp or magnet)
+#. remote control page (on a phone): the address typed isn't one VDM downloads (not http, https, ftp or magnet)
 #, machine
-	MDM cannot download this address.	MDM ᎥᏝ ᎢᏗᏢ ᎯᎠ ᎤᏃᎴᎢ.
+	VDM cannot download this address.	VDM ᎥᏝ ᎢᏗᏢ ᎯᎠ ᎤᏃᎴᎢ.
 #. text in remote.rs
 #. remote control page (on a phone): adding a download failed
 #, machine
-	MDM could not add it.	MDM ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ.
+	VDM could not add it.	VDM ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ.
 #. text in remote.rs
 #. remote control page (on a phone): an action failed
 #, machine
-	MDM could not do it.	MDM ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ.
+	VDM could not do it.	VDM ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ.
 #. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files MDM did not create; Yes authorizes writes, No leaves files unchanged
+#. question before starting/resuming a torrent that would modify files VDM did not create; Yes authorizes writes, No leaves files unchanged
 #, machine
-	MDM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?	MDM ᎥᏝ ᏱᏚᎾᏗᏔᏂ ᎯᎠ ᏗᎦᎴᏴᏔᏅᎯ. ᏗᎦᎴᏴᏔᏅᎯ ᎤᎾᎴᏅᏗᏍᏗ ᏗᎦᎴᏴᏔᏅᎯ ᎤᎾᏓᏁᏟᏴᏍᏗ ᎠᎴ ᎤᎾᏓᏁᏟᏴᏍᏗ ᎤᎾᏓᏁᏟᏴᏍᏗ, ᎾᏍᏉ ᎥᏝ ᏱᏚᎾᏗᏔᏂ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ. ᎯᎠ ᏗᎦᎴᏴᏔᏅᎯ ᎢᏳᏍᏗ ᎢᏳᎾᏗᏔᏂ?
+	VDM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?	VDM ᎥᏝ ᏱᏚᎾᏗᏔᏂ ᎯᎠ ᏗᎦᎴᏴᏔᏅᎯ. ᏗᎦᎴᏴᏔᏅᎯ ᎤᎾᎴᏅᏗᏍᏗ ᏗᎦᎴᏴᏔᏅᎯ ᎤᎾᏓᏁᏟᏴᏍᏗ ᎠᎴ ᎤᎾᏓᏁᏟᏴᏍᏗ ᎤᎾᏓᏁᏟᏴᏍᏗ, ᎾᏍᏉ ᎥᏝ ᏱᏚᎾᏗᏔᏂ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ. ᎯᎠ ᏗᎦᎴᏴᏔᏅᎯ ᎢᏳᏍᏗ ᎢᏳᎾᏗᏔᏂ?
 #. text in remote.rs
-#. remote control page (on a phone): MDM can't be reached while pairing
+#. remote control page (on a phone): VDM can't be reached while pairing
 #, machine
-	MDM does not answer. Check that it is running and on the same network.	MDM ᎥᏝ ᎢᏗᏢ. ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ.
+	VDM does not answer. Check that it is running and on the same network.	VDM ᎥᏝ ᎢᏗᏢ. ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ.
 #. text in remote.rs
-#. remote control page (on a phone): MDM can't be reached now; the page keeps trying by itself
+#. remote control page (on a phone): VDM can't be reached now; the page keeps trying by itself
 #. the trailing ... means it is still going on: keep it
 #, machine
-	MDM does not answer. Trying again...	MDM ᎥᏝ ᎢᏗᏢ. ᎢᏗᏢ ᎢᏗᏢ...
+	VDM does not answer. Trying again...	VDM ᎥᏝ ᎢᏗᏢ. ᎢᏗᏢ ᎢᏗᏢ...
 #. text in helpers.rs
-#. Video helpers: MDM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+#. Video helpers: VDM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
 #, machine
-	MDM has no copy for this system: install it, or use another program	MDM ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ: ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ, ᎠᎴ ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ.
+	VDM has no copy for this system: install it, or use another program	VDM ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ: ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ, ᎠᎴ ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ.
 #. text in helpers.rs
-#. Video helpers: MDM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+#. Video helpers: VDM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
 #, machine
-	MDM has no copy for this system: install Node.js or Deno, or use another program	MDM ᎥᏝ ᏰᎵᏉ ᎢᏴᏓ ᎯᎠ ᏗᎦᏟᎶᏍᏗ: ᎠᎵᎪᏗ Node.js ᎠᎴ Deno, ᎠᎴ ᎢᏴᏓ ᏅᏩᎾᏓᎴ ᏗᎦᏟᎶᏍᏗ
+	VDM has no copy for this system: install Node.js or Deno, or use another program	VDM ᎥᏝ ᏰᎵᏉ ᎢᏴᏓ ᎯᎠ ᏗᎦᏟᎶᏍᏗ: ᎠᎵᎪᏗ Node.js ᎠᎴ Deno, ᎠᎴ ᎢᏴᏓ ᏅᏩᎾᏓᎴ ᏗᎦᏟᎶᏍᏗ
 #. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in MDM; "Pair a device" is MDM's button
+#. remote control page (on a phone): no pairing code is shown in VDM; "Pair a device" is VDM's button
 #, machine
-	MDM shows no code now. Click Pair a device there first.	MDM ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ. ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ.
+	VDM shows no code now. Click Pair a device there first.	VDM ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ. ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ.
 #. text in errors.rs
-#. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#. error installing ffmpeg: the list of builds VDM accepts couldn't be read; {detail} = the technical detail, in English
 #, machine
-	MDM's list of checked ffmpeg builds can't be read ({detail})	MDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏰᎵ ᏱᎪᎵᏰᏗ ({detail})
+	VDM's list of checked ffmpeg builds can't be read ({detail})	VDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏰᎵ ᏱᎪᎵᏰᏗ ({detail})
 #. text in errors.rs
-#. error installing ffmpeg: MDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. error installing ffmpeg: VDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	MDM's list of checked ffmpeg builds could not be downloaded: {error}	MDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏰᎵ ᏱᏗᎦᏃᏔᏅ: {error}
+	VDM's list of checked ffmpeg builds could not be downloaded: {error}	VDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏰᎵ ᏱᏗᎦᏃᏔᏅ: {error}
 #. text in errors.rs
-#. error installing ffmpeg: the list of builds MDM accepts has none for this computer's system and processor
+#. error installing ffmpeg: the list of builds VDM accepts has none for this computer's system and processor
 #, machine
-	MDM's list of checked ffmpeg builds has none for this computer	MDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᎪᏢᏗ ᏱᎩ ᎯᎠ ᎢᏯᏛᏁᏗ ᎨᏒᎢ
+	VDM's list of checked ffmpeg builds has none for this computer	VDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᎪᏢᏗ ᏱᎩ ᎯᎠ ᎢᏯᏛᏁᏗ ᎨᏒᎢ
 #. text in errors.rs
-#. error installing ffmpeg: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#. error installing ffmpeg: the list of builds VDM accepts is older than one this copy of VDM already used (it never goes back to an older list)
 #, machine
-	MDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	MDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎤᏪᏘᏳ ᎡᏍᎦᏂ ᎢᏳᏍᏗ ᎢᏯᏛᏁᏗ ᎨᏒᎢ, ᎾᏍᎩ ᎢᏳᏍᏗ ffmpeg ᎥᏝ ᏱᎪᏢᏔᏅ
+	VDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	VDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎤᏪᏘᏳ ᎡᏍᎦᏂ ᎢᏳᏍᏗ ᎢᏯᏛᏁᏗ ᎨᏒᎢ, ᎾᏍᎩ ᎢᏳᏍᏗ ffmpeg ᎥᏝ ᏱᎪᏢᏔᏅ
 #. text in errors.rs
-#. error installing ffmpeg: the list of builds MDM accepts doesn't carry MDM's own signature
+#. error installing ffmpeg: the list of builds VDM accepts doesn't carry VDM's own signature
 #, machine
-	MDM's list of checked ffmpeg builds isn't signed by MDM's key, so ffmpeg wasn't installed	MDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏱᏚᏙᎥ MDM ᎤᏩᏒ ᎤᏤᎵ ᏗᎪᏪᎵ, ᎾᏍᎩ ᎢᏳᏍᏗ ffmpeg ᎥᏝ ᏱᎪᏢᏔᏅ
+	VDM's list of checked ffmpeg builds isn't signed by VDM's key, so ffmpeg wasn't installed	VDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ffmpeg ᏚᏙᏢᏒ ᎥᏝ ᏱᏚᏙᎥ VDM ᎤᏩᏒ ᎤᏤᎵ ᏗᎪᏪᎵ, ᎾᏍᎩ ᎢᏳᏍᏗ ffmpeg ᎥᏝ ᏱᎪᏢᏔᏅ
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 #, machine
@@ -3193,7 +3193,7 @@
 #, machine
 	Minimize	ᎤᏍᏗ
 #. text in the Options window
-#. checkbox: the Minimize button hides MDM's windows to the notification area (system tray) instead of the taskbar
+#. checkbox: the Minimize button hides VDM's windows to the notification area (system tray) instead of the taskbar
 #, machine
 	Minimize to the notification area	Minimize ᏫᎦᏅᏁᎸ notification area
 #. text in rssdlg.rs; text in the Add torrent window
@@ -3207,62 +3207,62 @@
 	Missing	ᎤᎵᏍᏆᏛ
 #. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	Mister Download Manager	Mister Download Manager
+	Volt Download Manager	Volt Download Manager
 #. text in unix.rs
 #. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
 #, machine
-	Mister Download Manager can't open its window: this system lacks {libraries}.	Mister Download Manager ᎥᏝ ᏰᎵ Ꭴ Fenster ᏱᏂᎬᏂᏏ: ᎯᎠ ᎢᎬᎾᏗ ᎥᏝ {libraries} ᏱᏂᎬᏂᏏ.
+	Volt Download Manager can't open its window: this system lacks {libraries}.	Volt Download Manager ᎥᏝ ᏰᎵ Ꭴ Fenster ᏱᏂᎬᏂᏏ: ᎯᎠ ᎢᎬᎾᏗ ᎥᏝ {libraries} ᏱᏂᎬᏂᏏ.
 #. text in crashui.rs
-#. crash report window heading: MDM crashed and is gone
+#. crash report window heading: VDM crashed and is gone
 #, machine
-	Mister Download Manager closed unexpectedly	Mister Download Manager ᎤᎾᏕᏯᏔᏛᎢ
+	Volt Download Manager closed unexpectedly	Volt Download Manager ᎤᎾᏕᏯᏔᏛᎢ
 #. window title in the Options window
 #, machine
-	Mister Download Manager Configuration	Mister Download Manager ᏗᏓᏟᎶᏍᏗ
+	Volt Download Manager Configuration	Volt Download Manager ᏗᏓᏟᎶᏍᏗ
 #. text in crashui.rs
 #, machine
-	Mister Download Manager crash report	Mister Download Manager ᎤᎾᏕᏯᏔᏛᎢ ᏗᏟᎶᏍᏔᏅᎯ
+	Volt Download Manager crash report	Volt Download Manager ᎤᎾᏕᏯᏔᏛᎢ ᏗᏟᎶᏍᏔᏅᎯ
 #. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, MDM still running
+#. crash report window heading: an internal error, VDM still running
 #, machine
-	Mister Download Manager hit an internal error	Mister Download Manager ᎤᎾᏕᏯᏔᏛᎢ ᎾᎿᎢ ᎤᎾᏕᏯᏔᏛᎢ
+	Volt Download Manager hit an internal error	Volt Download Manager ᎤᎾᏕᏯᏔᏛᎢ ᎾᎿᎢ ᎤᎾᏕᏯᏔᏛᎢ
 #. text in wake.rs
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
 #, machine
-	Mister Download Manager is downloading	Mister Download Manager ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ
+	Volt Download Manager is downloading	Volt Download Manager ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ
 #. text in wake.rs
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 #, machine
-	Mister Download Manager is running the queue "{queue}"	Mister Download Manager ᎤᎾᏛᏁᏗ ᎨᏒᎢ "{queue}"
+	Volt Download Manager is running the queue "{queue}"	Volt Download Manager ᎤᎾᏛᏁᏗ ᎨᏒᎢ "{queue}"
 #. text in setup.rs
 #. the first start's setup window, under "Choose a language"
 #, machine
-	Mister Download Manager shows every window in it. View → Language changes it later.	Mister Download Manager ᏂᎦᏛ ᏗᎦ finestra ᎬᏂᎨᏒ ᏂᎬᏁᎰ. ᎦᏁᏟᏴᏓ ᎦᏟᎶᏍᏗ → ᎦᏬᏂᎯᏍᏗ ᎣᏂᏗᏢ.
+	Volt Download Manager shows every window in it. View → Language changes it later.	Volt Download Manager ᏂᎦᏛ ᏗᎦ finestra ᎬᏂᎨᏒ ᏂᎬᏁᎰ. ᎦᏁᏟᏴᏓ ᎦᏟᎶᏍᏗ → ᎦᏬᏂᎯᏍᏗ ᎣᏂᏗᏢ.
 #. text in crashui.rs
-#. crash report window heading: MDM's window doesn't answer (frozen)
+#. crash report window heading: VDM's window doesn't answer (frozen)
 #, machine
-	Mister Download Manager stopped responding	Mister Download Manager ᎤᎾᏕᏯᏔᏛᎢ
+	Volt Download Manager stopped responding	Volt Download Manager ᎤᎾᏕᏯᏔᏛᎢ
 #. text in crashui.rs
 #, machine
-	Mister Download Manager stopped responding for a while	Mister Download Manager ᎤᎾᏕᏯᏔᏛᎢ ᎾᎿᎢ ᎤᎾᏕᏯᏔᏛᎢ
+	Volt Download Manager stopped responding for a while	Volt Download Manager ᎤᎾᏕᏯᏔᏛᎢ ᎾᎿᎢ ᎤᎾᏕᏯᏔᏛᎢ
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Mister Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Mister Download Manager ᏂᎦᏛ ᏗᏓᏟᎶᏍᏗ ᎢᏗᏴᏍᏗ ᎢᏗᏴᏍᏗ\nᏗᏓᏟᎶᏍᏗ ᎢᏗᏴᏍᏗ ᎢᏗᏴᏍᏗ.
+	Volt Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Volt Download Manager ᏂᎦᏛ ᏗᏓᏟᎶᏍᏗ ᎢᏗᏴᏍᏗ ᎢᏗᏴᏍᏗ\nᏗᏓᏟᎶᏍᏗ ᎢᏗᏴᏍᏗ ᎢᏗᏴᏍᏗ.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Mister Download Manager {version} is available (released {date}).	Mister Download Manager {version} ᎢᏗᏴᏍᏗ (ᎤᎵᏍᏆᏛ {date}).
+	Volt Download Manager {version} is available (released {date}).	Volt Download Manager {version} ᎢᏗᏴᏍᏗ (ᎤᎵᏍᏆᏛ {date}).
 #. text in helpers.rs
-#. Video helpers: {version} = the version of MDM's own copy
+#. Video helpers: {version} = the version of VDM's own copy
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Mister Download Manager's own copy, version {version}	Mister Download Manager ᎤᏤᎵᎦ, ᎤᏃᎴ {version}
+	Volt Download Manager's own copy, version {version}	Volt Download Manager ᎤᏤᎵᎦ, ᎤᏃᎴ {version}
 #. text in unix.rs
 #. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
 #, machine
-	Mister Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Mister Download Manager Ꭴ X11 Fenster ᎤᏚᎵ {libraries}, ᎾᏍᎩ ᎯᎠ ᎢᎬᎾᏗ ᎥᏝ ᏱᏂᎬᏂᏏ: ᎾᏍᎩ Wayland ᎤᎷᎪᎢ, ᎾᎿ Ꭴ Fenster ᎥᏝ ᏰᎵ Ꭴ தலைப்புகள் ᏱᏂᎬᏂᏏ.
+	Volt Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Volt Download Manager Ꭴ X11 Fenster ᎤᏚᎵ {libraries}, ᎾᏍᎩ ᎯᎠ ᎢᎬᎾᏗ ᎥᏝ ᏱᏂᎬᏂᏏ: ᎾᏍᎩ Wayland ᎤᎷᎪᎢ, ᎾᎿ Ꭴ Fenster ᎥᏝ ᏰᎵ Ꭴ தலைப்புகள் ᏱᏂᎬᏂᏏ.
 #. text in the Scheduler window
 #. Monday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -3378,7 +3378,7 @@
 #, machine
 	Mozambique	ᎼᏎᎻᏈᎩ
 #. text in the Download video window
-#. why "Embed chapters" is greyed in Download video: the choice is a sound converted to MP3, Opus or FLAC, which MDM saves without chapters
+#. why "Embed chapters" is greyed in Download video: the choice is a sound converted to MP3, Opus or FLAC, which VDM saves without chapters
 #, machine
 	MP3, Opus and FLAC files are saved without chapters	MP3, Opus ᎠᎴ FLAC ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ.
 #. text in errors.rs
@@ -3528,11 +3528,11 @@
 #, machine
 	No articles	ᎥᏝ ᎤᏃᏪᎳᏅᎯ ᎨᏒᎢ
 #. text in extension.rs
-#. a check of Test browser integration (Linux, macOS): MDM found no browser it can connect to (one installed as a Flatpak isn't found)
+#. a check of Test browser integration (Linux, macOS): VDM found no browser it can connect to (one installed as a Flatpak isn't found)
 #, machine
-	No browser MDM can connect to was found	MDM-ᎠᏗᏍᏓᎷᎩᏍᏗ ᏂᏓᏩᏛᎲᎾ
+	No browser VDM can connect to was found	VDM-ᎠᏗᏍᏓᎷᎩᏍᏗ ᏂᏓᏩᏛᎲᎾ
 #. text in extension.rs
-#. a check of Test browser integration: no browser's extension has reached MDM
+#. a check of Test browser integration: no browser's extension has reached VDM
 #, machine
 	No browser's extension has connected yet	ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ
 #. text in torrent downloads
@@ -3615,7 +3615,7 @@
 #, machine
 	No mail app: the message is copied, paste it in your mail.	ᎢᏗᏬᏂᎯᏍᏗ ᎢᏗᎬᏔᏅᎯ ᏂᎨᏒᎾ: ᎧᏃᎮᏛ ᎠᏕᎳᎰᏒᎯ, ᏣᏤᎵ ᎢᏗᏬᏂᎯᏍᏗᏱ ᏫᎦᎾᏄᎪᎢ.
 #. message or event log entry in the main window
-#. a video's or gallery's log: MDM looked for a newer yt-dlp (or gallery-dl) and the one it has is the newest; {name} = its name
+#. a video's or gallery's log: VDM looked for a newer yt-dlp (or gallery-dl) and the one it has is the newest; {name} = its name
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	No newer {name} than this one	ᎥᏝ ᎢᏤ {name} ᏱᏚᎾᏗᏔᏂ ᎯᎠ ᎢᏗᏢ
@@ -3638,9 +3638,9 @@
 #, machine
 	No site rules yet	ᎥᏝ ᏗᎪᏪᎵ ᎢᏯᏛᏁᏗ
 #. text in the Options window
-#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
+#. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in VDM's settings folder, which only the user's account may read
 #, machine
-	No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.	ᎥᏝ ᎪᎱᏍᏗ ᏱᏚᏁᏤᎴ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ MDM ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᏂᎯᏉ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
+	No system keyring answered, so sign-ins and passwords are kept in VDM's settings, which only you can read.	ᎥᏝ ᎪᎱᏍᏗ ᏱᏚᏁᏤᎴ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ VDM ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᏂᎯᏉ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
 #. text in the Add torrent window
 #. Add torrent: the title in the empty list of files, before a torrent is read
 #, machine
@@ -3804,7 +3804,7 @@
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
-	Off: nothing on the network can reach MDM.	ᎢᏗᏢ: ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ MDM.
+	Off: nothing on the network can reach VDM.	ᎢᏗᏢ: ᎥᏝ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ VDM.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: under the rule's feeds; the rule was turned off because every feed it watched was removed
 #, machine
@@ -3835,7 +3835,7 @@
 #, machine
 	On macOS, only an administrator can schedule a wake	macOS ᎢᎬᏁᏗ, ᎤᎬᏫᏳᎯ ᎤᎾᏓᏁᎶᏗ ᎤᏩᏒ ᎤᎾᎴᏗᏱ ᎤᎾᏓᎾᏅᏓᏗᏍᏗ ᎢᎬᏁᏗ
 #. text in remote.rs
-#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are MDM's dialog, tab and button
+#. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are VDM's dialog, tab and button
 #, machine
 	On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.	ᎢᏗᏢ ᎢᏗᏢ, ᎢᏗᏢ ᎢᏗᏢ, ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ. ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ ᎢᏗᏢ.
 #. text in the Options window
@@ -3862,7 +3862,7 @@
 #. text in the Options window
 #. Archive passwords window: how the list is used
 #, machine
-	One password per line, tried in this order on an encrypted archive before MDM asks. The one that fits moves to the top.	ᎢᏏᎢ ᎠᏍᎦᏍᏙᏗ ᎢᏗᎦᏅᏅᎢ, ᎯᎠ ᎢᏯᏛᏁᏗ ᎢᎬᏱ ᎢᏯᏛᏁᏗ ᎾᎿ ᎠᏍᎦᏍᏙᏗ ᎢᏗᎦᏅᏅᎢ ᎢᎬᏱ MDM ᎤᏓᏛᎩᏍᏗ. ᎾᏍᎩ Ꮎ ᎤᏍᏆᏂᎪᏗᏍᎩ ᎦᎸᎳᏗᏢ ᎢᏗᎦᏅᏅᎢ.
+	One password per line, tried in this order on an encrypted archive before VDM asks. The one that fits moves to the top.	ᎢᏏᎢ ᎠᏍᎦᏍᏙᏗ ᎢᏗᎦᏅᏅᎢ, ᎯᎠ ᎢᏯᏛᏁᏗ ᎢᎬᏱ ᎢᏯᏛᏁᏗ ᎾᎿ ᎠᏍᎦᏍᏙᏗ ᎢᏗᎦᏅᏅᎢ ᎢᎬᏱ VDM ᎤᏓᏛᎩᏍᏗ. ᎾᏍᎩ Ꮎ ᎤᏍᏆᏂᎪᏗᏍᎩ ᎦᎸᎳᏗᏢ ᎢᏗᎦᏅᏅᎢ.
 #. option (radio button) in the Scheduler window
 #, machine
 	One-time downloading	ᎢᎸᎯᏳ ᏗᎦᏃᏍᏓᏅᎢ
@@ -3889,9 +3889,9 @@
 #. text in the Options window
 #. Options → Remote, at the bottom of the page
 #, machine
-	Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.	ᎢᏗᎾᏓᏟᏃᏅᎯᏉ ᎢᎬᏩᏃᎷᎩ ᎠᎴ ᎢᎬᏩᏁᏟᏴᏍᎩ ᏂᎦᎥᎢ. ᎢᎬᏱᏱ, ᎢᎦᎷᎨᏍᏗ ᎤᏃᎴ-ᎠᏂᏃᏔᏅᎯ MDM ᎤᏩᏒ ᎤᏤᎵᎦ ᎪᏪᎵ ᎤᏃᎯᏳᏓᏁᎯ ᎤᏃᏍᏕᏍᏗ: ᎤᏃᏰᏂ-ᎤᏃᎴᏍᏙᏗ ᎦᎸᎳᏗᏢ ᏥᎩ.
+	Only paired devices see or change anything. The first time, the phone's browser warns about VDM's own certificate: its fingerprint is the one above.	ᎢᏗᎾᏓᏟᏃᏅᎯᏉ ᎢᎬᏩᏃᎷᎩ ᎠᎴ ᎢᎬᏩᏁᏟᏴᏍᎩ ᏂᎦᎥᎢ. ᎢᎬᏱᏱ, ᎢᎦᎷᎨᏍᏗ ᎤᏃᎴ-ᎠᏂᏃᏔᏅᎯ VDM ᎤᏩᏒ ᎤᏤᎵᎦ ᎪᏪᎵ ᎤᏃᎯᏳᏓᏁᎯ ᎤᏃᏍᏕᏍᏗ: ᎤᏃᏰᏂ-ᎤᏃᎴᏍᏙᏗ ᎦᎸᎳᏗᏢ ᏥᎩ.
 #. text in playlistdlg.rs
-#. in Download video, a list longer than MDM lists: only its first {n} videos are shown
+#. in Download video, a list longer than VDM lists: only its first {n} videos are shown
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Only the first {n} videos are listed.	ᎤᏓᎷᎸ {n} ᏗᏟᎶᏍᏔᏅᎯ ᏕᎭᏢᏍᎬᎢ.
@@ -3926,11 +3926,11 @@
 	Open in browser	ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ
 #. checkbox in the Add torrent window
 #, machine
-	Open magnet links and .torrent files with Mister Download Manager	ᎤᏍᏚᎢᏓ magnet links ᎠᎴ .torrent ᏗᎪᏪᎵ Mister Download Manager ᎢᏗᏙᎯ
+	Open magnet links and .torrent files with Volt Download Manager	ᎤᏍᏚᎢᏓ magnet links ᎠᎴ .torrent ᏗᎪᏪᎵ Volt Download Manager ᎢᏗᏙᎯ
 #. text in the tray icon's menu; text in traypanel.rs
 #. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
 #, machine
-	Open Mister Download Manager	ᎤᏍᏚᎢᏓ Mister Download Manager
+	Open Volt Download Manager	ᎤᏍᏚᎢᏓ Volt Download Manager
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 #, machine
@@ -3994,7 +3994,7 @@
 #, machine
 	Page address	ᎦᏃᎴᏍᏗ ᎤᏤᎵᎦ ᏗᎦᏛᏗ
 #. text in remote.rs
-#. remote control page (on a phone): button: pair this phone with MDM
+#. remote control page (on a phone): button: pair this phone with VDM
 #, machine
 	Pair	ᎢᏗᏢ
 #. window title in the Options window
@@ -4009,7 +4009,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 #, machine
-	Pair with Mister Download Manager	Mister Download Manager ᎤᎾᏓᏟᏍᏗ
+	Pair with Volt Download Manager	Volt Download Manager ᎤᎾᏓᏟᏍᏗ
 #. text in the Options window
 #. column title: when the device was paired
 #, machine
@@ -4177,7 +4177,7 @@
 #, machine
 	Private-window downloads	ᎤᏕᎵᏛ ᏗᎦᏃᎴᏍᏗ ᏗᏟᎶᏍᏔᏅᎯ
 #. text in the Download video window
-#. a private-window video's authentication failure: only cookies supplied by that private window may be used, even after restarting MDM
+#. a private-window video's authentication failure: only cookies supplied by that private window may be used, even after restarting VDM
 #, machine
 	Private-window downloads do not use Cookies for video sites from Options. Open the page in a private window, sign in there, and use its Download video button again.	ᎤᏕᎵᏛ-መስᎥᎦᎴᏴᏔᏅᎯ ᎥᏝ ᏱᏚᎾᏗᏔᏂ Cookies ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ. ᎤᏕᎵᏛ-መስᎥᎦᎴᏴᏔᏅᎯ ᎢᏗᏢ ᏫᎶᎯ, ᎾᎿ ᏫᎶᎯ, ᎠᎴ ᎾᎿ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ ᏔᎵᏁ ᏫᎶᎯ.
 #. text in the Options window
@@ -4355,11 +4355,11 @@
 #, machine
 	Remember this path for "{category}" category	ᏗᏓᏁᏟᏴᏗ ᎾᏍᎩᏯ ᏗᏓᏁᏟᏴᏗ "{category}" ᏗᏓᏁᏟᏴᏗ
 #. text in the Options window
-#. tab title: control MDM from a phone or another computer on the local network
+#. tab title: control VDM from a phone or another computer on the local network
 #, machine
 	Remote	ᎢᏅᎯᏓ
 #. text in the Options window
-#. Options page title: control MDM from a phone or another computer on the local network
+#. Options page title: control VDM from a phone or another computer on the local network
 #, machine
 	Remote control	ᎢᏅᎯᏓ ᏗᏟᎶᏍᏔᏅ
 #. button in the Options window; text in remote.rs; button in rssdlg.rs
@@ -4398,9 +4398,9 @@
 #, machine
 	Reset	ᏗᏙᏢᏍᏗ
 #. text in crashui.rs
-#. crash report window button: start MDM again
+#. crash report window button: start VDM again
 #, machine
-	Restart MDM	ᏔᎵᏁ ᎤᎴᏅᏗ MDM
+	Restart VDM	ᏔᎵᏁ ᎤᎴᏅᏗ VDM
 #. button in the Options window; text in the Options window
 #, machine
 	Restore the built-in categories	ᏙᎴᎰᏍᏗ ᏗᏓᏟᎶᏍᏔᏅᎢ
@@ -4586,7 +4586,7 @@
 	Select or unselect the download with the dotted outline	ᏗᎦᏃᏍᏓᏁᏗ ᏘᏅᎦ ᎤᏍᎪᏍᏛ ᎤᏓᎷᎸᎢ
 #. group box title in the Options window
 #, machine
-	Select sounds for Mister Download Manager events	ᏚᏃᏴᎬ ᏘᏅᎦ Mister Download Manager ᏚᏓᎴᏅᏔᏅᎢ
+	Select sounds for Volt Download Manager events	ᏚᏃᏴᎬ ᏘᏅᎦ Volt Download Manager ᏚᏓᎴᏅᏔᏅᎢ
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Select the downloads in the box	ᏗᎦᏃᏍᏓᏁᏗ ᏘᏅᎦ ᎤᏍᎪᏍᏛ ᎤᏓᎷᎸᎢ
@@ -4609,7 +4609,7 @@
 #, machine
 	Send this to a friend:	ᎯᎠ ᎯᏅᎦᎸᏓ ᎢᎦᎵᎢ:
 #. text in the Options window
-#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
+#. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; VDM then downloads the files from it (no connections to peers)
 #, machine
 	Send torrents and magnet links to the first account instead of to peers	ᎤᎾᎴᏃᏅᎯ ᎠᎴ ᎢᎾᎨᎢ ᏚᎾᏓᎴᏅᏔᏅᎯ ᎢᎬᏱᏱ ᎠᏓᏁᏟᏴᏍᏗ ᎨᏒᎢ ᏩᎾᎷᎯᏍᏗ, ᎥᏝ ᎢᏗᎾᏓᎴᏅᏔᏅᎯ ᎨᏒᎢ
 #. text in countries.rs
@@ -4654,8 +4654,8 @@
 #, machine
 	Set file creation date as provided by the server	ᏗᏟᎶᏍᏔᏅᎯ ᎤᏓᎴᏅᏔᏅᎯ ᎢᎪᎯᏓᏍᏗ ᏗᎦᏃᏍᏓᏁᎯ ᎤᏓᏁᎸᎯ
 #. button in extension.rs; button in the Options window
-#. button in the browser extension's window: register MDM's helper with the browsers
-#. button in Test browser integration: register MDM's helper with the browsers
+#. button in the browser extension's window: register VDM's helper with the browsers
+#. button in Test browser integration: register VDM's helper with the browsers
 #, machine
 	Set it up	ᏚᎾᏙᏢᏒᎢ
 #. message or event log entry in the main window
@@ -4707,7 +4707,7 @@
 #, machine
 	Sharing stopped: {error}	ᎠᏯᏙᎮᏗ ᎤᏂᎴᏫᏒ: {error}
 #. text in the Options window
-#. Options → General: label for the global keyboard shortcut that shows or hides MDM's main window (#558)
+#. Options → General: label for the global keyboard shortcut that shows or hides VDM's main window (#558)
 #, machine
 	Shortcut to show or hide window:	ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ:
 #. text in the download list
@@ -4745,11 +4745,11 @@
 #, machine
 	Show download progress dialog when a download starts	ᎬᏂᎨᏒᎢ ᏗᎦᏟᏏᏍᏗ ᎦᎴᏴᏔᏅᎯ ᎦᎴᏴᏔᏅᎯ ᎢᏳᏃ ᏗᎦᏟᏏᏍᏗ ᎤᎾᎴᏅᎲᏍᎬᎢ
 #. text in the Options window
-#. checkbox: a click on MDM's icon in the notification area (system tray) shows a small panel over it with the downloads now running, their progress, Pause and Cancel; unticked, the click shows or hides the main window
+#. checkbox: a click on VDM's icon in the notification area (system tray) shows a small panel over it with the downloads now running, their progress, Pause and Cancel; unticked, the click shows or hides the main window
 #, machine
 	Show downloads when the notification area icon is clicked	ᎬᏂᎨᏒ ᏗᎦᏃᎴᏍᏗ ᎢᏳᏃ ᏗᎦᏟᏌᏅ ᏗᏟᎶᏍᏔᏅᎯ ᏗᏟᎶᏍᏔᏅᎯ ᏗᏟᎶᏍᏔᏅᎯ
 #. button in a dialog box
-#. button: shows these downloads in MDM's list, selected
+#. button: shows these downloads in VDM's list, selected
 #, machine
 	Show in list	ᎬᏂᎨᏒ ᎤᏃᎴᎢ
 #. text in extension.rs
@@ -4819,25 +4819,25 @@
 #, machine
 	signed out: sign in again	ᏗᎪᏪᎶᏗ ᎥᏝ ᏱᏚᎸᏫᏍᏓᏁᎭ: ᏔᎵᏁ ᏗᎪᏪᎶᏗ
 #. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system doesn't draw MDM; {date}: the day that was found
+#. View → Draw with: a greyed note under why a graphics system doesn't draw VDM; {date}: the day that was found
 #, machine
 	Since {date}	ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ {date}
 #. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries it again once the graphics driver is updated
+#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw VDM; {date}: the day that was found; VDM tries it again once the graphics driver is updated
 #, machine
-	Since {date}: MDM tries it again after a driver update	ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ {date}: MDM ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ.
+	Since {date}: VDM tries it again after a driver update	ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ {date}: VDM ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ.
 #. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; MDM tries that graphics system again when it next starts
+#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw VDM; {date}: the day that was found; VDM tries that graphics system again when it next starts
 #, machine
-	Since {date}: MDM tries it again at its next start	ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ {date}: MDM ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ.
+	Since {date}: VDM tries it again at its next start	ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ {date}: VDM ᎾᏍᎩ ᎢᏗᏢ ᎢᏤᎳᏍᏓ.
 #. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again
+#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw VDM; {date}: the day that was found; {retry}: the day VDM tries it again
 #, machine
-	Since {date}: MDM tries it again on {retry}	{date} ᏅᏓᎬᏩᏓᎴᏅᏛ: MDM ᏔᎵᏁ ᎤᎪᎵᏰᏗ {retry} ᎢᏳᎢ
+	Since {date}: VDM tries it again on {retry}	{date} ᏅᏓᎬᏩᏓᎴᏅᏛ: VDM ᏔᎵᏁ ᎤᎪᎵᏰᏗ {retry} ᎢᏳᎢ
 #. message or event log entry in the main window
-#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw MDM; {date}: the day that was found; {retry}: the day MDM tries it again, unless the graphics driver is updated before
+#. View → Draw with: a greyed note under why a graphics system ("it": Direct3D, Vulkan, Metal or OpenGL) doesn't draw VDM; {date}: the day that was found; {retry}: the day VDM tries it again, unless the graphics driver is updated before
 #, machine
-	Since {date}: MDM tries it again on {retry}, or after a driver update	{date} ᏅᏓᎬᏩᏓᎴᏅᏛ: MDM ᏔᎵᏁ ᎤᎪᎵᏰᏗ {retry} ᎢᏳᎢ, ᎠᎴ ᏔᎵᏁ ᎤᎪᎵᏰᏗ ᏗᏟᎶᏍᏙᏗ ᎢᏯᏓᏛᏁᎯ ᎢᏤᎢᏳᏍᏗ ᎢᏯᏓᏛᏁᎯ ᎢᏳᎢ
+	Since {date}: VDM tries it again on {retry}, or after a driver update	{date} ᏅᏓᎬᏩᏓᎴᏅᏛ: VDM ᏔᎵᏁ ᎤᎪᎵᏰᏗ {retry} ᎢᏳᎢ, ᎠᎴ ᏔᎵᏁ ᎤᎪᎵᏰᏗ ᏗᏟᎶᏍᏙᏗ ᎢᏯᏓᏛᏁᎯ ᎢᏤᎢᏳᏍᏗ ᎢᏯᏓᏛᏁᎯ ᎢᏳᎢ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4880,7 +4880,7 @@
 	Sites Logins	ᎦᏟᏗ ᏗᏙᎳᏅᏍᎩ
 #. text in helpers.rs
 #, machine
-	Sites send their best quality as separate video and audio, and ffmpeg joins them. On this system MDM uses yours: install ffmpeg with your package manager.	ᏂᏚᎾᏓᏁᎸᎢ ᏓᏓᏁᏟᏴᏍᎪᎢ ᎤᏟᏍᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎠᎴ ᏗᎧᏃᎩᏍᏗ, ᎠᎴ ffmpeg ᏓᏓᏁᏟᏴᏍᎪᎢ. ᎯᎠ ᎢᏗᎬᏔᏅᎯ MDM ᏕᎭᏔᏍᎪᎢ: ຕິດຕັ້ງ ffmpeg ᏕᎭᏔᏍᎪᎢ ᏕᎭᏔᏍᎪᎢ.
+	Sites send their best quality as separate video and audio, and ffmpeg joins them. On this system VDM uses yours: install ffmpeg with your package manager.	ᏂᏚᎾᏓᏁᎸᎢ ᏓᏓᏁᏟᏴᏍᎪᎢ ᎤᏟᏍᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎠᎴ ᏗᎧᏃᎩᏍᏗ, ᎠᎴ ffmpeg ᏓᏓᏁᏟᏴᏍᎪᎢ. ᎯᎠ ᎢᏗᎬᏔᏅᎯ VDM ᏕᎭᏔᏍᎪᎢ: ຕິດຕັ້ງ ffmpeg ᏕᎭᏔᏍᎪᎢ ᏕᎭᏔᏍᎪᎢ.
 #. text in helpers.rs
 #, machine
 	Sites send their best quality as separate video and audio. ffmpeg puts them together into one file that plays anywhere.	ᏂᏚᎾᏓᏁᎸᎢ ᏓᏓᏁᏟᏴᏍᎪᎢ ᎤᏟᏍᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎠᎴ ᏗᎧᏃᎩᏍᏗ. ffmpeg ᏓᏓᏁᏟᏴᏍᎪᎢ ᎢᏧᎳ ᏌᏉ ᏗᏓᏂᏱᏍᎩ ᏗᏟᎶᏍᏔᏅᎯ ᏂᎦᎥ ᎢᏗᎬᏔᏅᎯ.
@@ -5027,7 +5027,7 @@
 	Start download at	ᏗᏗᏍᎪᏗ ᎤᎾᎴᏅᏗ
 #. checkbox in the Scheduler window
 #, machine
-	Start download on Mister Download Manager startup	ᏗᏗᏍᎪᏗ ᎤᎾᎴᏅᏗ Mister Download Manager ᎤᎾᎴᏅᏗ
+	Start download on Volt Download Manager startup	ᏗᏗᏍᎪᏗ ᎤᎾᎴᏅᏗ Volt Download Manager ᎤᎾᎴᏅᏗ
 #. checkbox in the Options window
 #, machine
 	Start downloading immediately while displaying "Download File Info" dialog	ᏗᏗᏍᎪᏗ ᎤᎾᎴᏅᏗ ᎢᎬᏱ ᎢᏳᏃ "ᏗᏗᏍᎪᏗ ᎦᏟᏗ ᎧᏃᎮᏍᎩ" ᎦᏟᏗ ᏱᎬᏂᎨᏒᎢ
@@ -5063,11 +5063,11 @@
 #, machine
 	Started with gallery-dl {version}	ᏗᏓᎴᏅᏔᏅᎯ gallery-dl {version}
 #. text in the Options window
-#. the same tooltip where no notification area (system tray) shows MDM's icon (some Linux desktops): its window starts minimized instead
+#. the same tooltip where no notification area (system tray) shows VDM's icon (some Linux desktops): its window starts minimized instead
 #, machine
 	Started with the computer, it starts minimized: no notification area shows its icon here	ᎢᎬᏱ ᎤᎾᎴᏅᎲᎯ, ᎤᏍᏗᎨᏴ ᎢᎬᏱ ᎤᎾᎴᏅᎲᎯ: ᎥᏝ ᎪᎯ ᎢᎦᎨᏛ ᎢᎬᏱ ᎤᎾᎴᏅᎲᎯ ᏱᎩ
 #. text in the Options window
-#. tooltip of "Launch Mister Download Manager on startup": started with the computer, MDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Launch Volt Download Manager on startup": started with the computer, VDM's window stays hidden, its icon in the notification area (system tray)
 #, machine
 	Started with the computer, it waits in the notification area	ᎢᎬᏱ ᎤᎾᎴᏅᎲᎯ, ᎢᎦᎨᏛ ᎢᎬᏱ ᎤᎾᎴᏅᎲᎯ
 #. message or event log entry in the main window
@@ -5197,7 +5197,7 @@
 	Sunday	ᎤᎾᏙᏓᏆᏍᎬ
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	Support MDM on GitHub Sponsors	MDM GitHub Sponsors-Ꭲ ᎠᎵᏍᏕᎸᏙᏗ
+	Support VDM on GitHub Sponsors	VDM GitHub Sponsors-Ꭲ ᎠᎵᏍᏕᎸᏙᏗ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -5336,30 +5336,30 @@
 #, machine
 	The best qualities, MP3, Opus and FLAC need ffmpeg (about 80 MB).	ᎣᏍᏛᎢ, MP3, Opus ᎠᎴ FLAC ᎤᏚᎳ ffmpeg (80 MB ᎢᏴᏛ).
 #. text in the Download video window
-#. in Download video, on 32-bit Windows (no button: no ffmpeg build MDM can check exists for it); Helpers... is the button below
+#. in Download video, on 32-bit Windows (no button: no ffmpeg build VDM can check exists for it); Helpers... is the button below
 #. the trailing ... means it is still going on: keep it
 #, machine
-	The best qualities, MP3, Opus and FLAC need ffmpeg, which MDM has no copy of for 32-bit Windows: choose your own with Helpers...	ᎤᏟ ᎢᏴᏓ ᎣᏍᏛ ᎢᏯᏛᏁᏗ, MP3, Opus ᎠᎴ FLAC ᎤᏚᎵᎭ ffmpeg, ᎾᏍᎩ MDM ᎥᏝ ᏱᏓᎭ 32-bit Windows ᎢᏳᏍᏗ: ᎯᏯᏑᏰᏍᏓ ᏣᏤᎵ ᎯᏍᏕᎵᏍᎩ...
+	The best qualities, MP3, Opus and FLAC need ffmpeg, which VDM has no copy of for 32-bit Windows: choose your own with Helpers...	ᎤᏟ ᎢᏴᏓ ᎣᏍᏛ ᎢᏯᏛᏁᏗ, MP3, Opus ᎠᎴ FLAC ᎤᏚᎵᎭ ffmpeg, ᎾᏍᎩ VDM ᎥᏝ ᏱᏓᎭ 32-bit Windows ᎢᏳᏍᏗ: ᎯᏯᏑᏰᏍᏓ ᏣᏤᎵ ᎯᏍᏕᎵᏍᎩ...
 #. text in the Download video window
 #. in Download video, on macOS and Linux (no button: the system installs it)
 #, machine
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	ᎣᏍᏛᎢ, MP3, Opus ᎠᎴ FLAC ᎤᏚᎳ ffmpeg: ᏗᎧᏃᎩᏍᏗ ᎾᎿ ᏗᏟᎶᏍᏔᏅᎯ ᏗᏟᎶᏍᏔᏅᎯ (ᎠᎴ Homebrew).
 #. text in the settings
-#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and MDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
+#. an error: the browser's VPN or proxy extension logs in to its proxy itself, and VDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
 #, machine
 	the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks	ᏗᎦᎳᎥᏙᏗ ᎤᏤᎵ proxy (VPN ᎠᎴ proxy ᏗᎧᏅᏍᏙᏗ) ᎤᏤᎵᏉ ᏗᏴᏍᏙᏗ ᎤᏔᏲᎭ: VPN ᎤᏤᎵ ᏗᏟᎶᏍᏔᏅᎯ ᎢᏨᏗ, ᎠᎴ ᎤᏤᎵ ᏓᎦwiązᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎢመርᎦ ᎾᎿ Options → Proxy / Socks
 #. text in extension.rs
-#. a check of Test browser integration: the browsers are pointed at a copy of MDM that was deleted (often one started from inside a zip); that copy's folder shows on the line under it
+#. a check of Test browser integration: the browsers are pointed at a copy of VDM that was deleted (often one started from inside a zip); that copy's folder shows on the line under it
 #, machine
 	The browsers are set up for a copy that is gone:	ᏗᏓᎴᏂᏍᎩ ᏚᎾᏓᏁᏟᏴᎡᎸ ᎾᏍᎩᏯᎢ ᎾᎿ ᎤᏲᏨᎯ:
 #. text in extension.rs
-#. a check of Test browser integration: the browsers find MDM's helper program
+#. a check of Test browser integration: the browsers find VDM's helper program
 #, machine
-	The browsers can find Mister Download Manager	ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ Mister Download Manager
+	The browsers can find Volt Download Manager	ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ Volt Download Manager
 #. text in extension.rs
-#. under "An older registry entry is in the way" (Test browser integration, Windows): the entry is in the part of the registry 32-bit programs use, which the browsers read before the right entry; it leads to another copy of MDM or to one that was deleted; then what the Set it up button does about it
+#. under "An older registry entry is in the way" (Test browser integration, Windows): the entry is in the part of the registry 32-bit programs use, which the browsers read before the right entry; it leads to another copy of VDM or to one that was deleted; then what the Set it up button does about it
 #, machine
-	The browsers read it before the right one, and it leads to another copy of Mister Download Manager or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.	ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ, ᎠᎴ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ Mister Download Manager ᎠᎴ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ. ᎾᎿ Set it up ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ, ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ.
+	The browsers read it before the right one, and it leads to another copy of Volt Download Manager or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.	ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ, ᎠᎴ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ Volt Download Manager ᎠᎴ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ. ᎾᎿ Set it up ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ, ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ ᎾᎿ ᏗᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ.
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 #, machine
@@ -5386,7 +5386,7 @@
 #. text in the Scheduler window
 #. tooltip on the Scheduler's "Wake the computer to run this queue"
 #, machine
-	The computer is woken a minute before the start time and kept awake while the queue runs. Mister Download Manager has to be running (it can wait in the notification area).	ᎤᏓᎾᏅᏓᏗᏍᏗ ᎤᎾᎴᏗ ᎨᏒᎢ ᏌᏉ ᎢᏯᏗᏔᏍᏗ ᎢᎬᏱ ᎤᎾᎴᏅᏗᏱ ᎢᏳᎵᏍᏙᏗᏱ ᎠᎴ ᎤᎾᎴᏗ ᎨᏒᎢ ᎢᎪᎯᏛ ᎤᎾᏛᏁᏗ ᎨᏒᎢ ᎤᎾᏛᏁᏗ. Mister Download Manager ᎤᎾᏛᏁᏗ ᎨᏒᎢ (ᎤᎾᎦᏘᏗᏍᏗ ᎨᏒᎢ ᎤᎾᏓᎾᏅᏓᏗᏍᏗ ᎨᏒᎢ).
+	The computer is woken a minute before the start time and kept awake while the queue runs. Volt Download Manager has to be running (it can wait in the notification area).	ᎤᏓᎾᏅᏓᏗᏍᏗ ᎤᎾᎴᏗ ᎨᏒᎢ ᏌᏉ ᎢᏯᏗᏔᏍᏗ ᎢᎬᏱ ᎤᎾᎴᏅᏗᏱ ᎢᏳᎵᏍᏙᏗᏱ ᎠᎴ ᎤᎾᎴᏗ ᎨᏒᎢ ᎢᎪᎯᏛ ᎤᎾᏛᏁᏗ ᎨᏒᎢ ᎤᎾᏛᏁᏗ. Volt Download Manager ᎤᎾᏛᏁᏗ ᎨᏒᎢ (ᎤᎾᎦᏘᏗᏍᏗ ᎨᏒᎢ ᎤᎾᏓᎾᏅᏓᏗᏍᏗ ᎨᏒᎢ).
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue": when it will happen; {date} = e.g. 06/11/2026, {time} = e.g. 22:59:00
 #. {time} = a time of day (keep the braces as they are)
@@ -5454,7 +5454,7 @@
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 #, machine
-	The download list could not be saved: {error}. Changes are kept while MDM runs.	ᎠᏗᏰᏍᏗ ᏗᏓᏟᎶᏍᏗ ᏂᎨᏒᎾ ᎢᏗᎬᏔᏅᎯ: {error}. ᏗᎦᏁᏟᏴᏍᏗ MDM ᎢᏗᎬᏔᏅᎯ ᎢᏗᎬᏔᏅᎯ.
+	The download list could not be saved: {error}. Changes are kept while VDM runs.	ᎠᏗᏰᏍᏗ ᏗᏓᏟᎶᏍᏗ ᏂᎨᏒᎾ ᎢᏗᎬᏔᏅᎯ: {error}. ᏗᎦᏁᏟᏴᏍᏗ VDM ᎢᏗᎬᏔᏅᎯ ᎢᏗᎬᏔᏅᎯ.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	ᎾᏍᎩ ᏗᎦᏁᏟᏴᏍᏗ ᏗᎦᏘᏯ ᏂᎯ ᎿᏉ ᎯᎦᏔᎭ, ᎤᎵᏍᏔᏅᎯ ᎤᏟ ᎢᏯᎵᏍᏗᏱ. ᎬᏩᎾᏝᎢ ᎠᎴ ᎤᏍᏚᎢᏛ GNU GPL ᎤᎾᏙᏢᏒ ᎭᏫᏂᏗᏢ, 3 ᎠᎴ ᎤᏟ ᎢᎦᎢ. ᏗᏟᎶᏍᏔᏅᎯ yt-dlp ᎤᎾᏙᏢᏒ ᎤᎾᏕᎶᎥᏍᏗ; torrents librqbit ᎤᎾᏙᏢᏒ ᎤᎾᏕᎶᎥᏍᏗ.
@@ -5462,9 +5462,9 @@
 #, machine
 	The download queue is done.	ᎾᏍᎩ ᏗᎦᏁᏟᏴᏍᏗ ᏓᎪᏔᏅᎢ ᎤᎵᏍᏆᏗᏒ.
 #. text in errors.rs
-#. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#. error installing ffmpeg: the file downloaded isn't the build named in the list of builds VDM accepts (its checksum differs), so it was thrown away
 #, machine
-	the downloaded ffmpeg isn't the build MDM's list of checked builds names, so it wasn't installed	ᏗᎦᏃᏔᏅᎯ ffmpeg ᎥᏝ ᏱᎩ ᎾᏍᎩ ᎢᏳᏍᏗ MDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ᏚᏙᏢᏒ ᏚᏙᎥ, ᎾᏍᎩ ᎢᏳᏍᏗ ᎥᏝ ᏱᎪᏢᏔᏅ
+	the downloaded ffmpeg isn't the build VDM's list of checked builds names, so it wasn't installed	ᏗᎦᏃᏔᏅᎯ ffmpeg ᎥᏝ ᏱᎩ ᎾᏍᎩ ᎢᏳᏍᏗ VDM ᎤᎾᏓᏟᎶᏍᏔᏅᎯ ᏚᏙᏢᏒ ᏚᏙᎥ, ᎾᏍᎩ ᎢᏳᏍᏗ ᎥᏝ ᏱᎪᏢᏔᏅ
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	ᎦᎶᎥᏔᏅ ᏗᎪᏢᏙᏗ ᎥᏝ ᎤᏠᏱ ᏱᎩ ᎤᏤᎵ ᎪᏪᎳᏅ checksum
@@ -5535,7 +5535,7 @@
 #, machine
 	The files could not be chosen: {error}	ᏗᎦᏙᎯ ᎥᏝ ᏱᏚᎾᏓᏟᏌᏅ: {error}
 #. text in torrent downloads
-#. error when deleting a torrent added by an older MDM that saved no record of its files: they stay on the disk
+#. error when deleting a torrent added by an older VDM that saved no record of its files: they stay on the disk
 #, machine
 	The files were kept because this older download has no ownership record	ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ
 #. text in a dialog box
@@ -5554,7 +5554,7 @@
 #, machine
 	the FTP server answered {code} {reply}	FTP ᏗᎦᏁᎶᎯ ᎤᏁᏤᎴ {code} {reply}
 #. text in extension.rs
-#. a check of Test browser integration: the browsers are set up, but the small helper program they start (misterdownloadmanager-nmhost) is gone
+#. a check of Test browser integration: the browsers are set up, but the small helper program they start (voltdownloadmanager-nmhost) is gone
 #, machine
 	The helper program the browsers start is missing	ᎠᎵᏍᏕᎸᏗ ᎢᏗᏢ ᎾᏍᎩ ᏗᏓᎴᏅᏗᏍᎩ ᎤᎵᏛᏔᏅ
 #. message or event log entry in the main window; text in the Options window
@@ -5615,7 +5615,7 @@
 #, machine
 	The report is on your clipboard: paste it in a comment on the issue.	ᏗᏟᎶᏍᏔᏅᎯ ᎢᏥᏃᏗᏱ ᎢᏥᎧᏃᏗᏱ: ᎾᎿᎢ ᎢᏥᏅᏍᏗᏱ ᎾᏍᎩ ᎤᎾᏕᏯᏔᏛᎢ.
 #. text in torrent downloads
-#. error when deleting a torrent: the .torrent file MDM kept is another torrent's
+#. error when deleting a torrent: the .torrent file VDM kept is another torrent's
 #, machine
 	The saved .torrent file does not match this download	ᏗᎦᎴᏴᏔᏅᎯ .torrent ᏗᎦᎴᏴᏔᏅᎯ ᎥᏝ ᏱᏚᎾᏗᏔᏂ ᎯᎠ ᏗᎦᎴᏴᏔᏅᎯ
 #. text in torrent downloads
@@ -5634,7 +5634,7 @@
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	The selected download is not complete. Are you sure you want to delete\nit from Mister Download Manager list of downloads?	ᎾᏍᎩ ᎤᎾᏙᏢᏒ ᏗᎦᏁᏟᏴᏍᏗ ᎥᏝ ᏱᏚᎵᏍᏆᏗᏒ. ᎯᏍᎦᏚᎩᏍᎪ ᎯᏚᎵᎭ ᎯᎠ ᎯᏲᏍᏗᏱ\nMister Download Manager ᏗᎦᏁᏟᏴᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎤᎾᏙᏢᏒ?
+	The selected download is not complete. Are you sure you want to delete\nit from Volt Download Manager list of downloads?	ᎾᏍᎩ ᎤᎾᏙᏢᏒ ᏗᎦᏁᏟᏴᏍᏗ ᎥᏝ ᏱᏚᎵᏍᏆᏗᏒ. ᎯᏍᎦᏚᎩᏍᎪ ᎯᏚᎵᎭ ᎯᎠ ᎯᏲᏍᏗᏱ\nVolt Download Manager ᏗᎦᏁᏟᏴᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎤᎾᏙᏢᏒ?
 #. text in errors.rs
 #, machine
 	the server answered {status}	ᎤᎾᏓᏅᏏᏍᎩ ᎤᏁᏨ {status}
@@ -5642,7 +5642,7 @@
 #, machine
 	the server can't send parts of the file, so it can't be resumed	ᎢᎬᎾᏕᏏᏗ ᎤᎵᏓᏍᏔᏅ ᎢᎬᎾᏕᏏᏗ ᎢᎬᎾᏕᏏᏗ ᎢᎬᎾᏕᏏᏗ
 #. text in errors.rs
-#. Zip preview (#1775): the server doesn't send parts of a file (HTTP ranges), so MDM can't fetch only some files from inside a ZIP; the whole archive still downloads
+#. Zip preview (#1775): the server doesn't send parts of a file (HTTP ranges), so VDM can't fetch only some files from inside a ZIP; the whole archive still downloads
 #, machine
 	the server can't send parts of the ZIP, so its files can't be downloaded one by one: download the whole archive	ᏗᏟᏍᏔᏅᎯ ᎥᏝ ᏱᏚᏓᎴᏅ, ᎾᏍᎩ ᎢᏳᏍᏗ ᎥᏝ ᎪᏪᎸ ᏱᏚᏓᎴᏅ: ᏂᎦᏛ ᏗᏟᏍᏔᏅᎯ ᏗᎦᎴᏅᏔᏅᎯ.
 #. text in errors.rs
@@ -5658,7 +5658,7 @@
 #, machine
 	the server sent an unexpected part of the file ({detail})	ᎤᎾᏓᏅᏏᏍᎩ ᎤᏓᎴᎩ ᎠᏑᏴᏔ ᎤᏙᏢᏒ ᎤᏓᏅᏒ ({detail})
 #. text in errors.rs
-#. why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when MDM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
+#. why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when VDM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): Alt+click the link to let the browser download it	ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ {sent} ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ {size} (ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ, ᎠᎴ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ): Alt+click ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ
@@ -5671,9 +5671,9 @@
 #, machine
 	The site doesn't say how long this video is	ᎾᎿᎢ ᎥᏝ ᏯᏂᏃᎮᎭ ᎢᎦᎢ ᎪᎯᏗᏗᏒᎢ ᎯᎠ ᏗᎧᏃᎩᏍᏗ
 #. text in errors.rs
-#. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
+#. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; VDM's browser extension then hands the real file back to VDM
 #, machine
-	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to MDM	ᏗᎦᏛᏗ ᎤᎾᎦᏎᏍᏔᏅᎯ ᏗᏟᎶᏍᏔᏅᎯ ᎤᎾᎦᏎᏍᏔᏅᎯ (ᎤᏓᏅᏛ ᏗᏟᎶᏍᏔᏅᎯ, captcha ᎠᎴ ᏗᏟᎶᏍᏔᏅᎯ): ᎯᏍᏚᎢᏓ ᏗᏕᎬᏔᏅᎯ ᏣᏤᎵ browser ᎭᏫᏂᏗᏢ, ᎯᏍᏆᏓ, ᎠᎴ ᏗᎦᏁᏟᏴᏍᏗ ᏔᎵᏁ ᎤᎷᎯᏍᏗ MDM ᎢᏳᎢ
+	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to VDM	ᏗᎦᏛᏗ ᎤᎾᎦᏎᏍᏔᏅᎯ ᏗᏟᎶᏍᏔᏅᎯ ᎤᎾᎦᏎᏍᏔᏅᎯ (ᎤᏓᏅᏛ ᏗᏟᎶᏍᏔᏅᎯ, captcha ᎠᎴ ᏗᏟᎶᏍᏔᏅᎯ): ᎯᏍᏚᎢᏓ ᏗᏕᎬᏔᏅᎯ ᏣᏤᎵ browser ᎭᏫᏂᏗᏢ, ᎯᏍᏆᏓ, ᎠᎴ ᏗᎦᏁᏟᏴᏍᏗ ᏔᎵᏁ ᎤᎷᎯᏍᏗ VDM ᎢᏳᎢ
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
@@ -5701,19 +5701,19 @@
 #. text in errors.rs
 #. why a download failed: the site's security certificate (what proves a secure, HTTPS, site is the one it says) is past its end date. Browsers warn about the same site
 #, machine
-	the site's security certificate has expired, so MDM can't be sure it's the real site (your browser warns about it too)	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎤᏍᏆᏛ, so MDM can't be sure it's the real site (your browser warns about it too)
+	the site's security certificate has expired, so VDM can't be sure it's the real site (your browser warns about it too)	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎤᏍᏆᏛ, so VDM can't be sure it's the real site (your browser warns about it too)
 #. text in errors.rs
 #. why a download failed: the site's security certificate was made for other site names than the one in the address
 #, machine
-	the site's security certificate is for another site name, so MDM can't be sure it's the real site (your browser warns about it too)	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎤᏓᏁᎸ ᏅᏩᏓᎴ ᎢᎬᎾᏗ ᏚᏙᎥ, so MDM can't be sure it's the real site (your browser warns about it too)
+	the site's security certificate is for another site name, so VDM can't be sure it's the real site (your browser warns about it too)	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎤᏓᏁᎸ ᏅᏩᏓᎴ ᎢᎬᎾᏗ ᏚᏙᎥ, so VDM can't be sure it's the real site (your browser warns about it too)
 #. text in errors.rs
 #. why a download failed: the site's security certificate is made for other uses than a website (its "extended key usage" leaves out web servers)
 #, machine
-	the site's security certificate isn't made for websites, so MDM can't be sure it's the real site	ᏗᎦᏛᏗ ᎤᎾᎦᏎᏍᏔᏅᎯ ᎥᏝ ᏱᏚᎭ ᏗᏟᎶᏍᏔᏅᎯ ᎢᏳᎢ, ᎾᏍᎩ MDM ᎥᏝ ᏱᏚᎭ ᎾᏍᎩ ᎤᏙᎯᏳᏒ ᏗᎦᏛᏗ
+	the site's security certificate isn't made for websites, so VDM can't be sure it's the real site	ᏗᎦᏛᏗ ᎤᎾᎦᏎᏍᏔᏅᎯ ᎥᏝ ᏱᏚᎭ ᏗᏟᎶᏍᏔᏅᎯ ᎢᏳᎢ, ᎾᏍᎩ VDM ᎥᏝ ᏱᏚᎭ ᎾᏍᎩ ᎤᏙᎯᏳᏒ ᏗᎦᏛᏗ
 #. text in errors.rs
 #. why a download failed: the site's security certificate was signed by the site itself or by an issuer this computer doesn't trust. Browsers warn about the same site
 #, machine
-	the site's security certificate isn't trusted (it's self-signed or from an unknown issuer), so MDM can't be sure it's the real site (your browser warns about it too)	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎥᏝ ᏱᏚᏳᎪᏛ (it's self-signed or from an unknown issuer), so MDM can't be sure it's the real site (your browser warns about it too)
+	the site's security certificate isn't trusted (it's self-signed or from an unknown issuer), so VDM can't be sure it's the real site (your browser warns about it too)	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎥᏝ ᏱᏚᏳᎪᏛ (it's self-signed or from an unknown issuer), so VDM can't be sure it's the real site (your browser warns about it too)
 #. text in errors.rs
 #. why a download failed: the site's security certificate's validity hasn't begun; usually this computer's date or time is wrong
 #, machine
@@ -5721,19 +5721,19 @@
 #. text in errors.rs
 #. why a download failed: the site's security certificate was refused for another reason (a bad signature, a broken certificate)
 #, machine
-	the site's security certificate was refused, so MDM can't be sure it's the real site	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎤᏓᏁᎸ ᎥᏝ ᏱᏚᏳᎪᏛ, so MDM can't be sure it's the real site
+	the site's security certificate was refused, so VDM can't be sure it's the real site	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎤᏓᏁᎸ ᎥᏝ ᏱᏚᏳᎪᏛ, so VDM can't be sure it's the real site
 #. text in errors.rs
 #. why a download failed: the issuer of the site's security certificate took it back
 #, machine
-	the site's security certificate was revoked by its issuer, so MDM won't trust it	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎤᏓᏁᎸ ᎤᏲᏨ by its issuer, so MDM won't trust it
+	the site's security certificate was revoked by its issuer, so VDM won't trust it	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎤᏓᏁᎸ ᎤᏲᏨ by its issuer, so VDM won't trust it
 #. text in crashui.rs
 #. crash report window: the symbols couldn't be downloaded; the report still works
 #, machine
 	The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).	ᎾᏍᎩ ᏗᏟᎶᏍᏔᏅᎯ ᎥᏝ ᏱᏗᎦᎴᏴᏍᏗ: ᎾᏍᎩ ᏗᏟᎶᏍᏔᏅᎯ ᎾᎿᎢ ᏗᎦᎴᏴᏍᏗ ᎾᏍᎩ ᎤᎾᏕᏯᏔᏛᎢ (ᎾᏍᎩ ᏗᏂᏟᏍᏔᏅᎯ ᎾᏍᎩ ᏗᎦᎴᏴᏍᏗ).
 #. text in the Options window
-#. Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
+#. Options → Accounts (Linux): the system keyring is locked (VDM never unlocks it: that would ask for its password), so the sign-ins stay in VDM's settings folder, which only the user's account may read
 #, machine
-	The system keyring is locked and MDM doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.	ᏗᏟᎶᏍᏔᏅᎯ ᎤᏍᏚᏢᏛ ᎠᎴ MDM ᎥᏝ ᏱᏚᏍᏚᎢᏍᏗ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ MDM ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᏂᎯᏉ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
+	The system keyring is locked and VDM doesn't unlock it, so sign-ins and passwords are kept in VDM's settings, which only you can read.	ᏗᏟᎶᏍᏔᏅᎯ ᎤᏍᏚᏢᏛ ᎠᎴ VDM ᎥᏝ ᏱᏚᏍᏚᎢᏍᏗ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ VDM ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᏂᎯᏉ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
 #. text in the Options window
 #. Options → Connection → DNS: the operating system's own DNS (the default)
 #, machine
@@ -5794,7 +5794,7 @@
 #, machine
 	the ZIP changed on the server since its files were listed: open its Zip preview again	ZIP ᎢᏯᏂᏛ ᎤᏃᏪᎸᎢ ᏗᎦᏁᏟᏴᏔᏅᎯ: ᏔᎵᏁ ZIP ᎢᏯᏂᏛ ᏗᎪᏩᏛᏗ.
 #. message or event log entry in the main window
-#. the kind of file View → Theme → Add a theme file lists: MDM's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
+#. the kind of file View → Theme → Add a theme file lists: VDM's themes (TOML, JSON), Base16 schemes (YAML) and pywal's colors.json
 #, machine
 	Themes and colour schemes	ᎤᎾᏙᏢᏒ ᎠᏍᏓᏢᏍᎩ ᎠᎴ ᏗᎦᏃᎸᏗ ᏗᏙᏟᏍᏗ
 #. text in the Options window
@@ -5864,7 +5864,7 @@
 #, machine
 	This computer only (127.0.0.1)	ᎪᎯ ᎢᏗᏢᏗᏍᎩ ᎤᏩᏒ (127.0.0.1)
 #. text in extension.rs
-#. a check of Test browser integration: MDM was started from inside a zip (or from the temporary folder), which is deleted after it quits, so it can't be connected to the browsers
+#. a check of Test browser integration: VDM was started from inside a zip (or from the temporary folder), which is deleted after it quits, so it can't be connected to the browsers
 #, machine
 	This copy runs from a temporary folder that will be deleted	ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ
 #. text in the Scheduler window
@@ -5872,7 +5872,7 @@
 #, machine
 	This date has passed: the queue will not start	ᎾᏍᎩ ᎯᎠ ᎢᎦ ᎤᎶᏐᏅ: ᎤᎾᏓᏟᏌᏅᎯ ᎥᏝ ᏱᎦᎴᏅᏔᏂ
 #. text in remote.rs
-#. remote control page (on a phone): label of the box naming this phone (shown in MDM's list of paired devices)
+#. remote control page (on a phone): label of the box naming this phone (shown in VDM's list of paired devices)
 #, machine
 	This device's name	ᎪᎯ ᏗᏟᎶᏍᏔᏅ ᏚᏙᎥ
 #. text in rssdlg.rs
@@ -5880,7 +5880,7 @@
 #, machine
 	This feed has no articles right now.	ᎯᎠ ᎠᏓᏁᏗ ᎥᏝ ᎤᏃᏪᎳᏅᎯ ᎨᏒᎢ ᎪᎯ ᎢᏯᏛᏁᏗ.
 #. message or event log entry in the main window
-#. the message when a file picked in View → Font isn't a TrueType or OpenType font MDM can read
+#. the message when a file picked in View → Font isn't a TrueType or OpenType font VDM can read
 #, machine
 	This file can't be used as a font.	ᎯᎠ ᎠᏍᏆᏂᎪᏙᏗ ᎥᏝ ᎬᏩᏍᏕᎵᏍᎬᎾ ᎠᏎᎴ ᎠᏑᏰᏗ ᎦᏬᏂᎯᏍᏗ ᏱᎩ...
 #. message or event log entry in the main window
@@ -5897,9 +5897,9 @@
 #, machine
 	this file is no longer in the ZIP on the server	ᎯᎠ ᎪᏪᎸ ZIP ᎢᏯᏂᏛ ᎥᏝ ᏱᏚᏓᎴᏅ
 #. text in errors.rs
-#. why a file can't be taken out of a ZIP on its server (#1775): it is compressed with a method MDM doesn't unpack there; {method} is the method's name (BZIP2, LZMA, Deflate64…)
+#. why a file can't be taken out of a ZIP on its server (#1775): it is compressed with a method VDM doesn't unpack there; {method} is the method's name (BZIP2, LZMA, Deflate64…)
 #, machine
-	this file is packed in a way MDM can't unpack from the server ({method}): download the whole archive	ᎯᎠ ᎪᏪᎸ ZIP ᎢᏯᏂᏛ ᏗᏟᏍᏔᏅᎯ MDM ᎥᏝ ᏱᏚᏓᎴᏅ ({method}): ᏂᎦᏛ ᏗᏟᏍᏔᏅᎯ ᏗᎦᎴᏅᏔᏅᎯ.
+	this file is packed in a way VDM can't unpack from the server ({method}): download the whole archive	ᎯᎠ ᎪᏪᎸ ZIP ᎢᏯᏂᏛ ᏗᏟᏍᏔᏅᎯ VDM ᎥᏝ ᏱᏚᏓᎴᏅ ({method}): ᏂᎦᏛ ᏗᏟᏍᏔᏅᎯ ᏗᎦᎴᏅᏔᏅᎯ.
 #. text in remote.rs
 #. remote control page (on a phone): the file chosen is too large for a .torrent file
 #, machine
@@ -5935,9 +5935,9 @@
 #, machine
 	This is the installed copy, not a portable one	ᎯᎠ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ, ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ
 #. text in errors.rs
-#. Zip preview (#1775): the address isn't a ZIP archive whose list of files MDM can read on the server
+#. Zip preview (#1775): the address isn't a ZIP archive whose list of files VDM can read on the server
 #, machine
-	this isn't a ZIP archive MDM can look inside on the server: download the whole file	ᎯᎠ ᎥᏝ ZIP ᎢᏯᏂᏛ ᏱᏚᏓᎴᏅ MDM ᎥᏝ ᏱᏚᏓᎴᏅ: ᏂᎦᏛ ᎪᏪᎸ ᏗᎦᎴᏅᏔᏅᎯ.
+	this isn't a ZIP archive VDM can look inside on the server: download the whole file	ᎯᎠ ᎥᏝ ZIP ᎢᏯᏂᏛ ᏱᏚᏓᎴᏅ VDM ᎥᏝ ᏱᏚᏓᎴᏅ: ᏂᎦᏛ ᎪᏪᎸ ᏗᎦᎴᏅᏔᏅᎯ.
 #. text in playlistdlg.rs
 #. in Download video, a playlist or channel that lists no video
 #, machine
@@ -6028,7 +6028,7 @@
 #, machine
 	this ZIP's list of files is damaged: download the whole archive	ᎯᎠ ZIP ᎢᏯᏂᏛ ᎤᏃᏪᎸᎢ ᏗᎦᏁᏟᏴᏔᏅᎯ: ᏂᎦᏛ ᏗᏟᏍᏔᏅᎯ ᏗᎦᎴᏅᏔᏅᎯ.
 #. text in errors.rs
-#. Zip preview (#1775): the ZIP's list of files (its table of contents) is larger than MDM reads from a server
+#. Zip preview (#1775): the ZIP's list of files (its table of contents) is larger than VDM reads from a server
 #, machine
 	this ZIP's list of files is too large to read from the server: download the whole archive	ᎯᎠ ZIP ᎢᏯᏂᏛ ᎤᏃᏪᎸᎢ ᎤᏟ ᎢᏯᏂᏛ: ᏂᎦᏛ ᏗᏟᏍᏔᏅᎯ ᏗᎦᎴᏅᏔᏅᎯ.
 #. text in errors.rs
@@ -6054,7 +6054,7 @@
 #. message or event log entry in the main window
 #. event log: a torrent goes through the user's debrid account, not to peers; {service} its name ("Real-Debrid")
 #, machine
-	Through {service}: the service downloads the torrent, then MDM its files	{service} ᎢᏗᏢ: ᎠᏓᏁᏟᏴᏍᏗ ᎨᏒ ᎤᎾᎴᏃᏅᎯ ᏓᎦᏁᏍᏓᏅ, ᎿᏉᏃ MDM ᎾᏍᎩ ᏧᏓᎴᏅᏛ
+	Through {service}: the service downloads the torrent, then VDM its files	{service} ᎢᏗᏢ: ᎠᏓᏁᏟᏴᏍᏗ ᎨᏒ ᎤᎾᎴᏃᏅᎯ ᏓᎦᏁᏍᏓᏅ, ᎿᏉᏃ VDM ᎾᏍᎩ ᏧᏓᎴᏅᏛ
 #. text in the Scheduler window
 #, machine
 	Thursday	ᏅᎩᏁᎢᎦ
@@ -6218,7 +6218,7 @@
 #. text in extension.rs
 #. step 8 of turning on the Safari extension
 #, machine
-	Turn on "Mister Download Manager" and allow it on all websites.	"Mister Download Manager" ᎠᎴᏅᏗ ᎠᎴ ᏂᎦᏓ ᏩᏈᏌᏘ ᎤᏁᎳᏅᏗ.
+	Turn on "Volt Download Manager" and allow it on all websites.	"Volt Download Manager" ᎠᎴᏅᏗ ᎠᎴ ᏂᎦᏓ ᏩᏈᏌᏘ ᎤᏁᎳᏅᏗ.
 #. text in extension.rs
 #. step 4 of turning on the Safari extension; the quoted switch name is what Safari's settings show in this language: use Apple's own words for it, or keep the English name when unsure
 #, machine
@@ -6279,7 +6279,7 @@
 #, machine
 	Type the name the server's certificate shows.	Server ᎤᏤᎵ certificate ᏚᏙᎥ ᎯᎪᏪᎸ.
 #. text in requestedit.rs
-#. a download's Connection settings: the proxy typed isn't an address MDM takes; the examples stay as they are
+#. a download's Connection settings: the proxy typed isn't an address VDM takes; the examples stay as they are
 #, machine
 	Type the proxy as host:port, http://host:port or socks5://host:port	ᎪᏪᎵᏍᎩ ᎢᏗᎬᏁᏗ host:port, http://host:port ᎠᎴ socks5://host:port
 #. text in requestedit.rs
@@ -6298,7 +6298,7 @@
 #. Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
 #. {time} = a time of day (keep the braces as they are)
 #, machine
-	Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).	ᎯᎠ ລະຫັດ ᎰᏪᎳᎦ ᎾᎿ {page} ᎠᎴ MDM ᎭፍቀᏗ; ᎬᎦᏘᏴᎢ (ᎯᎠ ລະຫັດ ᎤᎵᏍᏆᏗ {time}).
+	Type this code at {page} and allow VDM; waiting for you (the code expires in {time}).	ᎯᎠ ລະຫັດ ᎰᏪᎳᎦ ᎾᎿ {page} ᎠᎴ VDM ᎭፍቀᏗ; ᎬᎦᏘᏴᎢ (ᎯᎠ ລະຫັດ ᎤᎵᏍᏆᏗ {time}).
 #. tooltip (why a control is greyed) in the Find window
 #. tooltip of the greyed Find button
 #, machine
@@ -6354,15 +6354,15 @@
 #, machine
 	unknown	ᏄᏬᎵᏍᏔᏅᎾ
 #. text in finish.rs
-#. Snooze menu of the Download complete window: show no Download complete window until MDM is started again
+#. Snooze menu of the Download complete window: show no Download complete window until VDM is started again
 #, machine
-	Until MDM restarts	MDM ᏔᎵᏁ ᎤᎴᏅᎲᎩ
+	Until VDM restarts	VDM ᏔᎵᏁ ᎤᎴᏅᎲᎩ
 #. button in the Options window
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
 	Up	ᎦᎸᎳᏗ
 #. text in helpers.rs
-#. Helpers: MDM's own copy of a helper is the newest version
+#. Helpers: VDM's own copy of a helper is the newest version
 #, machine
 	Up to date	ᏂᎪᎯᎸ ᏂᏓᏙᏢᏍᎬᎢ
 #. text in playlistdlg.rs
@@ -6383,11 +6383,11 @@
 #, machine
 	Update {name}	ᎢᎪᏢᎯ {name}
 #. text in helpers.rs
-#. Helpers: a program the person chose, or the system's copy: MDM doesn't update it, the person (or their package manager) does
+#. Helpers: a program the person chose, or the system's copy: VDM doesn't update it, the person (or their package manager) does
 #, machine
 	Updated by you	ᏂᏓᏙᏢᏍᎬᎢ
 #. text in helpers.rs
-#. Helpers: MDM updated its own copy of a helper lately; {version} = the new version
+#. Helpers: VDM updated its own copy of a helper lately; {version} = the new version
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	Updated to {version}	ᏂᏓᏙᏢᏍᎬᎢ {version}
@@ -6418,7 +6418,7 @@
 	Use another program for {name}...	ᎢᎪᏢᎯ ᏅᏩᏓᎴ ᎢᏗᎬᏁᏗ {name}...
 #. text in errors.rs; button in helpers.rs; text in the Options window
 #. Video helpers: button: pick a program (yt-dlp or ffmpeg) already on the computer
-#. Options → Archives: button: pick the 7-Zip command line program to extract 7z and RAR archives with (PeaZip's own 7z.exe, a portable copy), instead of the one MDM finds
+#. Options → Archives: button: pick the 7-Zip command line program to extract 7z and RAR archives with (PeaZip's own 7z.exe, a portable copy), instead of the one VDM finds
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Use another program...	ᏅᏩᏓᎴ ᎢᎬᎾᎯᏍᏗᏍᎩ ᎭᏚᎢᏍᏓ...
@@ -6435,15 +6435,15 @@
 #, machine
 	Use FTP in PASV mode	ᎬᏔᏅᎢ FTP PASV ᎢᏯᏓᏛᏁᏗ
 #. text in helpers.rs
-#. Video helpers: button: go back to the copy MDM downloads and checks itself
+#. Video helpers: button: go back to the copy VDM downloads and checks itself
 #, machine
-	Use MDM's own copy	MDM ᎤᏤᎵᎦ ᎭᏚᎢᏍᏓ
+	Use VDM's own copy	VDM ᎤᏤᎵᎦ ᎭᏚᎢᏍᏓ
 #. text in helpers.rs
-#. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
-#. Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
+#. Helpers: the "Use VDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
+#. Helpers: the "Use VDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Use MDM's own copy of {name}	ᎢᎪᏢᎯ MDM ᎤᏩᏒ ᎤᏤᎵ {name}
+	Use VDM's own copy of {name}	ᎢᎪᏢᎯ VDM ᎤᏩᏒ ᎤᏤᎵ {name}
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 #, machine
@@ -6654,7 +6654,7 @@
 #. text in setup.rs
 #. title of the first start's setup window (the language, the video helpers, the browser extension)
 #, machine
-	Welcome to Mister Download Manager	ᎣᏏᏲ Mister Download Manager
+	Welcome to Volt Download Manager	ᎣᏏᏲ Volt Download Manager
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6693,17 +6693,17 @@
 #, machine
 	Windows checks the files marked this way: SmartScreen before a program first runs, Office's Protected View before a document opens. Unticked, or under Windows' policy "Do not preserve zone information in file attachments", no download is marked.	Windows ᏚᎪᎵᏯ ᎾᏍᎩᏯᎢ ᎢᏗᏟᏍᏍᏔᏅᎯ ᏗᏟᏍᏙᏗ: SmartScreen ᎢᎬᏱᏱ ᎢᏗᏟᏍᏙᏗ ᏂᏚᏂᏍᏚᎢᏒᎾ, Office's Protected View ᎢᎬᏱᏱ ᏗᏟᏍᏙᏗ ᏂᏚᏂᏍᏚᎢᏒᎾ. ᎢᏳᏃ ᏂᏓᏙᏢᎾ, ᎠᎴ ᎾᏍᎩᏯᎢ Windows' policy "Do not preserve zone information in file attachments", ᎥᏝ ᎢᏗᏟᏍᏙᏗ ᏗᏂᏃᎩᏍᏗ ᏱᏚᎾᏙᏢ.
 #. text in the Options window
-#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
+#. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in VDM's settings, encrypted so that only this Windows account can read them
 #, machine
-	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.	Windows Credential Manager ᎥᏝ ᏱᏚᏁᏤᎴ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ MDM ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᎤᏕᎵᏛ ᏂᎯ Windows ᎢᏣᏤᎵᎦ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
+	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in VDM's settings, encrypted for your Windows account.	Windows Credential Manager ᎥᏝ ᏱᏚᏁᏤᎴ, ᎾᏍᎩᏃ ᎢᏳᏍᏗ ᏗᏙᎳᏅᏍᏗᏱ ᎠᎴ ᏗᏍᎦᎶᏗᏱ ᏚᏍᏆᏂᎪᏔᏅ VDM ᎤᏤᎵᎦ ᏗᏟᎶᏍᏔᏅᎢ, ᎾᏍᎩᏃ ᎤᏕᎵᏛ ᏂᎯ Windows ᎢᏣᏤᎵᎦ ᎢᎬᏩᏰᎵᏗ ᎨᏒᎢ.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 #, machine
 	Windows refused	Windows ᎤᏓᏱᎸ
 #. message or event log entry in the main window
-#. after ticking "Open magnet links and .torrent files with Mister Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
+#. after ticking "Open magnet links and .torrent files with Volt Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
 #, machine
-	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Mister Download Manager for MAGNET and .torrent.	Windows ᎢᏧᎳᎭ ᏗᏍᏚᎢᏓ magnet ᏗᏕᎬᏔᏅᎯ ᎠᎴ .torrent ᏗᏟᎶᏍᏔᏅᎯ {apps} ᎢᏧᎳᎭ, Windows' Default apps ᎭᏫᏂᏗᏢ, ᎾᏍᎩ ᏣᏤᎵ ᎢᏳᎢ ᏗᎦᏁᏟᏴᏍᏗ. Settings ᏗᏍᏚᎢᏓ ᎾᎿ: ᎯᏯᏑᏰᏍᏓ Mister Download Manager MAGNET ᎠᎴ .torrent ᎢᏳᎢ.
+	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Volt Download Manager for MAGNET and .torrent.	Windows ᎢᏧᎳᎭ ᏗᏍᏚᎢᏓ magnet ᏗᏕᎬᏔᏅᎯ ᎠᎴ .torrent ᏗᏟᎶᏍᏔᏅᎯ {apps} ᎢᏧᎳᎭ, Windows' Default apps ᎭᏫᏂᏗᏢ, ᎾᏍᎩ ᏣᏤᎵ ᎢᏳᎢ ᏗᎦᏁᏟᏴᏍᏗ. Settings ᏗᏍᏚᎢᏓ ᎾᎿ: ᎯᏯᏑᏰᏍᏓ Volt Download Manager MAGNET ᎠᎴ .torrent ᎢᏳᎢ.
 #. text in langpick.rs
 #, machine
 	Windows' language	Windows ᎤᏤᎵᎦ ᎦᏬᏂᎯᏍᏗ
@@ -6731,7 +6731,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
-	Wrong code. Show a new code in MDM and try again.	ᎤᏅᏔᏅᎯ ᏗᎪᏪᎵ. ᎢᏤ ᏗᎪᏪᎵ ᎭᎾᏄᎪᏫᏏ MDM ᎭᏛᏁᏗ.
+	Wrong code. Show a new code in VDM and try again.	ᎤᏅᏔᏅᎯ ᏗᎪᏪᎵ. ᎢᏤ ᏗᎪᏪᎵ ᎭᎾᏄᎪᏫᏏ VDM ᎭᏛᏁᏗ.
 #. text in remote.rs
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
@@ -6763,9 +6763,9 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	You have the latest version of Mister Download Manager ({version}).	Mister Download Manager ({version}) ᎤᎵᏍᏆᎸᏗ ᎢᏤᎢᏳᏍᏗ ᎢᏣᎭ.
+	You have the latest version of Volt Download Manager ({version}).	Volt Download Manager ({version}) ᎤᎵᏍᏆᎸᏗ ᎢᏤᎢᏳᏍᏗ ᎢᏣᎭ.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. Check for updates, under the new version's line, when MDM was installed by the Linux system's package manager (pacman, ...), which MDM can't update itself
+#. Check for updates, under the new version's line, when VDM was installed by the Linux system's package manager (pacman, ...), which VDM can't update itself
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	You have version {version}, from your system's package manager: update it there.	ᏂᎯ {version} ᎢᏣᎭ, ᎢᏣᏤᎵᎦ ᏚᏓᏟᎶᏍᏔᏅᎢ ᏗᏓᏟᎶᏍᏔᏅᎯ: ᎾᎿᏂ ᎢᏤᎢᏍᏗ.
@@ -6779,7 +6779,7 @@
 	Your browser	ᎢᏣᎳᎩᏍᎩ ᏗᏟᎶᏍᏔᏅᎯ ᏗᎪᏪᎵ
 #. text in the Options window
 #, machine
-	Your default browser isn't one MDM knows: a current Chrome's User-Agent	ᎢᏣᏤᎵ ᎢᎬᏱᏱ ᏗᎪᏪᎵᏍᎩ MDM ᎥᏝ ᏱᎦᏔᎭ: ᎪᎯ Chrome ᎤᏤᎵ User-Agent
+	Your default browser isn't one VDM knows: a current Chrome's User-Agent	ᎢᏣᏤᎵ ᎢᎬᏱᏱ ᏗᎪᏪᎵᏍᎩ VDM ᎥᏝ ᏱᎦᏔᎭ: ᎪᎯ Chrome ᎤᏤᎵ User-Agent
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
@@ -6793,10 +6793,10 @@
 #, machine
 	your Google account has no access to this file, or its owner turned off downloading	ᏣᏤᎵ Google ᎢᏗᏟᏴᏔᏅᎯ ᎥᏝ ᎯᎠ ᎢᏗᏟᏴᏔᏅᎯ ᏫᎬᎾᏄᎪᏫᏍᏗ ᏱᎩ, ᎠᎴᏃ ᎤᏤᎵᎦ ᎤᏲᏍᏔᏅ ᏗᏗᏴᏔᏅᎯ
 #. text in helpers.rs
-#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest MDM can use
+#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest VDM can use
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Your own program ({version}) is too old: MDM needs {oldest} or newer	ᏂᎯ ᎢᏣᏤᎵᎦ ᎢᏗᏓᏛᏁᎯ ({version}) ᎤᏪᏘᏳ, MDM {oldest} ᎠᎴ ᎢᏤᎢᏳᏍᏗ ᎤᏚᎵᎭ
+	Your own program ({version}) is too old: VDM needs {oldest} or newer	ᏂᎯ ᎢᏣᏤᎵᎦ ᎢᏗᏓᏛᏁᎯ ({version}) ᎤᏪᏘᏳ, VDM {oldest} ᎠᎴ ᎢᏤᎢᏳᏍᏗ ᎤᏚᎵᎭ
 #. text in helpers.rs
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
@@ -6816,7 +6816,7 @@
 #. text in the Options window
 #. Options → Sites Logins → Use my yt-dlp config file: its tooltip
 #, machine
-	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what MDM chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	yt-dlp ᎾᏍᏉ ᏕᎦᎪᎵᏰᎰ ᎤᏩᏒ ᏗᏟᎶᏍᏙᏗ ᎢᏗᏴᏓ (Windows ᎾᎿ %APPDATA%\\yt-dlp\\config.txt, Linux ᎠᎴ macOS ᎾᎿ ~/.config/yt-dlp/config). ᎤᏟᏃᏂ MDM ᎤᏓᏑᏰᏛ, ᎾᏍᎩ ᏗᏓᏁᏟᏴᏍᏗ, ᏚᏙᎥᎢ ᎠᎴ ᎣᏍᏛ ᎨᏒᎢ, ᎠᏎᏃ ᎾᎿ ᏗᏟᎶᏍᏙᏗ ᏗᎦᎴᏴᏍᏗ ᎠᎴ ᏗᎦᎴᏴᏍᏗ ᏗᏟᎶᏍᏙᏗ ᎾᏍᏉ ᏕᎦᎸᏫᏍᏓᏁᎰ.
+	yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what VDM chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.	yt-dlp ᎾᏍᏉ ᏕᎦᎪᎵᏰᎰ ᎤᏩᏒ ᏗᏟᎶᏍᏙᏗ ᎢᏗᏴᏓ (Windows ᎾᎿ %APPDATA%\\yt-dlp\\config.txt, Linux ᎠᎴ macOS ᎾᎿ ~/.config/yt-dlp/config). ᎤᏟᏃᏂ VDM ᎤᏓᏑᏰᏛ, ᎾᏍᎩ ᏗᏓᏁᏟᏴᏍᏗ, ᏚᏙᎥᎢ ᎠᎴ ᎣᏍᏛ ᎨᏒᎢ, ᎠᏎᏃ ᎾᎿ ᏗᏟᎶᏍᏙᏗ ᏗᎦᎴᏴᏍᏗ ᎠᎴ ᏗᎦᎴᏴᏍᏗ ᏗᏟᎶᏍᏙᏗ ᎾᏍᏉ ᏕᎦᎸᏫᏍᏓᏁᎰ.
 #. text in the Download video window
 #. the Download video window: yt-dlp couldn't read the cookies of the browser chosen in Options (Chrome, Edge...), which holds them while it runs; {browser} = its name
 #, machine
@@ -6831,11 +6831,11 @@
 #, machine
 	yt-dlp couldn't read {browser}'s cookies: {error}	yt-dlp ᎢᏗᏴᏔᏅ {browser} ᎢᏗᏴᏔᏅ: {error}
 #. text in a download's progress window
-#. progress window, a video's line: the helper program yt-dlp gave no address MDM's own downloader could use
+#. progress window, a video's line: the helper program yt-dlp gave no address VDM's own downloader could use
 #, machine
 	yt-dlp downloads it itself	yt-dlp ᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ
 #. text in a download's progress window
-#. progress window, a video's line: MDM's own downloader can't take a live broadcast, so the helper program yt-dlp records it
+#. progress window, a video's line: VDM's own downloader can't take a live broadcast, so the helper program yt-dlp records it
 #, machine
 	yt-dlp downloads it itself: a live stream	yt-dlp ᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ: ᎬᏃᏛ ᏗᎪᏪᎵ
 #. text in a download's progress window
@@ -6847,7 +6847,7 @@
 #, machine
 	yt-dlp downloads it itself: protected (DRM)	yt-dlp ᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ: ᏚᏍᏆᏂᎪᏔᏅᎢ (DRM)
 #. text in a download's progress window
-#. progress window, a video's line: {protocol} = a streaming protocol's short name (rtmp, rtsp, mms); MDM's own downloader doesn't speak it, so the helper program yt-dlp downloads it
+#. progress window, a video's line: {protocol} = a streaming protocol's short name (rtmp, rtsp, mms); VDM's own downloader doesn't speak it, so the helper program yt-dlp downloads it
 #, machine
 	yt-dlp downloads it itself: {protocol}	yt-dlp ᎤᏩᏒ ᏚᏬᏪᎳᏅᎢ: {protocol}
 #. text in the Download video window
@@ -6926,7 +6926,7 @@
 #. text in the Options window
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
-	{device} is paired. It can control MDM now.	{device} ᎤᎾᏓᏟᏍᏔᏅ. ᎢᏗᏢᏗᏍᏗ MDM ᎪᎯ ᎨᏒ.
+	{device} is paired. It can control VDM now.	{device} ᎤᎾᏓᏟᏍᏔᏅ. ᎢᏗᏢᏗᏍᏗ VDM ᎪᎯ ᎨᏒ.
 #. text in remote.rs; text in traypanel.rs
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -6976,7 +6976,7 @@
 	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	{file} ᎤᏔᎾᏓᎪᏗ {size} ᎢᎬᏁᏗ ᏂᎨᏒᎾ. Import ᎪᎵᏰᏗ ᏗᎪᏪᎵ, ᎢᏗᏔᎴᎬᎢ, ᎠᎴ .ef2 ᏗᎦᎴᏴᏔᏅᎢ {limit} ᎢᏴᎦᏘ.
 #. text in a dialog box
 #, machine
-	{file} was moved elsewhere by dragging it out of MDM, and MDM couldn't learn where. Look for it where you dropped it.	{file} ᏗᎦᏁᏟᏴᏍᏔᏅᎯ ᎢᏗᎬᏔᏅᎯ MDM ᏅᏓᎬᏩᏓᎴᏅᏛ, ᎠᎴ MDM ᎥᏝ ᏱᏚᎭ ᎾᎿ. ᎯᏯᎦᏔ ᎾᎿ ᎯᏍᏚᎢᏔᏅᎯ.
+	{file} was moved elsewhere by dragging it out of VDM, and VDM couldn't learn where. Look for it where you dropped it.	{file} ᏗᎦᏁᏟᏴᏍᏔᏅᎯ ᎢᏗᎬᏔᏅᎯ VDM ᏅᏓᎬᏩᏓᎴᏅᏛ, ᎠᎴ VDM ᎥᏝ ᏱᏚᎭ ᎾᎿ. ᎯᏯᎦᏔ ᎾᎿ ᎯᏍᏚᎢᏔᏅᎯ.
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 #, machine
@@ -6988,7 +6988,7 @@
 #. text in torrent downloads
 #. said after Delete with files when some files stayed on the disk; {file} is the download's name; the files' paths follow it
 #, machine
-	{file}: these files stayed on the disk, because MDM didn't create them or another download uses them:	{file}: ᎯᎠ ᏗᏓᏁᏟᏴᏍᏗ ᏕᎨᏙᎲᎩ ᏗᏟᎶᏍᏙᏗ ᎾᎿ, ᏅᏗᎦᎵᏍᏙᏗᏍᎬᎩ MDM ᎥᏝ ᏱᏚᏬᏢᏁᎢ ᎠᎴ ᏅᏩᏓᎴ ᏗᎦᏁᏟᏴᏍᏗ ᏕᎦᎸᏫᏍᏓᏁᎰ:
+	{file}: these files stayed on the disk, because VDM didn't create them or another download uses them:	{file}: ᎯᎠ ᏗᏓᏁᏟᏴᏍᏗ ᏕᎨᏙᎲᎩ ᏗᏟᎶᏍᏙᏗ ᎾᎿ, ᏅᏗᎦᎵᏍᏙᏗᏍᎬᎩ VDM ᎥᏝ ᏱᏚᏬᏢᏁᎢ ᎠᎴ ᏅᏩᏓᎴ ᏗᎦᏁᏟᏴᏍᏗ ᏕᎦᎸᏫᏍᏓᏁᎰ:
 #. message or event log entry in the main window; text in the Link grabber window
 #. Link grabber's Source line, after where the links came from: a folder (an FTP folder, a web server's "Index of" page) held more files or subfolders than Link grabber lists; {folder} is its name, {n} how many of its files are listed (10,000)
 #. {n} = a number (keep the braces as they are)
@@ -7071,9 +7071,9 @@
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	{name} is a 7z or RAR archive. MDM extracts those with 7-Zip, which isn't installed.	{name} 7z ᎠᎴ RAR ᏗᎪᏪᎵ ᏚᏓᏟᎶᏔᏅᎢ. MDM ᎾᏍᎩ ᎦᏄᎪᏫᏍᎪᎢ 7-Zip ᎤᏅᏗᏍᎬᎢ, ᎾᏍᎩᏃ ᎥᏝ ᏱᏚᏔᏅ.
+	{name} is a 7z or RAR archive. VDM extracts those with 7-Zip, which isn't installed.	{name} 7z ᎠᎴ RAR ᏗᎪᏪᎵ ᏚᏓᏟᎶᏔᏅᎢ. VDM ᎾᏍᎩ ᎦᏄᎪᏫᏍᎪᎢ 7-Zip ᎤᏅᏗᏍᎬᎢ, ᎾᏍᎩᏃ ᎥᏝ ᏱᏚᏔᏅ.
 #. text in errors.rs
-#. error: a helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is being downloaded already, by MDM's automatic update or another copy of MDM; {name} = its name
+#. error: a helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is being downloaded already, by VDM's automatic update or another copy of VDM; {name} = its name
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	{name} is being downloaded already: try again in a moment	{name} ᎿᏉ ᏕᎦᏁᏟᏴᏍᎪᎢ: ᏔᎵᏁ ᎭᏢᎾ
@@ -7103,10 +7103,10 @@
 #, machine
 	{name} {version} is in: trying again with it	{name} {version} ᎿᏉ ᎡᏙᎭ: ᏔᎵᏁ ᏕᎦᏁᏟᏴᏍᎪᎢ
 #. text in errors.rs
-#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one MDM can use
+#. error: a program chosen as a helper is too old; {name} = gallery-dl, {version} = its version, {oldest} = the oldest one VDM can use
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
 #, machine
-	{name} {version} is too old: MDM needs {oldest} or newer	{name} {version} ᎤᏪᏘᏳ: MDM {oldest} ᎠᎴ ᎢᏤᎢᏳᏍᏗ ᎤᏚᎵᎭ
+	{name} {version} is too old: VDM needs {oldest} or newer	{name} {version} ᎤᏪᏘᏳ: VDM {oldest} ᎠᎴ ᎢᏤᎢᏳᏍᏗ ᎤᏚᎵᎭ
 #. message or event log entry in the main window
 #. a video's or gallery's log: it failed in a way that usually means yt-dlp (or gallery-dl) is out of date with the site; {name} = yt-dlp or gallery-dl, {version} = the version used
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -7123,7 +7123,7 @@
 #, machine
 	{n} (auto)	{n} (ᎤᏩᏒ)
 #. text in zippreview.rs
-#. Zip preview, under the list: {n} files of the ZIP aren't listed because MDM can't take them out on their own: encrypted ones, ones packed in a way MDM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
+#. Zip preview, under the list: {n} files of the ZIP aren't listed because VDM can't take them out on their own: encrypted ones, ones packed in a way VDM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
 #. {n} = a number (keep the braces as they are)
 #, machine
 	{n} more can't be taken out on their own (encrypted, packed another way, or links)	{n} ᎢᎦᎢ ᎥᏝ ᎢᎬᏩᏛᏁᏗ ᏱᎩ (ᏗᏟᎶᏍᏔᏅᎯ, ᏅᏩᏓᎴ ᎢᏯᏛᏁᏗ, ᎠᎴ ᏗᏕᎬᏔᏅᎯ)
@@ -7137,7 +7137,7 @@
 #, machine
 	{n} of {total} selected	{n} ᎤᏓᎴᏅᏔᏅᎯ {total} ᏚᎾᏑᏰᏒᎢ
 #. text in the download list (sizes, speeds, status)
-#. a torrent's status while the user's debrid service downloads it, before MDM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
+#. a torrent's status while the user's debrid service downloads it, before VDM gets its files; {service} the service ("Real-Debrid"), {percent} how far it is ("45%")
 #, machine
 	{percent} at {service}	{percent} {service} -Ꭲ
 #. text in errors.rs
@@ -7158,25 +7158,25 @@
 #, machine
 	{rate} (limit: {limit})	{rate} (ᏂᎦᏗᏳ ᎢᏳᎢ: {limit})
 #. text in helpers.rs
-#. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
+#. Video helpers: the Deno an earlier version of VDM installed, still used until VDM's own Node.js replaces it (by the next update, or Use VDM's own copy); {runtime} = "Deno" and its version
 #, machine
-	{runtime}, MDM's earlier copy: Node.js takes its place at the next update	{runtime}, MDM ᎤᏤᎵ ᎢᎬᏱᏱ ᎪᏪᎵ: Node.js ᎾᏍᎩ ᎤᏓᏁᏟᏴᏍᎪᎢ ᎤᎵᏍᏆᎸᏗ ᎢᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ
+	{runtime}, VDM's earlier copy: Node.js takes its place at the next update	{runtime}, VDM ᎤᏤᎵ ᎢᎬᏱᏱ ᎪᏪᎵ: Node.js ᎾᏍᎩ ᎤᏓᏁᏟᏴᏍᎪᎢ ᎤᎵᏍᏆᎸᏗ ᎢᎦᏁᏟᏴᏍᏗ ᎨᏒᎢ
 #. text in helpers.rs
-#. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
+#. Video helpers: VDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
-	{runtime}, Mister Download Manager's own copy	{runtime}, Mister Download Manager ᎤᏤᎵᎦ
+	{runtime}, Volt Download Manager's own copy	{runtime}, Volt Download Manager ᎤᏤᎵᎦ
 #. text in helpers.rs
 #. Video helpers: the JavaScript runtime the person chose; {runtime} = its name and version ("Node.js 24.11.0"), {path} = where it is
 #, machine
 	{runtime}, your own program: {path}	{runtime}, ᎢᏝᏅᎢ ᎢᏨᏒ ᎢᏣᏓᏁᎸᎯ: {path}
 #. text in helpers.rs
-#. Video helpers: the computer's own JavaScript runtime, used as it is (MDM needn't download one); {runtime} = its name and version ("Node.js 24.11.0", "Deno 2.5.6"), {path} = where it is
+#. Video helpers: the computer's own JavaScript runtime, used as it is (VDM needn't download one); {runtime} = its name and version ("Node.js 24.11.0", "Deno 2.5.6"), {path} = where it is
 #, machine
 	{runtime}, your system's, nothing to download: {path}	{runtime}, ᎢᏨᏒ ᎢᏣᏓᏁᎸᎯ, ᎥᏝ ᎪᎱᏍᏗ ᏗᏩᏛᏗ ᏱᎩ: {path}
 #. text in errors.rs
-#. a debrid service's error: too many requests; MDM waits and retries
+#. a debrid service's error: too many requests; VDM waits and retries
 #, machine
-	{service} asks to slow down; MDM will try again in a minute	{service} ᎤᏍᎦᏃᎵ ᏣᏔᏲᏎᎭ; MDM ᏏᏊ ᏌᏊ ᎢᏯᏔᏬᏍᏔᏅ ᏙᏓᏳᎪᎵᏰᏏ.
+	{service} asks to slow down; VDM will try again in a minute	{service} ᎤᏍᎦᏃᎵ ᏣᏔᏲᏎᎭ; VDM ᏏᏊ ᏌᏊ ᎢᏯᏔᏬᏍᏔᏅ ᏙᏓᏳᎪᎵᏰᏏ.
 #. text in errors.rs
 #. a debrid service's error: it wants the user to allow this computer (it sent an email)
 #, machine
@@ -7186,7 +7186,7 @@
 	{service} can't get this torrent: nobody shares it, or its link can't be read	{service} ᎥᏝ ᎯᎠ ᎢᎬᏁᏗ ᏱᏓᏩᏛᏓ: ᎥᏝ ᎩᎶ ᏱᏓᏙᎳᏤ, ᎠᎴ ᎤᏚᏓᏛ ᎥᏝ ᏱᎪᎵᎦ
 #. text in errors.rs
 #, machine
-	{service} can't reach this file host right now; MDM will try again later	{service} ᎥᏝ ᏰᎵ ᎯᎠ ᏗᎪᏪᎵ ᏗᎦᎾᏢᏗ ᏫᎦᎷᎩ ᏰᎵ ᏱᎩ ᎪᎯ; MDM ᎣᏂ ᏙᏓᏳᎪᎵᏰᏏ.
+	{service} can't reach this file host right now; VDM will try again later	{service} ᎥᏝ ᏰᎵ ᎯᎠ ᏗᎪᏪᎵ ᏗᎦᎾᏢᏗ ᏫᎦᎷᎩ ᏰᎵ ᏱᎩ ᎪᎯ; VDM ᎣᏂ ᏙᏓᏳᎪᎵᏰᏏ.
 #. text in errors.rs
 #. a torrent through a debrid service: a file ticked in Add torrent isn't among the files the service has, so nothing was downloaded (rather than every file); {service} its name, {file} the file's path in the torrent
 #, machine
@@ -7225,7 +7225,7 @@
 	{service}: this needs a premium account	{service}: ᎯᎠ premium ᏗᎦᏚᎩ ᎤᏚᎵ.
 #. text in errors.rs
 #, machine
-	{service}: too many downloads at once through your account; MDM will try again	{service}: ᎤᏂᎪᏗ ᏗᎦᎳᎥᏙᏗ ᎭᏫᎾᏗᏢ ᏣᏤᎵ ᏗᎦᏚᎩ; MDM ᏔᎵᏁ ᏙᏓᏳᎪᎵᏰᏏ.
+	{service}: too many downloads at once through your account; VDM will try again	{service}: ᎤᏂᎪᏗ ᏗᎦᎳᎥᏙᏗ ᎭᏫᎾᏗᏢ ᏣᏤᎵ ᏗᎦᏚᎩ; VDM ᏔᎵᏁ ᏙᏓᏳᎪᎵᏰᏏ.
 #. text in errors.rs
 #. a debrid service's error: the account's limit (traffic) for this host is used up
 #, machine
@@ -7235,7 +7235,7 @@
 #, machine
 	{service}: {message}	{service}: {message}
 #. text in errors.rs
-#. a download's error: a video site kept answering MDM's request for the file with its download page again; {site} = the site's name (LuluStream)
+#. a download's error: a video site kept answering VDM's request for the file with its download page again; {site} = the site's name (LuluStream)
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
 	{site} didn't give the file this time: try again in a moment	{site} ᎥᏝ ᎯᎠ ᎢᏯᏓᏁᎸᎯ ᏱᎩ: ᏔᎵᏁ ᎢᏣᏓᏁᎸᎯ ᎨᏒᎢ.
@@ -7275,7 +7275,7 @@
 #, machine
 	{title}: already in the list	{title}: ᎢᏯᏛᏁᏗ ᎢᏯᏛᏁᏗ
 #. message or event log entry in the main window
-#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (MDM never writes into them unasked)
+#. RSS feeds window, under the rules: not added, because files of its names are already in the folder (VDM never writes into them unasked)
 #, machine
 	{title}: not added: files of its names are already in {folder}	{title}: ᎥᏝ ᎢᏯᏛᏁᏗ: ᏗᎦᎴᏴᏔᏅ ᎢᏯᏛᏁᏗ ᎢᏯᏛᏁᏗ {folder}
 #. message or event log entry in the main window
@@ -7349,9 +7349,9 @@ column	Transfer rate	ᎤᎾᏓᏁᏟᏴᏍᏗ ᎢᎬᏁᏗ
 #, machine
 column	Upload speed	ᏗᎦᏅᏍᎪᏂᏙᎲ ᏗᏟᎶᏍᏗ
 #. text in the browser extension
-#. in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name Volt Download Manager as it is
 #, machine
-extension	A list of videos: choose them in Mister Download Manager	ᏗᎪᏪᎵ ᏗᎪᏪᎵ: ᎾᏍᎩ ᏗᎪᏪᎵ ᎾᎿ Mister Download Manager
+extension	A list of videos: choose them in Volt Download Manager	ᏗᎪᏪᎵ ᏗᎪᏪᎵ: ᎾᏍᎩ ᏗᎪᏪᎵ ᎾᎿ Volt Download Manager
 #. text in the browser extension
 #. link after popup_by_hand_firefox in the toolbar button's popup: opens the add-on's page on addons.mozilla.org (Firefox's add-ons store), whose copy Firefox keeps and updates; keep addons.mozilla.org as it is
 #, machine
@@ -7361,15 +7361,15 @@ extension	Add it from addons.mozilla.org	addons.mozilla.org ᏗᏟᏃᏍᏔᏅ�
 #, machine
 extension	Add it from the Chrome Web Store	Chrome Web Store ᏗᏟᏃᏍᏔᏅᎯ
 #. text in the browser extension
-#. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; MDM is the app's short name, keep it; short
+#. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; VDM is the app's short name, keep it; short
 #, machine
-extension	Added to MDM	MDM ᎭᏫᏂᏗᏢ ᏗᏓᎴᏔᏅᎢ
+extension	Added to VDM	VDM ᎭᏫᏂᏗᏢ ᏗᏓᎴᏔᏅᎢ
 #. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 #, machine
 extension	Added to the queue	ᏚᎾᏓᏁᎸᎢ ᏗᎪᏪᎵ
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): every download; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): every download; short
 #. chip in the menu of the download button over a video, filtering the list of qualities: show every quality (or any file type, any codec); short, one word
 #, machine
 extension	All	ᏂᎦᏗᏳ
@@ -7379,9 +7379,9 @@ extension	All	ᏂᎦᏗᏳ
 #, machine
 extension	All qualities and subtitles...	ᏂᎦᏛ ᏗᏓᎴᏔᏅᎢ ᎠᎴ ᏗᎪᏪᎵ...
 #. text in the browser extension
-#. choice under Send downloads to: an MDM running on another computer of the network, such as a home server; keep the name Mister Download Manager as it is
+#. choice under Send downloads to: an VDM running on another computer of the network, such as a home server; keep the name Volt Download Manager as it is
 #, machine
-extension	Another Mister Download Manager (a server)	ᏅᏩᏓᎴ Mister Download Manager (ᎤᎾᏗᏱᏍᎩ)
+extension	Another Volt Download Manager (a server)	ᏅᏩᏓᎴ Volt Download Manager (ᎤᎾᏗᏱᏍᎩ)
 #. text in the browser extension
 #. tab above the list of qualities in the menu under the download button over a video: the choices that are sound only (MP3, Opus and the like); short, one word
 #, machine
@@ -7399,11 +7399,11 @@ extension	Back in its corner, its menu showing everything, on every site	ᎠᏥ�
 #, machine
 extension	best	ᎤᏟ ᎢᎦᎢ
 #. text in the browser extension
-#. the name this browser gets in the other MDM's list of paired devices
+#. the name this browser gets in the other VDM's list of paired devices
 #, machine
 extension	Browser extension	ᎤᏃᎴ-ᎠᏂᏃᏔᏅᎯ ᎤᏅᎯᏓᏍᏗ
 #. text in the browser extension
-#. menu command of the download button over a video: opens its settings in Mister Download Manager
+#. menu command of the download button over a video: opens its settings in Volt Download Manager
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Button settings...	ปุ่ม ᏗᏓᏟᎶᏍᏗ ᏗᏙᏢᏍᏔᏅᎢ...
@@ -7412,13 +7412,13 @@ extension	Button settings...	ปุ่ม ᏗᏓᏟᎶᏍᏗ ᏗᏙᏢᏍᏔᏅ�
 #, machine
 extension	can't be saved	ᎥᏝ ᏗᏓᎴᏔᏅᎢ
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the browser can't reach the app (why is said below it); keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the browser can't reach the app (why is said below it); keep the name Volt Download Manager as it is
 #, machine
-extension	Can't reach Mister Download Manager	ᎥᏝ ᏰᎵ ᏱᎦᎷᏤᏗ Mister Download Manager
+extension	Can't reach Volt Download Manager	ᎥᏝ ᏰᎵ ᏱᎦᎷᏤᏗ Volt Download Manager
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the other Mister Download Manager (a server) doesn't answer; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the other Volt Download Manager (a server) doesn't answer; keep the name Volt Download Manager as it is
 #, machine
-extension	Can't reach the Mister Download Manager at {server}	ᎥᏝ ᏰᎵ ᏱᎦᎷᏤᏗ Mister Download Manager ᎾᎿ {server}
+extension	Can't reach the Volt Download Manager at {server}	ᎥᏝ ᏰᎵ ᏱᎦᎷᏤᏗ Volt Download Manager ᎾᎿ {server}
 #. text in the browser extension
 #. shown briefly on the download button when nothing on the page says which video the player is playing, so nothing was sent
 #, machine
@@ -7428,19 +7428,19 @@ extension	Can't tell which video this is: open its own page and try there	ᎥᏝ
 #, machine
 extension	Cancel	ᎠᎦᏔᎲᏍᏙᏗ
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the other Mister Download Manager (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the other Volt Download Manager (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 #, machine
 extension	Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it).	ᎢᎪᏢᏂᎦ ᎾᏍᎩ ᎢᏳᏍᏗ ᎤᎾᏙᏢᏒ, ᎠᎴ ᎾᏍᎩ ᎯᎠ ᎾᏍᎩ Ꮎ ᏗᎪᏪᎵ ᏗᎬᏔᏅᎯ ᏗᎬᏔᏅᎯ ᎨᏒᎢ (Settings → Send downloads to → Open it).
 #. text in the browser extension
-#. button of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the finished downloads off the list; verb
+#. button of the question in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): takes the finished downloads off the list; verb
 #, machine
 extension	Clear	ᎠᏓᏅᎦᎸᏗ
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the finished downloads off the list (their files stay); short
+#. button in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): takes the finished downloads off the list (their files stay); short
 #, machine
 extension	Clear finished	ᎠᏓᏅᎦᎸᏗ ᎤᏍᏆᏛᎯ
 #. text in the browser extension
-#. title of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before the finished downloads are taken off the list
+#. title of the question in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) before the finished downloads are taken off the list
 #, machine
 extension	Clear finished downloads?	ᎠᏓᏅᎦᎸᏗ ᎤᏍᏆᏛᎯ ᏗᎦᏁᏟᏴᏍᏗ?
 #. text in the browser extension
@@ -7452,29 +7452,29 @@ extension	Codec	ᏗᏟᎶᏍᏔᏅᎯ
 #, machine
 extension	Connected	ᏗᏙᏯᏅᎯᏛ
 #. text in the browser extension
-#. the toolbar button's status when the browser reaches the app; keep the name Mister Download Manager as it is
+#. the toolbar button's status when the browser reaches the app; keep the name Volt Download Manager as it is
 #, machine
-extension	Connected to Mister Download Manager	ᏚᎾᏙᏢᏒᎢ Mister Download Manager
+extension	Connected to Volt Download Manager	ᏚᎾᏙᏢᏒᎢ Volt Download Manager
 #. text in the browser extension
-#. the toolbar button's status when the browser reaches the app, with the app's version number; keep the name Mister Download Manager as it is
+#. the toolbar button's status when the browser reaches the app, with the app's version number; keep the name Volt Download Manager as it is
 #. {version} = a version number (keep the braces as they are)
 #, machine
-extension	Connected to Mister Download Manager {version}	ᏚᎾᏙᏢᏒᎢ Mister Download Manager {version}
+extension	Connected to Volt Download Manager {version}	ᏚᎾᏙᏢᏒᎢ Volt Download Manager {version}
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: the browser reaches the app; its version follows; short
 #. {version} = a version number (keep the braces as they are)
 #, machine
 extension	Connected · {version}	ᏗᏙᏯᏅᎯᏛ · {version}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Copy file
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) after Copy file
 #, machine
 extension	Copied {file}. Paste it into a folder, a chat or a message.	ᏗᎪᏪᎵ {file}. ᏗᎪᏪᎵ ᏗᏙᏪᎳᏅᎯ, ᏗᏙᏪᎳᏅᎯ, ᎠᎴ ᏗᏙᏪᎳᏅᎯ.
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): puts the file itself on the clipboard, to paste it into a folder, a chat or a message
+#. command in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): puts the file itself on the clipboard, to paste it into a folder, a chat or a message
 #, machine
 extension	Copy file	ᏗᎪᏪᎵ ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): copies the download's address
+#. command in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): copies the download's address
 #, machine
 extension	Copy link	ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
@@ -7482,21 +7482,21 @@ extension	Copy link	ᏗᏙᏪᎳᏅᎯ
 #, machine
 extension	Could not look it up	ᎥᏝ ᎢᏗᏴᏔᏅᎢ
 #. text in the browser extension
-#. button of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): deletes the file; verb
+#. button of the question in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): deletes the file; verb
 #, machine
 extension	Delete	Delete
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the download off the list and deletes its file from the disk (it asks first)
+#. command in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): takes the download off the list and deletes its file from the disk (it asks first)
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Delete file...	ᎠᏍᏆᏂᎪᏛᎢ...
 #. text in the browser extension
-#. title of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before a download's file is deleted
+#. title of the question in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) before a download's file is deleted
 #, machine
 extension	Delete the file?	ᏗᎪᏪᎵ ᏗᏙᏪᎳᏅᎯ?
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the finished downloads; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it has just finished; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): the finished downloads; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): it has just finished; short
 #, machine
 extension	Done	ᎤᏍᏆᏛᎯ
 #. text in the browser extension
@@ -7509,13 +7509,13 @@ extension	Download	ᎠᏠᏯᏍᏗ
 #, machine
 extension	Download a part from here...	ᏗᎧᏃᎯᎵᏙᏗ ᎨᏒ ᎢᏣᏓᏁᎸᎯ ᎨᏒᎢ...
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): downloads the file again from the start
+#. command in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): downloads the file again from the start
 #, machine
 extension	Download again	ᏗᏙᏪᎳᏅᎯ ᏔᎵᏁ
 #. text in the browser extension
-#. command in the browser's right-click menu on a page: download the links of the whole page; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on a page: download the links of the whole page; keep the name Volt Download Manager as it is
 #, machine
-extension	Download all links with Mister Download Manager	ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏂᎦᎥ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ Mister Download Manager
+extension	Download all links with Volt Download Manager	ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏂᎦᎥ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ Volt Download Manager
 #. text in the browser extension
 #. first line of the list under the download button over a video: downloads the best quality at once; the quality, its file type and size follow on the same line; short
 #, machine
@@ -7525,9 +7525,9 @@ extension	Download best	ᏗᎦᎴᏴᏔᏅᎢ ᎤᏟ ᎣᏍᏛ
 #, machine
 extension	Download button over videos	ᏗᎦᏃᎩᏍᏗ ปุ่ม ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎳᏗᏢ
 #. text in the browser extension
-#. command in the browser's right-click menu on selected text: download the links in the selection; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on selected text: download the links in the selection; keep the name Volt Download Manager as it is
 #, machine
-extension	Download selected links with Mister Download Manager	ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ Mister Download Manager
+extension	Download selected links with Volt Download Manager	ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ Volt Download Manager
 #. text in the browser extension
 #. first line of the tooltip of the download button over a video while the app is still finding its qualities
 #, machine
@@ -7537,15 +7537,15 @@ extension	Download the best quality	ᎤᏟ ᎢᎦᎢ ᏗᏓᎴᏔᏅᎢ
 #, machine
 extension	Download video	ᏗᏓᏃᏍᏙᏗ ᏗᏓᏟᎶᏍᏗ
 #. text in the browser extension
-#. command in the browser's right-click menu on a link, picture, video or sound; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on a link, picture, video or sound; keep the name Volt Download Manager as it is
 #, machine
-extension	Download with Mister Download Manager	ᏗᏓᏃᏍᏙᏗ Mister Download Manager ᎢᎬᏁᏗ
+extension	Download with Volt Download Manager	ᏗᏓᏃᏍᏙᏗ Volt Download Manager ᎢᎬᏁᏗ
 #. text in the browser extension
 #. first line of the tooltip of the download button over a video: what one click downloads; $what$ is a quality, a file type and a size, e.g. '1080p MP4 · 412 MB'
 #, machine
 extension	Download {what}	ᏗᏓᎴᏔᏅᎢ {what}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Download again
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) after Download again
 #, machine
 extension	Downloading {file} again	ᏗᏙᏪᎳᏅᎯ {file} ᏔᎵᏁ
 #. text in the browser extension
@@ -7554,7 +7554,7 @@ extension	Downloading {file} again	ᏗᏙᏪᎳᏅᎯ {file} ᏔᎵᏁ
 #, machine
 extension	Downloading: {count}	ᏗᏙᏪᎳᏅᎯ: {count}
 #. text in the browser extension
-#. tab in the toolbar button's popup: the list of Mister Download Manager's newest downloads; noun, short
+#. tab in the toolbar button's popup: the list of Volt Download Manager's newest downloads; noun, short
 #, machine
 extension	Downloads	ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
@@ -7563,7 +7563,7 @@ extension	Downloads	ᏗᏙᏪᎳᏅᎯ
 #, machine
 extension	Downloads from {site} stay with the browser	ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ {site} ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ
 #. text in the browser extension
-#. the toolbar button's status while downloads go to another MDM
+#. the toolbar button's status while downloads go to another VDM
 #, machine
 extension	Downloads go to {address}	ᎠᎾᏗᏒᏍᎬᎢ {address} ᏩᏂᎷᎪᎢ
 #. text in the browser extension
@@ -7575,16 +7575,16 @@ extension	Drag the dots to move it to another corner, or outside the video	Ꮥ�
 #, machine
 extension	Enter its https:// address.	https:// ᎤᏃᎴ-ᎠᏂᏃᏔᏅᎯ ᎤᏃᎴᏍᏙᏗ ᎰᏪᎸᎦ.
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the downloads that failed; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it failed; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): the downloads that failed; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): it failed; short
 #, machine
 extension	Failed	ᎤᏓᏍᏙᏴᎯ
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it failed, and why (the app's words)
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): it failed, and why (the app's words)
 #, machine
 extension	Failed: {why}	ᎤᏓᏍᏙᏴᎯ: {why}
 #. text in the browser extension
-#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when its file is no longer where it was saved
+#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when its file is no longer where it was saved
 #, machine
 extension	File deleted or moved	ᏗᎪᏪᎵ ᏗᏙᏪᎳᏅᎯ ᎠᎴ ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
@@ -7600,7 +7600,7 @@ extension	Find images	ᏗᏟᎶᏍᏔᏅᎯ ᏗᎪᏩᏛᏗ
 #, machine
 extension	Find this page's pictures at the largest size it lists, then send the ones you want to Link grabber.	ᎪᏩᏛᏗ ᎯᎠ ᎪᏪᎵ ᏗᏟᎶᏍᏔᏅᎯ ᎤᏟ ᎢᏴᏓ ᎢᎦᎢ ᎨᏒᎢ, ᎿᏉᏃ ᏕᎯᏅᏏ ᎾᏍᎩ ᎯᏚᎵᏍᎬᎢ Link grabber ᏗᎦᏟᏴᏍᏗ ᎨᏒᎢ.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Clear finished
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) after Clear finished
 #, machine
 extension	Finished downloads cleared	ᎤᏍᏆᏛᎯ ᏗᏙᏪᎳᏅᎯ ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
@@ -7608,13 +7608,13 @@ extension	Finished downloads cleared	ᎤᏍᏆᏛᎯ ᏗᏙᏪᎳᏅᎯ ᏗᏙ�
 #, machine
 extension	Forget	ᎤᏓᏅᏓᏗ
 #. text in the browser extension
-#. button on the download button over a video when the app didn't answer: opens the app's download page; MDM is the app's short name, keep it; very short
+#. button on the download button over a video when the app didn't answer: opens the app's download page; VDM is the app's short name, keep it; very short
 #, machine
-extension	Get MDM	MDM ᎭᏩᏛᎯ
+extension	Get VDM	VDM ᎭᏩᏛᎯ
 #. text in the browser extension
-#. the extension's description in the browser's list of extensions; keep the name Mister Download Manager as it is
+#. the extension's description in the browser's list of extensions; keep the name Volt Download Manager as it is
 #, machine
-extension	Hands downloads from the browser to Mister Download Manager.	ᏗᏓᏃᏍᏙᏗ ᏗᎦᏃᏍᏙᏗ ᏗᏓᏃᏍᏙᏗ ᏗᏓᏃᏍᏙᏗ Mister Download Manager ᎢᎬᏁᏗ.
+extension	Hands downloads from the browser to Volt Download Manager.	ᏗᏓᏃᏍᏙᏗ ᏗᎦᏃᏍᏙᏗ ᏗᏓᏃᏍᏙᏗ ᏗᏓᏃᏍᏙᏗ Volt Download Manager ᎢᎬᏁᏗ.
 #. text in the browser extension
 #. link in the toolbar button's popup to the help page
 #, machine
@@ -7648,13 +7648,13 @@ extension	Images on this page	ᏗᏟᎶᏍᏔᏅᎯ ᎯᎠ ᎪᏪᎵ ᎦᎸᎳ�
 #, machine
 extension	It didn't work. Try again.	ᎥᏝ ᏳᎵᏍᏔᏁᎢ. ᏔᎵᏁ ᎢᏣᏢᏓᎳ.
 #. text in the browser extension
-#. pairing failed: the other MDM shows no pairing code; Pair a device is its button
+#. pairing failed: the other VDM shows no pairing code; Pair a device is its button
 #, machine
 extension	It shows no code now: click Pair a device there first.	ᎥᏝ ᎪᏪᎵ ᏳᎾᏄᎪᏥᎭ ᎪᎯ ᎢᏳᎢ: ᎢᎬᏱ ᎾᎿ ᎢᏣᏢᏓᎳ ᎪᏪᎵ ᎢᏣᏛᏅᎢᏍᏓ.
 #. text in the browser extension
-#. why a download stayed with the browser: it is a .torrent file and the app's Torrent settings don't open torrents with Mister Download Manager, so the browser keeps it for the user's own torrent program; keep the setting's name as the app shows it
+#. why a download stayed with the browser: it is a .torrent file and the app's Torrent settings don't open torrents with Volt Download Manager, so the browser keeps it for the user's own torrent program; keep the setting's name as the app shows it
 #, machine
-extension	It's a torrent, and Open magnet links and .torrent files with Mister Download Manager is off in Torrent settings.	ᎾᏍᎩ torrent, ᎠᎴ Open magnet links and .torrent files with Mister Download Manager ᎥᏝ ᏱᏚᎭ Torrent settings ᎭᏫᏂᏗᏢ.
+extension	It's a torrent, and Open magnet links and .torrent files with Volt Download Manager is off in Torrent settings.	ᎾᏍᎩ torrent, ᎠᎴ Open magnet links and .torrent files with Volt Download Manager ᎥᏝ ᏱᏚᎭ Torrent settings ᎭᏫᏂᏗᏢ.
 #. text in the browser extension
 #. why a download stayed with the browser: the file is smaller than the app's minimum size setting
 #, machine
@@ -7664,7 +7664,7 @@ extension	It's smaller than the minimum size in Options → File types.	ᎠᏍ�
 #, machine
 extension	Its address is in Options → File types, addresses left to the browser.	ᎤᏤᎵᎦ ᏗᎦᏛᏗ ᎨᏒ ᎾᎿ ᎪᎯᏍᏗ → ᏗᏓᏟᎶᏍᏗ ᎢᏳᏍᏗ ᎢᏯᏓᏛᏁᏗ, ᏗᎦᏛᏗ ᎨᏒ ᏗᏕᎪᏗ ᎨᏒᎢ.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a download's file can't be opened, copied or shared
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when a download's file can't be opened, copied or shared
 #, machine
 extension	Its file is no longer where it was saved (moved or deleted).	ᏗᎪᏪᎵ ᏗᏙᏪᎳᏅᎯ ᎠᎴ ᏗᏙᏪᎳᏅᎯ (ᏗᏙᏪᎳᏅᎯ ᎠᎴ ᏗᏙᏪᎳᏅᎯ).
 #. text in the browser extension
@@ -7676,11 +7676,11 @@ extension	Its site is in Options → File types, sites left to the browser.	Ꭴ�
 #, machine
 extension	Its type isn't in Options → File types.	ᎤᏤᎵᎦ ᎢᏳᏍᏗ ᎢᏯᏓᏛᏁᏗ ᎨᏒ ᎾᎿ ᎪᎯᏍᏗ → ᏗᏓᏟᎶᏍᏗ ᎢᏳᏍᏗ ᎢᏯᏓᏛᏁᏗ.
 #. text in the browser extension
-#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it finished less than a minute ago; lower case where the language allows
+#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): it finished less than a minute ago; lower case where the language allows
 #, machine
 extension	just now	ᎪᎯ ᎨᏒᎢ
 #. text in the browser extension
-#. in the This page tab in the toolbar button's popup, under the switch Never take downloads from this site, when a pattern in Mister Download Manager's Options excludes the site (the switch can't be turned off here)
+#. in the This page tab in the toolbar button's popup, under the switch Never take downloads from this site, when a pattern in Volt Download Manager's Options excludes the site (the switch can't be turned off here)
 #, machine
 extension	Left to the browser by a rule in Options	ᏗᏙᏪᎳᏅᎯ ᏗᏙᏪᎳᏅᎯ ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
@@ -7689,21 +7689,21 @@ extension	Left to the browser by a rule in Options	ᏗᏙᏪᎳᏅᎯ ᏗᏙᏪ�
 #, machine
 extension	Left to the browser: {name}	ᏗᏕᎪᏗ ᎨᏒᎢ: {name}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Copy link
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) after Copy link
 #, machine
 extension	Link copied	ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
-#. the toolbar button's status: all links refused by another MDM
+#. the toolbar button's status: all links refused by another VDM
 #. {count} = a number (keep the braces as they are)
 #, machine
 extension	Links refused: {count}	ᏗᎪᏪᎶᏗ ᏗᎬᏔᏂᏓᏍᏗ ᎥᏝ ᏱᏚᏁᎳᎩ: {count}
 #. text in the browser extension
-#. the toolbar button's status: links sent to another MDM
+#. the toolbar button's status: links sent to another VDM
 #. {count} = a number (keep the braces as they are)
 #, machine
 extension	Links sent: {count}	ᏗᎪᏪᎶᏗ ᏗᎬᏔᏂᏓᏍᏗ ᏗᎦᏃᎯᎵᏙᏗ: {count}
 #. text in the browser extension
-#. the toolbar button's status: some links refused by another MDM
+#. the toolbar button's status: some links refused by another VDM
 #, machine
 extension	Links sent: {sent}, refused: {refused}	ᏗᎪᏪᎶᏗ ᏗᎬᏔᏂᏓᏍᏗ ᏗᎦᏃᎯᎵᏙᏗ: {sent}, ᎥᏝ ᏱᏚᏁᎳᎩ: {refused}
 #. text in the browser extension
@@ -7711,7 +7711,7 @@ extension	Links sent: {sent}, refused: {refused}	ᏗᎪᏪᎶᏗ ᏗᎬᏔᏂᏓ
 #, machine
 extension	Links sent: {sent}, refused: {refused}, {left} left out	ᏗᎪᏪᎶᏗ ᏗᎬᏔᏂᏓᏍᏗ ᏗᎦᏃᎯᎵᏙᏗ: {sent}, ᎥᏝ ᏱᏚᏁᎳᎩ: {refused}, {left} ᏗᎦᏃᎯᎵᏙᏗ ᎥᏝ ᏱᏚᏁᎳᎩ
 #. text in the browser extension
-#. the toolbar button's status: links sent to another MDM, some left out by cap or filter
+#. the toolbar button's status: links sent to another VDM, some left out by cap or filter
 #, machine
 extension	Links sent: {sent}, {left} left out	ᏗᎪᏪᎶᏗ ᏗᎬᏔᏂᏓᏍᏗ ᏗᎦᏃᎯᎵᏙᏗ: {sent}, {left} ᏗᎦᏃᎯᎵᏙᏗ ᎥᏝ ᏱᏚᏁᎳᎩ
 #. text in the browser extension
@@ -7719,7 +7719,7 @@ extension	Links sent: {sent}, {left} left out	ᏗᎪᏪᎶᏗ ᏗᎬᏔᏂᏓᏍ
 #, machine
 extension	Live	ᎬᏃᏛ
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads), while it asks the app for them
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads), while it asks the app for them
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Looking for downloads...	ᎠᏯᏍᏗᎭ ᏗᎦᏃᏍᏔᏅᎢ...
@@ -7732,72 +7732,72 @@ extension	Looking up the qualities…	ᎦᏙᎨᏍᏗ ᎢᏳᏍᏗ ᎨᏒᎢ…
 #, machine
 extension	Looking up took too long	ᏗᎪᏪᎵ ᎦᏅᎯᏓ ᎨᏒᎢ
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get VDM' and 'Retry' buttons follow; VDM is the app's short name, keep it; short
 #, machine
-extension	MDM didn't answer	MDM ᎥᏝ ᏗᏓᎴᏔᏅᎢ
+extension	VDM didn't answer	VDM ᎥᏝ ᏗᏓᎴᏔᏅᎢ
 #. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 #, machine
 extension	Media on this page	ᎠᏰᎵ ᎢᏗᏓᏛᏗ ᎯᎠ ᎢᏗᏓᏛᏗ
 #. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Mister Download Manager as it is
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager	Mister Download Manager
+extension	Volt Download Manager	Volt Download Manager
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app didn't answer in time; keep the name Mister Download Manager as it is
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app didn't answer in time; keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager didn't answer in time. Try again.	Mister Download Manager ᏗᏙᏪᎳᏅᎯ ᏗᏙᏪᎳᏅᎯ. ᏔᎵᏁ ᏗᏙᏪᎳᏅᎯ.
+extension	Volt Download Manager didn't answer in time. Try again.	Volt Download Manager ᏗᏙᏪᎳᏅᎯ ᏗᏙᏪᎳᏅᎯ. ᏔᎵᏁ ᏗᏙᏪᎳᏅᎯ.
 #. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Mister Download Manager as it is
+#. status when the app was started for a download but didn't answer in time; keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager didn't start in time	Mister Download Manager ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ
+extension	Volt Download Manager didn't start in time	Volt Download Manager ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ
 #. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Mister Download Manager as it is
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager doesn't accept this copy of the extension	Mister Download Manager ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᎯᎠ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ
+extension	Volt Download Manager doesn't accept this copy of the extension	Volt Download Manager ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᎯᎠ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ
 #. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager is busy with other videos	Mister Download Manager ᏚᎸᏫᏍᏓᏁᎭ ᏅᏩᏓᎴ ᏗᎪᏪᎵ
+extension	Volt Download Manager is busy with other videos	Volt Download Manager ᏚᎸᏫᏍᏓᏁᎭ ᏅᏩᏓᎴ ᏗᎪᏪᎵ
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app didn't answer in time; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app didn't answer in time; keep the name Volt Download Manager as it is
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Mister Download Manager is busy. Trying again...	Mister Download Manager ᎠᎦᏎᏍᏗᎭ. ᎠᎴᏅᏗᎭ ᏔᎵᏁ...
+extension	Volt Download Manager is busy. Trying again...	Volt Download Manager ᎠᎦᏎᏍᏗᎭ. ᎠᎴᏅᏗᎭ ᏔᎵᏁ...
 #. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Mister Download Manager as it is
+#. shown briefly on the download button when the app could not be reached; keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager isn't installed or didn't start	Mister Download Manager ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ
+extension	Volt Download Manager isn't installed or didn't start	Volt Download Manager ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ
 #. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Mister Download Manager as it is
+#. status when the browser can't find the app's connection; keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager isn't installed, or its browser integration isn't set up	Mister Download Manager ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ, ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ
+extension	Volt Download Manager isn't installed, or its browser integration isn't set up	Volt Download Manager ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ, ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏱᏚᎾᏙᏢᏒᎢ
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app isn't running; keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager isn't running	Mister Download Manager ᏗᏙᏪᎳᏅᎯ
+extension	Volt Download Manager isn't running	Volt Download Manager ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app isn't running; keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager isn't running.	Mister Download Manager ᏗᏙᏪᎳᏅᎯ.
+extension	Volt Download Manager isn't running.	Volt Download Manager ᏗᏙᏪᎳᏅᎯ.
 #. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager needs yt-dlp for this video	Mister Download Manager ᎤᏚᎵᎭ yt-dlp ᎯᎠ ᏗᎪᏪᎵ
+extension	Volt Download Manager needs yt-dlp for this video	Volt Download Manager ᎤᏚᎵᎭ yt-dlp ᎯᎠ ᏗᎪᏪᎵ
 #. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Mister Download Manager as it is
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Mister Download Manager ᎿᏉ ᏚᎾᏕᎦᏍᎪ ᎾᏍᎩᏉ ᎢᏳᏍᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎢᏗᏢ ᎾᏍᎩ ᎯᎠ ᎢᏗᏢ ᎢᏯᏛᏁᎯ ᏥᏚᏓᏁᎶᏔᏅ. ᎯᎠ ᎢᏗᏢ ᎢᏯᏛᏁᎯ ᏌᏉ ᎢᏳᏩᎫᏗ ᎨᏣᏛᏛᎲᏍᎪ ᎾᏍᎩ ᎯᎠ ᏂᎯ ᎢᏣᏁᎳᏗᏍᏗᏱ; ᎯᎠ ᎢᏳᏍᏗ ᎢᏣᏓᏅᏍᎬᎾ ᏂᏨᏁᎲᎾ ᎾᏍᎩ ետᏗᎭ.
+extension	Volt Download Manager then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Volt Download Manager ᎿᏉ ᏚᎾᏕᎦᏍᎪ ᎾᏍᎩᏉ ᎢᏳᏍᏗ ᏗᏟᎶᏍᏔᏅᎯ ᎢᏗᏢ ᎾᏍᎩ ᎯᎠ ᎢᏗᏢ ᎢᏯᏛᏁᎯ ᏥᏚᏓᏁᎶᏔᏅ. ᎯᎠ ᎢᏗᏢ ᎢᏯᏛᏁᎯ ᏌᏉ ᎢᏳᏩᎫᏗ ᎨᏣᏛᏛᎲᏍᎪ ᎾᏍᎩ ᎯᎠ ᏂᎯ ᎢᏣᏁᎳᏗᏍᏗᏱ; ᎯᎠ ᎢᏳᏍᏗ ᎢᏣᏓᏅᏍᎬᎾ ᏂᏨᏁᎲᎾ ᎾᏍᎩ ետᏗᎭ.
 #. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Mister Download Manager as it is
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Volt Download Manager as it is
 #, machine
-extension	Mister Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Mister Download Manager ᎿᏉ ᏕᎦᏅᏗᎭ ᎾᏍᎩᏯᏉ ᎯᎠ ᏗᏓᏟᎶᏍᏗ ᎤᏤᎵ ᏗᏓᏟᎶᏍᏗ ᎢᏗᎬᏔᏅᎯ. ᎯᎠ ᎢᎬᏁᎸᎯ ᏂᎨᏒᎾ ᏥᎨᏐᎢ, ᎯᎠ ᏗᏓᏟᎶᏍᏗ ᎥᏝ ᏯᏓᏁᏟᏴᏍᎦ ᎯᎠ ᏗᏓᏟᎶᏍᏗ ᎤᏤᎵ ᏗᏓᏟᎶᏍᏗ.
+extension	Volt Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Volt Download Manager ᎿᏉ ᏕᎦᏅᏗᎭ ᎾᏍᎩᏯᏉ ᎯᎠ ᏗᏓᏟᎶᏍᏗ ᎤᏤᎵ ᏗᏓᏟᎶᏍᏗ ᎢᏗᎬᏔᏅᎯ. ᎯᎠ ᎢᎬᏁᎸᎯ ᏂᎨᏒᎾ ᏥᎨᏐᎢ, ᎯᎠ ᏗᏓᏟᎶᏍᏗ ᎥᏝ ᏯᏓᏁᏟᏴᏍᎦ ᎯᎠ ᏗᏓᏟᎶᏍᏗ ᎤᏤᎵ ᏗᏓᏟᎶᏍᏗ.
 #. text in the browser extension
-#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens its menu
+#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): opens its menu
 #, machine
 extension	More actions	ᎤᏟ ᎢᎦᎢ ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
-#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads)
 #, machine
 extension	More actions for {file}	ᎤᏟ ᎢᎦᎢ ᏗᏙᏪᎳᏅᎯ {file}
 #. text in the browser extension
@@ -7823,11 +7823,11 @@ extension	Never take downloads from {site}	ᎥᏝ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔ�
 #, machine
 extension	No capturable links ({left} left out)	ᎥᏝ ᏗᎪᏪᎶᏗ ᏗᎬᏔᏂᏓᏍᏗ ᏱᏩᏛᏅ ({left} ᏗᎦᏃᎯᎵᏙᏗ ᎥᏝ ᏱᏚᏁᎳᎩ)
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when no download matches the search; the words searched for follow
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when no download matches the search; the words searched for follow
 #, machine
 extension	No download's name or address has “{words}”.	ᏗᏙᏪᎳᏅᎯ ᏗᏙᏪᎳᏅᎯ ᏗᏙᏪᎳᏅᎯ “{words}”.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app has no downloads
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app has no downloads
 #, machine
 extension	No downloads yet	ᏗᏙᏪᎳᏅᎯ ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
@@ -7847,11 +7847,11 @@ extension	No video to download here	ᎥᏝ ᏗᎪᏪᎵ ᏗᎪᏪᎵ ᎾᎿ
 #, machine
 extension	Not connected	ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
-#. pairing failed: the other MDM didn't answer
+#. pairing failed: the other VDM didn't answer
 #, machine
 extension	Not reached. Open its address once in this browser and accept its certificate, then try again.	ᎥᏝ ᏳᎾᎷᏤᎢ. ᎢᎬᏱ ᎾᏍᎩ ᎤᏃᎴᏍᏙᏗ ᎢᏣᏍᏚᎢᏓ ᎯᎠ ᎤᏃᎴ-ᎠᏂᏃᏔᏅᎯ ᎠᎴ ᎢᏣᏓᏂᎸᎦ ᎤᏤᎵᎦ ᎪᏪᎵ ᎤᏃᎯᏳᏓᏁᎯ, ᎿᏉᏃ ᏔᎵᏁ ᎢᏣᏢᏓᎳ.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when no download matches the search or the filter
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when no download matches the search or the filter
 #, machine
 extension	Nothing matches	ᏗᏙᏪᎳᏅᎯ
 #. text in the browser extension
@@ -7859,25 +7859,25 @@ extension	Nothing matches	ᏗᏙᏪᎳᏅᎯ
 #, machine
 extension	Off on this site	ᎯᎠ ᎤᎾᏙᏢᏒ ᎭᏫᏂᏗᏢ ᏗᏓᎴᏔᏅᎢ
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the downloaded file; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): opens the downloaded file; verb
 #, machine
 extension	Open	ᎤᏙᏢᏒ
 #. text in the browser extension
-#. button: open the other MDM's address in a tab (to accept its certificate once)
+#. button: open the other VDM's address in a tab (to accept its certificate once)
 #, machine
 extension	Open it	ᎢᏣᏍᏚᎢᏓ
 #. text in the browser extension
-#. help under the pairing boxes; Options, Remote and Pair a device are the app's window, tab and button; keep misterdownloadmanager-cli pair as it is
+#. help under the pairing boxes; Options, Remote and Pair a device are the app's window, tab and button; keep voltdownloadmanager-cli pair as it is
 #, machine
-extension	Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or misterdownloadmanager-cli pair).	ᎢᎬᏱ ᎾᏍᎩ ᎤᏃᎴᏍᏙᏗ ᎢᏣᏍᏚᎢᏓ ᎠᎴ ᎢᏣᏓᏂᎸᎦ ᎤᏤᎵᎦ ᎪᏪᎵ ᎤᏃᎯᏳᏓᏁᎯ, ᎿᏉᏃ ᎢᏣᎰᏪᎸᎦ ᎪᏪᎵ ᎾᎿ ᎤᏤᎵᎦ ᎢᏯᏓᏅᏖᏗ, ᎢᏅᎯᏳ, ᎢᏣᏢᏓᎳ ᎪᏪᎵ (ᎠᎴ misterdownloadmanager-cli pair).
+extension	Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or voltdownloadmanager-cli pair).	ᎢᎬᏱ ᎾᏍᎩ ᎤᏃᎴᏍᏙᏗ ᎢᏣᏍᏚᎢᏓ ᎠᎴ ᎢᏣᏓᏂᎸᎦ ᎤᏤᎵᎦ ᎪᏪᎵ ᎤᏃᎯᏳᏓᏁᎯ, ᎿᏉᏃ ᎢᏣᎰᏪᎸᎦ ᎪᏪᎵ ᎾᎿ ᎤᏤᎵᎦ ᎢᏯᏓᏅᏖᏗ, ᎢᏅᎯᏳ, ᎢᏣᏢᏓᎳ ᎪᏪᎵ (ᎠᎴ voltdownloadmanager-cli pair).
 #. text in the browser extension
-#. button at the foot of the Downloads tab in the toolbar button's popup when downloads go to another Mister Download Manager (a server): opens that server's own web page
+#. button at the foot of the Downloads tab in the toolbar button's popup when downloads go to another Volt Download Manager (a server): opens that server's own web page
 #, machine
 extension	Open its page	ᎤᏙᏢᏒ ᎤᏙᏢᏒ
 #. text in the browser extension
-#. button in the toolbar button's popup; keep the name Mister Download Manager as it is
+#. button in the toolbar button's popup; keep the name Volt Download Manager as it is
 #, machine
-extension	Open Mister Download Manager	ᎤᏍᏚᎢᏛ Mister Download Manager
+extension	Open Volt Download Manager	ᎤᏍᏚᎢᏛ Volt Download Manager
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
 #, machine
@@ -7887,13 +7887,13 @@ extension	Open post	ᏗᏓᎴᏔᏅᎢ
 #, machine
 extension	Open the post to download it	ᏗᏓᎴᏔᏅᎢ ᏗᏓᎴᏔᏅᎢ ᏗᏓᎴᏔᏅᎢ
 #. text in the browser extension
-#. screen readers' name of a finished download's name in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): clicking it opens the file
+#. screen readers' name of a finished download's name in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): clicking it opens the file
 #, machine
 extension	Open {file}	ᎤᏙᏢᏒ {file}
 #. text in the browser extension
-#. the gear button at the top of in the toolbar button's popup: opens Mister Download Manager's Options window; keep the name Mister Download Manager as it is
+#. the gear button at the top of in the toolbar button's popup: opens Volt Download Manager's Options window; keep the name Volt Download Manager as it is
 #, machine
-extension	Options in Mister Download Manager	Mister Download Manager ᎾᎿ ᏗᎦᏟᎶᏍᏗ
+extension	Options in Volt Download Manager	Volt Download Manager ᎾᎿ ᏗᎦᏟᎶᏍᏗ
 #. text in the browser extension
 #. button in the toolbar button's popup: open the app's Options
 #. the trailing ... means it is still going on: keep it
@@ -7908,28 +7908,28 @@ extension	original	ᎤᏙᎯᏳᎯ
 #, machine
 extension	Other	ᏅᏩᏓᎴ
 #. text in the browser extension
-#. button: pair this browser with the other MDM using the code
+#. button: pair this browser with the other VDM using the code
 #, machine
 extension	Pair	ᎢᏣᏢᏓᎳ
 #. text in the browser extension
-#. placeholder of the box for the 8-digit code the other MDM shows
+#. placeholder of the box for the 8-digit code the other VDM shows
 #, machine
 extension	Pairing code	ᎢᏣᏢᏓᎳ ᎪᏪᎵ
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stops a running download, to resume it later; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): stops a running download, to resume it later; verb
 #, machine
 extension	Pause	ᏙᎴᏅ
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a running download can't be removed or downloaded again
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when a running download can't be removed or downloaded again
 #, machine
 extension	Pause it first.	ᎢᎬᏱ ຢᏍᏓᏢᏓ.
 #. text in the browser extension
-#. screen readers' name of a running download's Pause button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a running download's Pause button in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads)
 #, machine
 extension	Pause {file}	ຢᏍᏓᏢᏓ {file}
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: taking downloads from this browser is paused; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stopped by the user, can be resumed; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): stopped by the user, can be resumed; short
 #, machine
 extension	Paused	ᏙᎴᏅ
 #. text in the browser extension
@@ -7957,7 +7957,7 @@ extension	Protected video	ᏗᏓᎴᏔᏅᎢ ᏗᏓᎴᏔᏅᎢ
 #, machine
 extension	Put the button back in its corner	ᏗᎦᏃᎯᎵᏙᏗ ᎤᏅᏏᏓᏍᏗ ᎤᏤᎵᎦ ᏗᎦᏃᎯᎵᏙᏗ ᏗᎦᏃᎯᎵᏙᏗ
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the download off the list, its file stays
+#. command in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): takes the download off the list, its file stays
 #, machine
 extension	Remove from list	ᎠᏰᎵ ᏗᎦᏟᎶᏍᏗ ᎢᏴᏛ ᏩᏍᎦᎸᏓ
 #. text in the browser extension
@@ -7965,11 +7965,11 @@ extension	Remove from list	ᎠᏰᎵ ᏗᎦᏟᎶᏍᏗ ᎢᏴᏛ ᏩᏍᎦᎸ�
 #, machine
 extension	Reset	ᏗᎦᏃᎯᎵᏙᏗ
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): goes on with a paused, waiting or failed download; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): goes on with a paused, waiting or failed download; verb
 #, machine
 extension	Resume	ᎢᏴᏛ ᏩᏍᎦᎸᏓ
 #. text in the browser extension
-#. screen readers' name of a download's Resume button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a download's Resume button in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads)
 #, machine
 extension	Resume {file}	ᎢᏴᏛ ᏩᏍᎦᎸᏓ {file}
 #. text in the browser extension
@@ -7977,11 +7977,11 @@ extension	Resume {file}	ᎢᏴᏛ ᏩᏍᎦᎸᏓ {file}
 #, machine
 extension	Retry	ᏔᎵᏁ ᎭᏟᎶᏓ
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the downloads downloading now; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): the downloads downloading now; short
 #, machine
 extension	Running	ᎠᎾᏛᏁᎲᎢ
 #. text in the browser extension
-#. placeholder of the search box in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads); it finds downloads by their name or address
+#. placeholder of the search box in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads); it finds downloads by their name or address
 #, machine
 extension	Search downloads	ᎠᎾᏛᏁᎲᎢ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ
 #. text in the browser extension
@@ -7997,12 +7997,12 @@ extension	Send downloads to	ᎠᎾᏗᏒᏍᎬᎢ ᏩᏂᎷᎪᎢ
 #, machine
 extension	Send to Link grabber	ᏕᎯᏅᏏ Link grabber ᏗᎦᏟᏴᏍᏗ ᎨᏒᎢ
 #. text in the browser extension
-#. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Mister Download Manager's short name, keep it as it is; short
+#. on the download button over a video right after it was clicked, while the download goes to the app; VDM is Volt Download Manager's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Sending to MDM...	MDM ᏗᏓᎴᏔᏅᎢ...
+extension	Sending to VDM...	VDM ᏗᏓᎴᏔᏅᎢ...
 #. text in the browser extension
-#. under the extension's name in the toolbar button's popup: downloads go to another Mister Download Manager, a server, at this address; short
+#. under the extension's name in the toolbar button's popup: downloads go to another Volt Download Manager, a server, at this address; short
 #, machine
 extension	Sending to {server}	{server} ᎢᏗᎦᏅᏁᏗ
 #. text in the browser extension
@@ -8010,9 +8010,9 @@ extension	Sending to {server}	{server} ᎢᏗᎦᏅᏁᏗ
 #, machine
 extension	Sent to Link grabber: tick the ones to download there.	ᏕᎯᏅᏒ Link grabber ᏗᎦᏟᏴᏍᏗ ᎨᏒᎢ: ᏕᎯᏍᏓᎷᎩ ᎾᏍᎩ ᎯᏚᎵᏍᎬᎢ ᎾᎿᏂ.
 #. text in the browser extension
-#. shown briefly on the download button after it was clicked; keep the name Mister Download Manager as it is
+#. shown briefly on the download button after it was clicked; keep the name Volt Download Manager as it is
 #, machine
-extension	Sent to Mister Download Manager	ᎦᎴᏅᏔᏅᎢ Mister Download Manager ᎢᎬᏁᏗ
+extension	Sent to Volt Download Manager	ᎦᎴᏅᏔᏅᎢ Volt Download Manager ᎢᎬᏁᏗ
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
 #, machine
@@ -8022,26 +8022,26 @@ extension	Server not reached	ᏗᎪᏪᎶᏗ ᏗᎬᏔᏂᏓᏍᏗ ᎥᏝ ᏱᏩ
 #, machine
 extension	Settings	ᏗᎦᏟᎶᏍᏗ
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the system's share sheet for the file
+#. command in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): opens the system's share sheet for the file
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Share...	ᏗᏯᏙᎳᏤᏗ...
 #. text in the browser extension
 #. button on the download button over a video after a download was added: shows that download in the app's window; verb; very short
-#. name of the row of filters in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) (All, Running, Done, Failed), read by screen readers; verb
+#. name of the row of filters in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) (All, Running, Done, Failed), read by screen readers; verb
 #. label read by screen readers for the row of chips (All, Video, Audio only) that filters the list of qualities in the menu of the download button over a video; a verb, short
 #, machine
 extension	Show	ᏗᏓᎴᏔᏅᎢ
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): clears the search and the filter
+#. button in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): clears the search and the filter
 #, machine
 extension	Show all downloads	ᏂᎦᏗᏳ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the file's folder with the file selected
+#. command in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): opens the file's folder with the file selected
 #, machine
 extension	Show in folder	ᏗᎦᏟᎶᏍᏗ ᎢᏗᎦᏅᏁᏗ
 #. text in the browser extension
-#. screen readers' name of a download's Show in folder button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a download's Show in folder button in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads)
 #, machine
 extension	Show {file} in folder	ᏗᎦᏟᎶᏍᏗ {file} ᎢᏗᎦᏅᏁᏗ
 #. text in the browser extension
@@ -8062,36 +8062,36 @@ extension	Smallest size, in pixels	Ꭴ diminutive ᎢᏗᏢᎯ, ᎢᏯᎦᏴᎵ
 #, machine
 extension	Smallest width, in pixels	ᎤᏍᏗᎧᏂ ᎢᎬᎾᏗ, ᏗᏟᎶᏍᏔᏅᎯ ᏗᎦᏟᏴᏍᏗ ᎨᏒᎢ
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app isn't running
 #, machine
 extension	Start it to see your downloads here.	ᎢᏴᏛ ᏩᏍᎦᎸᏓ ᎾᏍᎩ ᏂᎦᏗᏳ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ.
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. button in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app isn't running; keep the name Volt Download Manager as it is
 #, machine
-extension	Start Mister Download Manager	ᎢᏴᏛ ᏩᏍᎦᎸᏓ Mister Download Manager
+extension	Start Volt Download Manager	ᎢᏴᏛ ᏩᏍᎦᎸᏓ Volt Download Manager
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when it has just started and nothing has come yet
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when it has just started and nothing has come yet
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Starting...	ᎠᎴᏅᏗᎭ...
 #. text in the browser extension
-#. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
+#. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (VDM is free; this is an optional donation)
 #, machine
-extension	Support MDM	MDM ᎠᎵᏍᏕᎸᏙᏗ
+extension	Support VDM	VDM ᎠᎵᏍᏕᎸᏙᏗ
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
 #, machine
 extension	Take downloads from this browser	ᎯᎠ ᎠᎾᏓᏛᏗᏍᎩ ᎯᎠ ᎾᎿᏉ ᎤᎾᏕᎳᎰᏒᎢ
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button can't act on the download
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when a button can't act on the download
 #, machine
 extension	That can't be done to this download now.	ᎾᏍᎩ Ꮎ ᏗᎦᏟᎶᏍᏗ ᎥᏝ ᎾᏍᎩ Ꮎ ᎢᏗᎦᏅᏁᏗ ᏱᎩ.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button's action failed
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when a button's action failed
 #, machine
 extension	That didn't work. Try again.	ᎾᏍᎩ Ꮎ ᎥᏝ ᏱᏚᎸᏫᏍᏓᏁᎴᎢ. ᎢᏴᏛ ᏩᏍᎦᎸᏓ.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button's download was removed meanwhile
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when a button's download was removed meanwhile
 #, machine
 extension	That download is no longer in the list.	ᎾᏍᎩ Ꮎ ᏗᎦᏟᎶᏍᏗ ᎥᏝ ᎾᏍᎩ Ꮎ ᎢᏗᎦᏅᏁᏗ ᏱᎩ.
 #. text in the browser extension
@@ -8103,9 +8103,9 @@ extension	The browser doesn't let add-ons read this page.	The browser ᎥᏝ Ᏹ
 #, machine
 extension	The Chrome Web Store's rules keep this copy of the add-on away from this site's videos. Help says what you can do.	Chrome Web Store ᏗᎧᎿᏩᏛᏍᏗ ᎯᎠ ᎤᏁᏉᏤᏗ ᎠᏂ ᏩᏈᏌᏘ ᏫᏗᎣ ᎤᏁᎳᏅᏗ ᎥᏝ ᏱᏙᎬᏩᏚᎵᏍᎦ. Help ᎾᏍᎩ ᎦᏙ ᏰᎵ ᏱᏣᏛᏁᎭ ᎠᏎᏍᏗ.
 #. text in the browser extension
-#. status when the connection to the app broke off (often security software blocking it); keep the name Mister Download Manager as it is
+#. status when the connection to the app broke off (often security software blocking it); keep the name Volt Download Manager as it is
 #, machine
-extension	The connection to Mister Download Manager failed	ᎤᎾᏕᎳᎰᏒᎢ Mister Download Manager ᎤᏲᏒᎢ
+extension	The connection to Volt Download Manager failed	ᎤᎾᏕᎳᎰᏒᎢ Volt Download Manager ᎤᏲᏒᎢ
 #. text in the browser extension
 #. why a download stayed with the browser: the user limited the extension's access to web sites in the browser, so it can't pass the sign-in on
 #, machine
@@ -8115,24 +8115,24 @@ extension	The extension isn't allowed to read this site (the browser's site acce
 #, machine
 extension	The last download was left to the browser.	ᎤᎵᏍᏆᎸᏗ ᏗᎦᏛᏗ ᎨᏒ ᏗᏕᎪᏗ ᎨᏒᎢ.
 #. text in the browser extension
-#. under the list in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when there are more downloads than it shows; keep the name Mister Download Manager as it is
+#. under the list in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when there are more downloads than it shows; keep the name Volt Download Manager as it is
 #, machine
-extension	The newest {shown} of {total}. Mister Download Manager lists them all.	ᎾᏍᎩ Ꮎ {shown} ᎾᎿ {total}. Mister Download Manager ᏂᎦᏗᏳ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ.
+extension	The newest {shown} of {total}. Volt Download Manager lists them all.	ᎾᏍᎩ Ꮎ {shown} ᎾᎿ {total}. Volt Download Manager ᏂᎦᏗᏳ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ.
 #. text in the browser extension
-#. question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before the finished downloads are taken off the list
+#. question in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) before the finished downloads are taken off the list
 #. {count} = a number (keep the braces as they are)
 #, machine
 extension	The {count} finished downloads go off the list. Their files stay where they are.	ᎾᏍᎩ Ꮎ {count} ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎢᏴᏛ ᏩᏍᎦᎸᏓ. ᎾᏍᎩ Ꮎ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎥᏝ ᏱᏚᎸᏫᏍᏓᏁᎴᎢ.
 #. text in the browser extension
-#. note at the top of the list in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when downloads go to another Mister Download Manager (a server): the buttons that need the file on this computer are not offered; keep the name Mister Download Manager as it is
+#. note at the top of the list in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when downloads go to another Volt Download Manager (a server): the buttons that need the file on this computer are not offered; keep the name Volt Download Manager as it is
 #, machine
-extension	These are the downloads of the Mister Download Manager at {server}. Open their files there.	ᎾᏍᎩ Ꮎ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎾᎿ Mister Download Manager ᎾᎿ {server}. ᎾᏍᎩ Ꮎ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎢᏴᏛ ᏩᏍᎦᎸᏓ.
+extension	These are the downloads of the Volt Download Manager at {server}. Open their files there.	ᎾᏍᎩ Ꮎ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎾᎿ Volt Download Manager ᎾᎿ {server}. ᎾᏍᎩ Ꮎ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎢᏴᏛ ᏩᏍᎦᎸᏓ.
 #. text in the browser extension
 #. why a download stayed with the browser: the app's Options don't capture downloads from this browser (its box is unticked in the list of browsers)
 #, machine
 extension	This browser isn't ticked in Options → General.	ᎯᎠ ᏗᏓᏟᎶᏍᏗ ᎨᏒ ᎥᏝ ᎤᎵᏍᎪᎸᏔᏅᎯ ᏱᎩ ᎾᎿ ᎪᎯᏍᏗ → ᎦᎸᎳᏗᏢ.
 #. text in the browser extension
-#. choice under Send downloads to: the Mister Download Manager on this computer
+#. choice under Send downloads to: the Volt Download Manager on this computer
 #, machine
 extension	This computer	ᎯᎠ ᎢᏗᎾᏓᏟᏃᏅᎯ
 #. text in the browser extension
@@ -8160,11 +8160,11 @@ extension	This page	ᎾᏍᎩ Ꮎ ᎢᏗᎦᏅᏁᏗ
 #, machine
 extension	This page's player streams its video in pieces, so there's no file to list. Point at the video and use its Download video button.	ᎯᎠ ᎪᏪᎵ ᏫᏗᎣ ᏗᎪᏢᏔᏅ ᎠᏰᎵ ᎢᏯᏛᏁᎵ ᎠᏁᎭ, ᎾᏍᎩᏃ ᎥᏝ ᎠᏍᏆᏂᎪᏙᏗ ᏱᎩ ᎪᏪᎵ. ᏫᏗᎣ ᏂᏗᎦᎶᏍᏗ ᎠᎴ ᎤᏤᎵ Download video ᎠᏍᏗᏰᏗ ᎠᏂᏴᏫ.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the system has no way to do it
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the system has no way to do it
 #, machine
 extension	This system can't do that.	ᎾᏍᎩ Ꮎ ᎥᏝ ᎾᏍᎩ Ꮎ ᎢᏗᎦᏅᏁᏗ ᏱᎩ.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app is too old to list its downloads here
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app is too old to list its downloads here
 #, machine
 extension	This version can't list its downloads here yet.	ᎾᏍᎩ Ꮎ ᎥᏝ ᎾᏍᎩ Ꮎ ᎢᏗᎦᏅᏁᏗ ᏱᎩ.
 #. text in the browser extension
@@ -8172,14 +8172,14 @@ extension	This version can't list its downloads here yet.	ᎾᏍᎩ Ꮎ ᎥᏝ �
 #, machine
 extension	Turn on	ᏗᏓᎴᏔᏅᎢ
 #. text in the browser extension
-#. under the extension's name in the toolbar button's popup: the app is older than the extension; keep the name Mister Download Manager as it is; short
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app is too old to list its downloads here; keep the name Mister Download Manager as it is
+#. under the extension's name in the toolbar button's popup: the app is older than the extension; keep the name Volt Download Manager as it is; short
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app is too old to list its downloads here; keep the name Volt Download Manager as it is
 #, machine
-extension	Update Mister Download Manager	ᎢᏴᏛ ᏩᏍᎦᎸᏓ Mister Download Manager
+extension	Update Volt Download Manager	ᎢᏴᏛ ᏩᏍᎦᎸᏓ Volt Download Manager
 #. text in the browser extension
-#. status when the app is older than the extension; keep the name Mister Download Manager as it is
+#. status when the app is older than the extension; keep the name Volt Download Manager as it is
 #, machine
-extension	Update Mister Download Manager to use everything this extension offers	ᎤᎾᏕᎳᎰᏒᎢ Mister Download Manager ᎤᎾᏕᎳᎰᏒᎢ ᎯᎠ ᎾᎿᏉ ᎤᎾᏕᎳᎰᏒᎢ
+extension	Update Volt Download Manager to use everything this extension offers	ᎤᎾᏕᎳᎰᏒᎢ Volt Download Manager ᎤᎾᏕᎳᎰᏒᎢ ᎯᎠ ᎾᎿᏉ ᎤᎾᏕᎳᎰᏒᎢ
 #. text in the browser extension
 #. why a download stayed with the browser: the app's setting 'Use advanced browser integration' is off; keep the setting's name as the app shows it
 #, machine
@@ -8193,13 +8193,13 @@ extension	Video	ᏗᎪᏪᎵ
 #, machine
 extension	Wait a moment, then try again.	ᎣᏍᏓ ᎢᏣᎦᏘᏓ, ᎿᏉᏃ ᏔᎵᏁ ᎢᏣᏢᏓᎳ.
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): waiting in a queue, never started; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): waiting in a queue, never started; short
 #, machine
 extension	Waiting	ᎠᎦᏘᏗᏍᏗ
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app has no downloads; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app has no downloads; keep the name Volt Download Manager as it is
 #, machine
-extension	What you download with Mister Download Manager shows up here.	ᎾᏍᎩ Ꮎ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎾᎿ Mister Download Manager ᎾᎿ ᎢᏗᎦᏅᏁᏗ.
+extension	What you download with Volt Download Manager shows up here.	ᎾᏍᎩ Ꮎ ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ ᎾᎿ Volt Download Manager ᎾᎿ ᎢᏗᎦᏅᏁᏗ.
 #. text in the browser extension
 #. toolbar button's popup, Settings: second line under 'Download button over videos', saying what Reset puts back: the places the user dragged the button to, and the filters chosen in its menu, remembered per web site
 #, machine
@@ -8218,20 +8218,20 @@ extension	Wrong code.	ᎤᎾᏓᎴ ᎪᏪᎵ.
 #, machine
 extension	{count} downloading now	{count} ᏗᎦᏟᎶᏍᏗ ᏗᎦᏁᏟᏴᏍᏗ
 #. text in the browser extension
-#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): how much has come of its size
+#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): how much has come of its size
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 extension	{done} of {size}	{done} ᎾᎿ {size}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Delete file
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) after Delete file
 #, machine
 extension	{file} deleted	{file} ᏗᎦᏁᏟᏴᏍᏗ
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Remove from list
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) after Remove from list
 #, machine
 extension	{file} removed from the list	{file} ᏗᎦᏁᏟᏴᏍᏗ ᎢᏴᏛ ᏩᏍᎦᎸᏓ
 #. text in the browser extension
-#. question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before a download's file is deleted
+#. question in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) before a download's file is deleted
 #, machine
 extension	{file} will be deleted from your computer, and the download taken off the list. This can't be undone.	{file} ᏗᎦᏁᏟᏴᏍᏗ ᎢᏴᏛ ᏩᏍᎦᎸᏓ ᎾᎿ ᎢᏗᎦᏅᏁᏗ. ᎾᏍᎩ Ꮎ ᎥᏝ ᏱᏚᎸᏫᏍᏓᏁᎴᎢ.
 #. text in the browser extension
@@ -8239,7 +8239,7 @@ extension	{file} will be deleted from your computer, and the download taken off 
 #, machine
 extension	{shown} of {total} selected	{shown} ᎾᏍᎩ {total} ᏚᎾᏑᏰᏛ
 #. text in the browser extension
-#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the time left, as a clock (minutes:seconds)
+#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): the time left, as a clock (minutes:seconds)
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 extension	{time} left	{time} ᎢᏴᏛ ᏩᏍᎦᎸᏓ
@@ -8366,13 +8366,13 @@ key	Up / Down	ᎦᎸᎳᏗ / ᎦᏁᎳ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About Mister Download Manager	&Mister Download Manager ᎤᎬᏩᎵ
+menu	&About Volt Download Manager	&Volt Download Manager ᎤᎬᏩᎵ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	&Add new download	Ꭲ&ᏓᏁᏟᏴᏓ ᎢᏤ ᏗᎦᏁᏟᏴᏗ
 #. menu command in the main window
-#. View → Window system: MDM chooses the window system itself at each start
+#. View → Window system: VDM chooses the window system itself at each start
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	&Automatic	Ꮎ&ᎪᏪᎸ
@@ -8418,7 +8418,7 @@ menu	&Font	ᎠᏍᏓ&ᏅᏙᏗ ᏗᎪᏪᎵ
 #, machine
 menu	&Import	&ᎠᏴᏍᏗ
 #. menu command in the main window
-#. View menu: submenu choosing how large MDM draws its windows and text (100 % to 200 %), as a browser's zoom
+#. View menu: submenu choosing how large VDM draws its windows and text (100 % to 200 %), as a browser's zoom
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	&Interface size	ᎤᏙᏢᏒ ᎤᏓᎷᎪᏗᏱ(&I)
@@ -8518,7 +8518,7 @@ menu	&Video downloads	&ᏗᏟᎶᏍᏔᏅ ᏗᎦᏁᏟᏴᏗ
 #, machine
 menu	&Wayland	&ᏩᏱᎳᏂ
 #. menu command in the main window
-#. View menu: submenu choosing the window system MDM's windows use on Linux (X11 through XWayland, or Wayland)
+#. View menu: submenu choosing the window system VDM's windows use on Linux (X11 through XWayland, or Wayland)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	&Window system	&ᏙᎾᏗᏒᎢ ᏗᏟᎶᏍᏔᏅᎢ
@@ -8560,9 +8560,9 @@ menu	Adwaita	Adwaita
 #, machine
 menu	Aero	Aero
 #. menu command in the main window
-#. View → Draw with: a greyed note under the choices; the choice takes effect when MDM is started again
+#. View → Draw with: a greyed note under the choices; the choice takes effect when VDM is started again
 #, machine
-menu	Applies the next time MDM starts	ᎠᎴᏅᏗᏍᎪᎢ ᎢᏓᎵᏍᎪᎸᏓᏁᎸᎭ ᏔᎵᏁ MDM ᎤᎴᏅᎲᎢ
+menu	Applies the next time VDM starts	ᎠᎴᏅᏗᏍᎪᎢ ᎢᏓᎵᏍᎪᎸᏓᏁᎸᎭ ᏔᎵᏁ VDM ᎤᎴᏅᎲᎢ
 #. menu command in the main window
 #. View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
 #, machine
@@ -8643,7 +8643,7 @@ menu	Check for &updates...	Ꮧ&ᏓᏟᏍᏔᏅᎯ ᎢᏗᏁᏟᏴᏍᏗ...
 #, machine
 menu	Choose a font &file...	ᎠᏍ&ᏔᏅᎢ ᎦᏬᏂᎯᏍᏗ ᏗᎪᏪᎵ ᎠᏍᏆᏂᎪᏗᏍᎩ...
 #. menu command in the main window
-#. View → Theme: MDM's own look, the default (IDM's layout, Windows 11's controls)
+#. View → Theme: VDM's own look, the default (IDM's layout, Windows 11's controls)
 #, machine
 menu	Classic	ᏗᏕᏲᎲᏍᎩ
 #. menu command in the main window
@@ -8697,7 +8697,7 @@ menu	Download &video from a page...	Ꮧ&ᏓᏟᏍᏔᏅᎯ ᎢᏗᏁᏟᏴᏍᏗ
 #, machine
 menu	Download in order	ᎠᏓᎴᏂᏍᎬᎢ ᏗᎦᏁᏟᏴᏍᏗ
 #. menu command in the main window
-#. View menu: submenu choosing what draws MDM's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
+#. View menu: submenu choosing what draws VDM's windows: OpenGL, or Direct3D, Vulkan or Metal (graphics systems)
 #, machine
 menu	Draw with	ᏕᎪᏪᎵᏍᎬᎢ
 #. menu command in the main window
@@ -8753,23 +8753,23 @@ menu	Hide drop target	ᏗᏓᏟᏍᏔᏅᎯ ᎢᏗᏁᏟᏴᏍᏗ
 #, machine
 menu	High contrast	ᎦᎸᎳᏗᏢ ᎬᏂᎨᏒᎢ
 #. menu command in the main window
-#. View → Window system: a greyed note; MDM's windows are Wayland's now
+#. View → Window system: a greyed note; VDM's windows are Wayland's now
 #, machine
 menu	In use: Wayland	ᎦᏙᎬᎢ: Wayland
 #. menu command in the main window
-#. View → Window system: a greyed note; MDM's windows are X11's (through XWayland) now
+#. View → Window system: a greyed note; VDM's windows are X11's (through XWayland) now
 #, machine
 menu	In use: X11 (XWayland)	ᎦᏙᎬᎢ: X11 (XWayland)
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in MDM's log
+#. View → Draw with: a greyed note under "… didn't start here"; why: another error, written in VDM's log
 #, machine
 menu	It couldn't start: the log says why	ᎠᎴᏅᏗᏱ ᎢᎬᏩᏁᎸᎯ ᎥᏝ: ᏗᎪᏪᎵ ᎦᏛᎬᏍᏗᎭ
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so MDM started again with OpenGL
+#. View → Draw with: a greyed note under "… didn't start here"; why: the window stayed empty, so VDM started again with OpenGL
 #, machine
 menu	Its first frame didn't show within 10 seconds	ᎢᎬᏱᏱ ᏗᏟᎶᏍᏔᏅᎯ ᎥᏝ ᎬᏂᎨᏒ ᏱᏄᎵᏍᏔᏁ 10 ᎢᏯᏗᏔᏍᏗ ᎨᏒᎢ
 #. menu command in the main window
-#. View → Draw with: a greyed note under "… didn't start here"; why: MDM crashed or was closed while starting with it
+#. View → Draw with: a greyed note under "… didn't start here"; why: VDM crashed or was closed while starting with it
 #, machine
 menu	Its last start ended before its first frame	ᎤᎵᏍᏆᎸᏗ ᎤᏓᎴᏅᏗ ᎤᎵᏍᏆᏗᏍᏔᏁ ᎢᎬᏱᏱ ᏗᏟᎶᏍᏔᏅᎯ ᏂᎬᏂᏍᎬᎾ
 #. menu command in the main window
@@ -8795,7 +8795,7 @@ menu	Metro	ᎺᏦ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Mister Download Manager &Home Page	Mister Download Manager &ᎤᎾᏕᏘᏴᏗ
+menu	Volt Download Manager &Home Page	Volt Download Manager &ᎤᎾᏕᏘᏴᏗ
 #. menu command in the main window
 #, machine
 menu	Move/Rename (Ctrl-M)	ᏗᏓᏟᏍᏔᏅᎯ ᎢᏗᏁᏟᏴᏍᏗ (Ctrl-M)
@@ -8836,27 +8836,27 @@ menu	Open with...	ᎤᏍᏚᎢᏍᏗ...
 #, machine
 menu	OpenGL	OpenGL
 #. menu command in the main window
-#. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed inside the graphics card's driver while OpenGL drew ("its": OpenGL's)
+#. View → Draw with: a greyed note; why VDM no longer draws with OpenGL: VDM crashed inside the graphics card's driver while OpenGL drew ("its": OpenGL's)
 #, machine
 menu	OpenGL crashed inside its driver here	OpenGL ᎤᎾᏕᏯᏔᏛᎢ ᎾᎿ ᏗᏟᎶᏍᏔᏅᎢ ᎢᏗᏢᏅᏗ ᎾᎿ
 #. menu command in the main window
-#. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: it couldn't start on this computer
+#. View → Draw with: a greyed note; why VDM no longer draws with OpenGL: it couldn't start on this computer
 #, machine
 menu	OpenGL didn't start here	OpenGL ᎥᏝ ᎤᎴᏅᎲ ᎾᎿ
 #. menu command in the main window
-#. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window froze inside the graphics card's driver while OpenGL drew
+#. View → Draw with: a greyed note; why VDM no longer draws with OpenGL: its window froze inside the graphics card's driver while OpenGL drew
 #, machine
 menu	OpenGL froze inside the graphics driver here	OpenGL ᎤᏁᎳᎩ ᎤᏪᏅᏒ ᎾᎿ ᏗᏟᎶᏍᏔᏅᎢ ᎢᏗᏢᏅᏗ ᎾᎿ
 #. menu command in the main window
-#. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so MDM doesn't draw with it
+#. View → Draw with: a greyed note; this computer's OpenGL (its graphics driver) is too old, so VDM doesn't draw with it
 #, machine
-menu	OpenGL here is too old to draw MDM	OpenGL ᎡᏂᎢᏳᏍᏗ MDM ᎥᏝ ᎬᏗᏍᏗ ᏱᎩ
+menu	OpenGL here is too old to draw VDM	OpenGL ᎡᏂᎢᏳᏍᏗ VDM ᎥᏝ ᎬᏗᏍᏗ ᏱᎩ
 #. menu command in the main window
-#. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so MDM started again another way
+#. View → Draw with: a greyed note; why VDM no longer draws with OpenGL: its window stayed empty for 10 seconds, so VDM started again another way
 #, machine
 menu	OpenGL's first frame didn't show within 10 seconds	OpenGL ᎤᎾᎴᏅᎲᎯ ᎥᏝ ᏱᎬᏂᎨᏒ ᏱᏄᎵᏍᏔᏅ 10 ᎢᏯᏗᏔᏍᏗ ᎢᏴᏓ
 #. menu command in the main window
-#. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed or was closed while starting with it
+#. View → Draw with: a greyed note; why VDM no longer draws with OpenGL: VDM crashed or was closed while starting with it
 #, machine
 menu	OpenGL's last start ended before its first frame	OpenGL ᎤᎾᎴᏅᎲᎯ ᎥᏝ ᏱᎬᏂᎨᏒ ᏱᏄᎵᏍᏔᏅ ᎤᎾᎴᏅᎲᎯ ᎢᏴᏓ
 #. menu command in the main window
@@ -8932,7 +8932,7 @@ menu	Select &all	ᏂᎦᏗᏳ &ᎠᏑᏰᏍᏗ
 menu	Show &drop target	ᎬᏂᎨᏒ &ᎢᎬᏁᏗ ᏗᎦᏁᏟᏴᏍᏗ
 #. menu command in the main window
 #, machine
-menu	Show Mister Download Manager	ᎬᏂᎨᏒ ᎢᎬᏁᏗ Mister Download Manager
+menu	Show Volt Download Manager	ᎬᏂᎨᏒ ᎢᎬᏁᏗ Volt Download Manager
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -8954,7 +8954,7 @@ menu	Stop Download	ᎠᏠᏯᏍᏗ ᎤᎵᏍᏛ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &MDM	MDM &ᎠᎵᏍᏕᎸᏙᏗ
+menu	Support &VDM	VDM &ᎠᎵᏍᏕᎸᏙᏗ
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -8973,7 +8973,7 @@ menu	Test archive	ᏕᎭᏕᎶᏆᎡᎸ ᎢᏯᏓᏛᏁᎯ
 #, machine
 menu	The graphics card was lost twice in 10 minutes	ᎪᏪᎵ ᏗᏟᎶᏍᏙᏗ ᏔᎵ ᎢᏳᏩᎫᏍᏗ ᎤᏃᏴᏔᏁ 10 ᎢᏯᏗᏔᏍᏗ ᎨᏒᎢ
 #. menu command in the main window
-#. View menu: submenu choosing MDM's look (colours, sizes, icons): Classic, Native…
+#. View menu: submenu choosing VDM's look (colours, sizes, icons): Classic, Native…
 #, machine
 menu	Theme	ᏗᏟᎶᏍᏔᏅᎢ
 #. menu command in the main window

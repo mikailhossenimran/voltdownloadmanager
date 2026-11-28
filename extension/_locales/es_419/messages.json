@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Mister Download Manager"
+    "message": "Volt Download Manager"
   },
   "description": {
-    "message": "Transfiere las descargas del navegador a Mister Download Manager."
+    "message": "Transfiere las descargas del navegador a Volt Download Manager."
   },
   "menu": {
-    "message": "Descargar con Mister Download Manager"
+    "message": "Descargar con Volt Download Manager"
   },
   "video_download": {
     "message": "Descargar video"
@@ -30,19 +30,19 @@
     "message": "Configuración del botón..."
   },
   "video_sent": {
-    "message": "Enviado a Mister Download Manager"
+    "message": "Enviado a Volt Download Manager"
   },
   "menu_selected": {
-    "message": "Descargar los enlaces seleccionados con Mister Download Manager"
+    "message": "Descargar los enlaces seleccionados con Volt Download Manager"
   },
   "menu_all": {
-    "message": "Descargar todos los enlaces con Mister Download Manager"
+    "message": "Descargar todos los enlaces con Volt Download Manager"
   },
   "status_connected": {
-    "message": "Conectado a Mister Download Manager"
+    "message": "Conectado a Volt Download Manager"
   },
   "status_connected_version": {
-    "message": "Conectado a Mister Download Manager $version$",
+    "message": "Conectado a Volt Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -54,22 +54,22 @@
     "message": "En pausa: las descargas se quedan en el navegador"
   },
   "status_not_installed": {
-    "message": "Mister Download Manager no está instalado o su integración con el navegador no está configurada"
+    "message": "Volt Download Manager no está instalado o su integración con el navegador no está configurada"
   },
   "status_forbidden": {
-    "message": "Mister Download Manager no acepta esta copia de la extensión"
+    "message": "Volt Download Manager no acepta esta copia de la extensión"
   },
   "status_not_running": {
-    "message": "Mister Download Manager no se inició a tiempo"
+    "message": "Volt Download Manager no se inició a tiempo"
   },
   "status_host_failed": {
-    "message": "La conexión a Mister Download Manager falló"
+    "message": "La conexión a Volt Download Manager falló"
   },
   "status_too_large": {
     "message": "Los detalles de esta descarga eran demasiado grandes para transferirlos"
   },
   "status_update_app": {
-    "message": "Actualiza Mister Download Manager para usar todo lo que ofrece esta extensión"
+    "message": "Actualiza Volt Download Manager para usar todo lo que ofrece esta extensión"
   },
   "popup_take": {
     "message": "Tomar descargas de este navegador"
@@ -78,10 +78,10 @@
     "message": "Enviar descargas a través del proxy o la extensión VPN de este navegador"
   },
   "popup_proxy_title": {
-    "message": "Mister Download Manager descarga entonces a través del mismo proxy que este navegador. El navegador te pedirá una vez que lo permitas; al desactivar esto, se revoca el permiso."
+    "message": "Volt Download Manager descarga entonces a través del mismo proxy que este navegador. El navegador te pedirá una vez que lo permitas; al desactivar esto, se revoca el permiso."
   },
   "popup_proxy_title_chromium": {
-    "message": "Mister Download Manager descarga a través del mismo proxy que este navegador. Cuando está desactivada, la extensión no lee el proxy del navegador."
+    "message": "Volt Download Manager descarga a través del mismo proxy que este navegador. Cuando está desactivada, la extensión no lee el proxy del navegador."
   },
   "popup_exclude_site": {
     "message": "Nunca tomar descargas de $site$",
@@ -102,7 +102,7 @@
     }
   },
   "popup_open": {
-    "message": "Abrir Mister Download Manager"
+    "message": "Abrir Volt Download Manager"
   },
   "popup_options": {
     "message": "Opciones..."
@@ -111,7 +111,7 @@
     "message": "Ayuda"
   },
   "popup_support": {
-    "message": "Apoyar a MDM"
+    "message": "Apoyar a VDM"
   },
   "popup_fix": {
     "message": "Cómo solucionarlo"
@@ -159,7 +159,7 @@
     "message": "La opción Usar integración avanzada del navegador está desactivada en Opciones → General."
   },
   "declined_torrents": {
-    "message": "Es un torrent y la opción Abrir enlaces magnet y archivos .torrent con Mister Download Manager está desactivada en la configuración de Torrent."
+    "message": "Es un torrent y la opción Abrir enlaces magnet y archivos .torrent con Volt Download Manager está desactivada en la configuración de Torrent."
   },
   "declined_site_access": {
     "message": "La extensión no tiene permiso para leer este sitio (acceso al sitio del navegador)."
@@ -204,16 +204,16 @@
     "message": "No hay video que descargar aquí"
   },
   "video_playlist": {
-    "message": "Es una lista de videos: elíjalos en Mister Download Manager"
+    "message": "Es una lista de videos: elíjalos en Volt Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Mister Download Manager necesita yt-dlp para este video"
+    "message": "Volt Download Manager necesita yt-dlp para este video"
   },
   "video_too_long": {
     "message": "La búsqueda tardó demasiado"
   },
   "video_busy": {
-    "message": "Mister Download Manager está ocupado con otros videos"
+    "message": "Volt Download Manager está ocupado con otros videos"
   },
   "video_queued": {
     "message": "Agregado a la cola"
@@ -237,7 +237,7 @@
     "message": "Esta computadora"
   },
   "popup_send_remote": {
-    "message": "Otro Mister Download Manager (un servidor)"
+    "message": "Otro Volt Download Manager (un servidor)"
   },
   "popup_remote_code": {
     "message": "Código de emparejamiento"
@@ -249,7 +249,7 @@
     "message": "Emparejar"
   },
   "popup_remote_help": {
-    "message": "Abra su dirección una vez y acepte su certificado, luego escriba un código de sus Opciones, Remoto, Emparejar un dispositivo (o misterdownloadmanager-cli pair)."
+    "message": "Abra su dirección una vez y acepte su certificado, luego escriba un código de sus Opciones, Remoto, Emparejar un dispositivo (o voltdownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "Las descargas van a $address$",
@@ -364,19 +364,19 @@
     "message": "Descargar la mejor calidad"
   },
   "video_sending": {
-    "message": "Enviando a MDM..."
+    "message": "Enviando a VDM..."
   },
   "video_added": {
-    "message": "Agregado a MDM"
+    "message": "Agregado a VDM"
   },
   "video_show": {
     "message": "Mostrar"
   },
   "video_no_answer": {
-    "message": "MDM no respondió"
+    "message": "VDM no respondió"
   },
-  "video_get_mdm": {
-    "message": "Obtener MDM"
+  "video_get_vdm": {
+    "message": "Obtener VDM"
   },
   "video_retry": {
     "message": "Reintentar"
@@ -394,7 +394,7 @@
     "message": "Descargar una parte desde aquí..."
   },
   "video_failed": {
-    "message": "Mister Download Manager no está instalado o no se inició"
+    "message": "Volt Download Manager no está instalado o no se inició"
   },
   "video_download_best": {
     "message": "Descargar mejor"
@@ -415,7 +415,7 @@
     "message": "Olvidar"
   },
   "popup_gear": {
-    "message": "Opciones en Mister Download Manager"
+    "message": "Opciones en Volt Download Manager"
   },
   "popup_tabs": {
     "message": "Secciones de la ventana emergente"
@@ -448,7 +448,7 @@
     "message": "En pausa"
   },
   "popup_conn_update": {
-    "message": "Actualizar Mister Download Manager"
+    "message": "Actualizar Volt Download Manager"
   },
   "popup_conn_remote": {
     "message": "Enviando a $server$",
@@ -499,7 +499,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Estas son las descargas de Mister Download Manager en $server$. Abre sus archivos allí.",
+    "message": "Estas son las descargas de Volt Download Manager en $server$. Abre sus archivos allí.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +508,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "Las $shown$ más recientes de $total$. Mister Download Manager las enumera todas.",
+    "message": "Las $shown$ más recientes de $total$. Volt Download Manager las enumera todas.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +579,7 @@
     "message": "Aún no hay descargas"
   },
   "popup_dl_none_text": {
-    "message": "Lo que descargues con Mister Download Manager aparecerá aquí."
+    "message": "Lo que descargues con Volt Download Manager aparecerá aquí."
   },
   "popup_dl_no_match": {
     "message": "Nada coincide"
@@ -597,28 +597,28 @@
     "message": "Mostrar todas las descargas"
   },
   "popup_list_off": {
-    "message": "Mister Download Manager no se está ejecutando"
+    "message": "Volt Download Manager no se está ejecutando"
   },
   "popup_list_off_text": {
     "message": "Inícialo para ver tus descargas aquí."
   },
   "popup_list_start": {
-    "message": "Iniciar Mister Download Manager"
+    "message": "Iniciar Volt Download Manager"
   },
   "popup_list_old": {
-    "message": "Actualizar Mister Download Manager"
+    "message": "Actualizar Volt Download Manager"
   },
   "popup_list_old_text": {
     "message": "Esta versión aún no puede enumerar sus descargas aquí."
   },
   "popup_list_busy": {
-    "message": "Mister Download Manager está ocupado. Intentando de nuevo..."
+    "message": "Volt Download Manager está ocupado. Intentando de nuevo..."
   },
   "popup_list_unreached": {
-    "message": "No se puede conectar con Mister Download Manager"
+    "message": "No se puede conectar con Volt Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "No se puede conectar con Mister Download Manager en $server$",
+    "message": "No se puede conectar con Volt Download Manager en $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +801,10 @@
     "message": "Este sistema no puede hacer eso."
   },
   "popup_act_off": {
-    "message": "Mister Download Manager no se está ejecutando."
+    "message": "Volt Download Manager no se está ejecutando."
   },
   "popup_act_busy": {
-    "message": "Mister Download Manager no respondió a tiempo. Intenta de nuevo."
+    "message": "Volt Download Manager no respondió a tiempo. Intenta de nuevo."
   },
   "popup_act_failed": {
     "message": "Eso no funcionó. Intenta de nuevo."

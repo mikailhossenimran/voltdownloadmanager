@@ -1,10 +1,10 @@
-# MDM on macOS, run for real on GitHub's macOS runners: Apple Silicon (macos-latest) and Intel
+# VDM on macOS, run for real on GitHub's macOS runners: Apple Silicon (macos-latest) and Intel
 # (macos-15-intel, the last Intel image GitHub offers). Nobody watches their screens and nothing
 # personal is on them. Three jobs (tools/lab/macos/):
 #
 # - app: builds the commit the run is on, then verify.sh (a
 #   download from the lab server to its end and its SHA-256, the automation API, `--cli get`, the
-#   main and progress windows' pictures, MDM's log, /exit timed) and showcase.sh (light and dark,
+#   main and progress windows' pictures, VDM's log, /exit timed) and showcase.sh (light and dark,
 #   the style themes, Options, the menu bar item, a screen recording). Its artifact:
 #   macos-<arch>. What a pull request says as "Verified: macOS runner" (.claude/skills/verify).
 # - dmg: the latest release's .dmg for each processor (and, with `dmg_from_commit`, this commit's,
@@ -84,17 +84,17 @@ jobs:
       - name: Build
         id: build
         run: |
-          cargo build -p mdm-app -p mdm-cli -p mdm-nmhost -p mdm-labserver
-          bash tools/lab/macos/bundle.sh target/debug "$RUNNER_TEMP/Mister Download Manager.app"
+          cargo build -p vdm-app -p vdm-cli -p vdm-nmhost -p vdm-labserver
+          bash tools/lab/macos/bundle.sh target/debug "$RUNNER_TEMP/Volt Download Manager.app"
 
       - name: Verify (a download to its end, the API, the windows, /exit)
         if: inputs.jobs != 'showcase'
-        run: bash tools/lab/macos/verify.sh "$RUNNER_TEMP/Mister Download Manager.app" target/debug/labserver "$RUNNER_TEMP/out/verify"
+        run: bash tools/lab/macos/verify.sh "$RUNNER_TEMP/Volt Download Manager.app" target/debug/labserver "$RUNNER_TEMP/out/verify"
 
       - name: Showcase (light and dark, themes, the menu bar item, a recording)
         if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.jobs != 'verify' }}
         timeout-minutes: 30
-        run: bash tools/lab/macos/showcase.sh "$RUNNER_TEMP/Mister Download Manager.app" target/debug/labserver "$RUNNER_TEMP/out/showcase"
+        run: bash tools/lab/macos/showcase.sh "$RUNNER_TEMP/Volt Download Manager.app" target/debug/labserver "$RUNNER_TEMP/out/showcase"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -141,7 +141,7 @@ jobs:
 
       # The release's .dmg (source: release), and in every case its symbols zip: the HTTPS
       # download's file, from github.com as a browser gets it (a redirect to GitHub's storage),
-      # checked against the copy gh brought. The built .dmg is checked by MDM's own engine, so
+      # checked against the copy gh brought. The built .dmg is checked by VDM's own engine, so
       # the HTTPS file needn't come from the same build.
       - name: The release's files
         env:

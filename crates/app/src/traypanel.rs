@@ -15,7 +15,7 @@
 use std::time::Duration;
 
 use egui::{Pos2, Rect, Vec2, ViewportId, pos2, vec2};
-use mdm_tools::video::LiveState;
+use vdm_tools::video::LiveState;
 
 use crate::model::{self, Item, Status};
 use crate::winui::{self, ButtonKind, r};
@@ -274,7 +274,7 @@ fn row(item: &Item) -> Row {
         status: item.status,
         live,
         live_stream: live.is_some()
-            || matches!(item.video_helper(), Some(mdm_tools::streams::Helper::Live)),
+            || matches!(item.video_helper(), Some(vdm_tools::streams::Helper::Live)),
         status_icon: item.status_icon(),
     }
 }
@@ -347,7 +347,7 @@ fn draw(ui: &mut egui::Ui, p: &egui::Painter, o: Pos2, rows: &[Row], events: &mu
         y += NOTE;
     }
     // i18n: the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
-    let open = crate::i18n::mark("Open Mister Download Manager");
+    let open = crate::i18n::mark("Open Volt Download Manager");
     let rc = winui::button_rect_for(
         p,
         r(o, W - 12.0 - 200.0, y + 11.0, 200.0, 23.0),

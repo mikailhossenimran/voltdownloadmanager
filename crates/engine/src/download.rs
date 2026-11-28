@@ -104,18 +104,18 @@ pub struct Options {
     /// The download's User-Agent: by default the automatic one (`agent::automatic`, the default
     /// browser's), else the user's or the one a browser handed over.
     pub user_agent: String,
-    /// `user_agent` is MDM's automatic one, not one the user set or a browser handed over: a
+    /// `user_agent` is VDM's automatic one, not one the user set or a browser handed over: a
     /// site that wants an agent of its own (Google Drive's hosts, `sites::user_agent`) gets it.
     /// [`Options::speak_as`] sets another agent and clears this.
     pub automatic_agent: bool,
     /// Asked with instead of `user_agent` when the server refuses the first request with 403
     /// (#372): a browser's User-Agent on a connection that isn't a browser's trips some sites'
-    /// bot checks (Cloudflare, seen on a public PDF), while MDM's own passes. Set when
+    /// bot checks (Cloudflare, seen on a public PDF), while VDM's own passes. Set when
     /// `user_agent` is the browser's. A later 403 is left to the download.
     pub agent_fallback: Option<String>,
     /// The download's last try at a site whose bot check refused it (`refused_as_a_program`)
-    /// and the browser-like connection too (#668): its first request once more, on MDM's own
-    /// connection, with this User-Agent instead (#1422). MDM's own name
+    /// and the browser-like connection too (#668): its first request once more, on VDM's own
+    /// connection, with this User-Agent instead (#1422). VDM's own name
     /// (`agent::OWN_USER_AGENT`): SourceForge's check lets programs that say what they are
     /// through, and refuses whatever claims to be a browser without connecting like one. The
     /// site is then remembered for the session (`agent::own_for`): its next downloads ask this
@@ -201,7 +201,7 @@ pub struct Options {
     /// quarantine attribute — stays with the finished file.
     pub on_file_created: Option<FileHook>,
     /// From the browser: the MIME type its own download had. A web page where it had another
-    /// type is the server refusing MDM (a firewall's "The requested URL was rejected"), an error
+    /// type is the server refusing VDM (a firewall's "The requested URL was rejected"), an error
     /// and never saved as the file (#533, `expects_other_file`).
     pub expected_type: Option<String>,
     /// From the browser: the size its own download announced. A file larger than any waiting
@@ -233,8 +233,8 @@ pub struct Options {
     /// under the same validators (#1661, [`crate::repair`]). The state file still goes.
     pub keep_state: bool,
     /// A site rule says so (#1778): the first request goes the way a browser connects (#668,
-    /// `crate::browserlike`) at once, not only once the site has refused MDM's own connection.
-    /// When that fails (a build without it, a site that refuses it too), MDM's own connection is
+    /// `crate::browserlike`) at once, not only once the site has refused VDM's own connection.
+    /// When that fails (a build without it, a site that refuses it too), VDM's own connection is
     /// asked as usual. Never for a form's POST or through a service account.
     pub browser_first: bool,
     /// Certificates the user chose to trust for their `(host, port, sha256)` (#1964).
@@ -349,7 +349,7 @@ impl Options {
     }
 
     /// A site's own User-Agent may replace this download's (`request_agent`): the agent is the
-    /// automatic one, or MDM's former one (#372's fallback, D-007), as before #668.
+    /// automatic one, or VDM's former one (#372's fallback, D-007), as before #668.
     pub(crate) fn site_agent(&self) -> bool {
         self.automatic_agent || self.user_agent == crate::agent::IE11_USER_AGENT
     }
@@ -468,9 +468,9 @@ pub enum Error {
     #[error("the path is too long for Windows: {}", .0.display())]
     PathTooLong(PathBuf),
     /// A web page came instead of the file (a file host's countdown or captcha, a sign-in wall,
-    /// an expired link's notice, #533, #701): the browser gets past it, MDM doesn't.
+    /// an expired link's notice, #533, #701): the browser gets past it, VDM doesn't.
     #[error(
-        "the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to MDM"
+        "the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to VDM"
     )]
     GotWebPage,
     /// The server's answer is no larger than a web page (`sent` bytes) where the browser's own
@@ -822,7 +822,7 @@ fn post_for(opts: &Options, as_get: bool, headers: &mut HeaderMap) -> Option<Byt
 
 /// A request for `url` with `headers`: a POST with `post` as its body, else a GET. The client
 /// sends the download's User-Agent (`Options::user_agent`); a site that wants a browser's gets
-/// it instead when `site_agent` (`Options::site_agent`: the agent is MDM's automatic one).
+/// it instead when `site_agent` (`Options::site_agent`: the agent is VDM's automatic one).
 pub(crate) fn build(
     client: &Client,
     url: Url,
@@ -852,7 +852,7 @@ pub(crate) fn build(
 
 /// The User-Agent a request to `url` carries instead of the download's own: a site's browser
 /// agent (`sites::user_agent`: Google Drive's hosts), only when `site_agent` (the download's is
-/// MDM's automatic one, `Options::site_agent`). A browser's agent handed over with the download,
+/// VDM's automatic one, `Options::site_agent`). A browser's agent handed over with the download,
 /// or one the user set, always wins.
 fn request_agent(site_agent: bool, url: &Url) -> Option<&'static str> {
     site_agent.then(|| sites::user_agent(url)).flatten()
@@ -1036,7 +1036,7 @@ pub struct KeptAnswer {
     /// The browser-like connection it came through, when only that one got past the site's
     /// bot check (#668): the download goes on with it.
     browser: Option<Arc<crate::browserlike::Browser>>,
-    /// The User-Agent it got through with, when only MDM's own name got past the site's bot
+    /// The User-Agent it got through with, when only VDM's own name got past the site's bot
     /// check (#1422): the download goes on under it.
     own_agent: Option<String>,
     headers: HeaderMap,
@@ -1097,7 +1097,7 @@ pub async fn probe_kept(
         None => (url.clone(), headers),
     };
     let seen = Arc::new(crate::server::ServerSeen::default());
-    // #1422: MDM's own name, when the site's bot check let only it through earlier this
+    // #1422: VDM's own name, when the site's bot check let only it through earlier this
     // session: asked so at once; otherwise the last try, after the browser-like connection.
     let own = own_agent(opts, &headers).filter(|_| unlocked.is_none());
     let remembered = own.clone().filter(|_| crate::agent::own_for(&target));
@@ -1150,7 +1150,7 @@ pub async fn probe_kept(
         let (looked, asked) = look
             .over_other_family(first_opts, client.clone(), asked, by, &mut family)
             .await?;
-        // A browser's User-Agent refused (#372): asked once more as MDM, and over the other family
+        // A browser's User-Agent refused (#372): asked once more as VDM, and over the other family
         // too when it is refused so again (a site that refuses both at once).
         let (got, asked) = match asked {
             Err(e) if agent_refused(&e) && first_opts.agent_fallback.is_some() => {
@@ -1177,7 +1177,7 @@ pub async fn probe_kept(
         client = got;
         match asked {
             Ok((resp, headers, took)) => (Head::of(&resp), Body::Http(resp), None, headers, took),
-            // #668: the site refused MDM's connection as a program's (`refused_as_a_program`):
+            // #668: the site refused VDM's connection as a program's (`refused_as_a_program`):
             // looked at once more the way a browser connects, its answer kept for the download
             // (which then asks no more).
             Err(e) if refused_as_a_program(&e) && unlocked.is_none() && opts.post.is_none() => {
@@ -1192,7 +1192,7 @@ pub async fn probe_kept(
                         (head, body, Some(b), headers, took)
                     }
                     Err(other @ (Error::Cancelled | Error::Adapter(_))) => return Err(other),
-                    // #1422: refused that way too; once more under MDM's own name, the last try.
+                    // #1422: refused that way too; once more under VDM's own name, the last try.
                     Err(_) => match own.filter(|_| as_own.is_none()) {
                         Some(own) => {
                             let o = speaking_own(opts, own.clone());
@@ -1297,7 +1297,7 @@ pub fn http_client(opts: &Options, url: &Url) -> Result<Client, Error> {
 /// A client for one request to `url`'s server, as [`http_client`]'s, that follows no redirect
 /// and adds no `Referer` of its own: its caller follows each hop itself, with a client for that
 /// hop's server (its proxy and adapter checks are that server's), and decides which of its
-/// headers go there (the browser's quality menu reading a stream's manifest, mdm-tools'
+/// headers go there (the browser's quality menu reading a stream's manifest, vdm-tools'
 /// `manifest`: the browser's cookie never reaches another server).
 pub fn hop_client(opts: &Options, url: &Url) -> Result<Client, Error> {
     client_with(
@@ -1530,7 +1530,7 @@ impl Download {
     /// [`Download::start_with`] under a name still to be numbered (`req.dest`, a
     /// [`Destination::Free`]), unless the download was at that name already (#1705): a resume
     /// state at `state_file` for the same address is its own, left by a run whose caller never
-    /// got to keep the name it took (MDM killed, or crashed, before its list was saved). It is
+    /// got to keep the name it took (VDM killed, or crashed, before its list was saved). It is
     /// resumed then, as [`Download::resume`] would. Numbering the name past its own part file
     /// would start the download over as "name (1)" and leave the part behind.
     ///
@@ -1693,7 +1693,7 @@ impl Found {
     }
 }
 
-/// Download `url` to `path` and wait for it: MDM's own downloads that aren't in the list (its
+/// Download `url` to `path` and wait for it: VDM's own downloads that aren't in the list (its
 /// helpers, its updates, a crash report's symbols) use the engine like every download. An
 /// earlier attempt cut off at `path` resumes; `progress(done, total)` while it runs.
 pub async fn fetch(
@@ -2117,7 +2117,7 @@ impl Ctx {
 /// with its headers: `given`, the address the user gave, when it led elsewhere; else the page a
 /// site gives `target` on when its file addresses expire (`sites::origin`: MediaFire's, #952;
 /// Rapidgator's, one of `pages`), credentials kept to their host. None for a browser-like
-/// download: asked again through MDM's own connection, which the site's bot check refuses, it
+/// download: asked again through VDM's own connection, which the site's bot check refuses, it
 /// keeps the address it has (#668).
 fn origin_of(
     given: &Url,
@@ -2240,7 +2240,7 @@ fn client_with(
             }
             b
         }
-        // The script's first route MDM can use: a proxy, or straight to the server.
+        // The script's first route VDM can use: a proxy, or straight to the server.
         (Proxy::Pac { script }, _) => {
             let first = crate::pac::routes(script, url).ok().and_then(|routes| {
                 routes.into_iter().find_map(|r| match r {
@@ -2457,8 +2457,8 @@ async fn run_fresh(
         None => opts.with_jar(),
     };
     // The first request had to give up the browser's User-Agent (#372).
-    let mut asked_as_mdm = false;
-    // It went under MDM's own name, the only one the site's bot check let through (#1422).
+    let mut asked_as_vdm = false;
+    // It went under VDM's own name, the only one the site's bot check let through (#1422).
     let mut asked_own = false;
     shared.limiter.set(opts.speed_limit);
     let (shared, cancel) = (&shared, &cancel);
@@ -2495,7 +2495,7 @@ async fn run_fresh(
                 shared.event(switch.said());
             }
             browser = k.browser;
-            // The look got through under MDM's own name (#1422): so does the rest.
+            // The look got through under VDM's own name (#1422): so does the rest.
             if let Some(own) = k.own_agent {
                 opts = speaking_own(&opts, own);
                 asked_own = true;
@@ -2520,14 +2520,14 @@ async fn run_fresh(
             let as_get = AsGet::default();
             let seen = shared.seen.get_or_init(Default::default).clone();
             // The download's own User-Agent, which the browser-like connection carries (#668),
-            // even when MDM's connection had to give it up (#372, #1422).
+            // even when VDM's connection had to give it up (#372, #1422).
             let given_agent = (opts.user_agent.clone(), opts.automatic_agent);
-            // #1422: a site whose bot check let only MDM's own name through earlier this
+            // #1422: a site whose bot check let only VDM's own name through earlier this
             // session is asked so at once, not refused twice more first.
             let own = own_agent(&opts, &asked).filter(|_| unlocked.is_none());
             if let Some(own) = own.clone().filter(|_| crate::agent::own_for(&target)) {
                 shared.event(format!(
-                    "{}: its bot check let only Mister Download Manager's own name through \
+                    "{}: its bot check let only Volt Download Manager's own name through \
                      earlier; asking so",
                     target.host_str().unwrap_or("?"),
                 ));
@@ -2558,8 +2558,8 @@ async fn run_fresh(
                 let client0 = client(&opts, &target, &as_get, &seen)?;
                 break 'first (as_get, client0, (head, body), headers, ttfb);
             }
-            let (mut client0, mut first, as_mdm) = ask.at(&mut opts, &target, &asked).await?;
-            asked_as_mdm = as_mdm;
+            let (mut client0, mut first, as_vdm) = ask.at(&mut opts, &target, &asked).await?;
+            asked_as_vdm = as_vdm;
             // #630: the link refused, where the browser's own download of it ended is asked
             // once, as the link was (the browser's User-Agent first). The link's refusal is
             // the one told if that fails too.
@@ -2577,8 +2577,8 @@ async fn run_fresh(
                 let mut again = as_given;
                 let headers = scoped_headers(&asked, &target, &other);
                 match ask.at(&mut again, &other, &headers).await {
-                    Ok((client1, Ok(answer), as_mdm)) => {
-                        (opts, client0, first, asked_as_mdm) = (again, client1, Ok(answer), as_mdm);
+                    Ok((client1, Ok(answer), as_vdm)) => {
+                        (opts, client0, first, asked_as_vdm) = (again, client1, Ok(answer), as_vdm);
                     }
                     Ok((_, Err(Error::Cancelled), _)) | Err(Error::Cancelled) => {
                         return Err(Error::Cancelled);
@@ -2588,7 +2588,7 @@ async fn run_fresh(
                     }
                 }
             }
-            // #668: the site refused MDM's connection as a program's (its bot check, or a 412):
+            // #668: the site refused VDM's connection as a program's (its bot check, or a 412):
             // asked once more, the way a browser connects, at the same address with the same
             // headers. Its refusal stays the one told if that fails too.
             match first {
@@ -2597,9 +2597,9 @@ async fn run_fresh(
                     (as_get, client0, (head, Body::Http(resp)), headers, ttfb)
                 }
                 Err(e) if refused_as_a_program(&e) && unlocked.is_none() && opts.post.is_none() => {
-                    if asked_as_mdm || asked_own {
+                    if asked_as_vdm || asked_own {
                         (opts.user_agent, opts.automatic_agent) = given_agent;
-                        (asked_as_mdm, asked_own) = (false, false);
+                        (asked_as_vdm, asked_own) = (false, false);
                     }
                     if own_tried {
                         // Remembered, but no longer let through: learnt again next time.
@@ -2614,7 +2614,7 @@ async fn run_fresh(
                             browser = Some(b);
                             (as_get, client0, (head, body), headers, ttfb)
                         }
-                        // #1422: refused the way a browser connects too; once more under MDM's
+                        // #1422: refused the way a browser connects too; once more under VDM's
                         // own name, the last try.
                         Err(refused) if refused_as_a_program(&refused) && !own_tried => {
                             let Some(own) = own else {
@@ -2679,7 +2679,7 @@ async fn run_fresh(
         size.map_or("unknown".to_owned(), disk::human),
     ));
     // #1460: no larger than a page where the browser's file is larger than any, however it was
-    // asked (the look's kept answer, the browser-like connection, MDM's own name).
+    // asked (the look's kept answer, the browser-like connection, VDM's own name).
     if let Some(sent) = size {
         not_the_file(opts.expected_size, sent)?;
     }
@@ -2775,7 +2775,7 @@ async fn run_fresh(
         saved.content_type = content_type.clone();
         saved.checksum = checksum.clone();
         saved.final_get = opts.post.is_some() && post.is_none();
-        saved.asked_as_mdm = asked_as_mdm;
+        saved.asked_as_vdm = asked_as_vdm;
         saved.asked_as_own = asked_own;
         saved.browser_like = browser.is_some();
         saved.ipv4 = final_url.host_str().and_then(|h| opts.family_of(h));
@@ -3083,19 +3083,19 @@ async fn run_resume(
     cancel: CancellationToken,
 ) -> Result<Outcome, Error> {
     let mut opts = opts.with_jar();
-    if saved.asked_as_mdm
+    if saved.asked_as_vdm
         && let Some(agent) = opts.agent_fallback.take()
     {
         opts.user_agent = agent;
     }
-    // Only MDM's own name got past the site's bot check (#1422), for this download or for its
+    // Only VDM's own name got past the site's bot check (#1422), for this download or for its
     // site earlier this session: it goes on under it.
     if !saved.browser_like
         && (saved.asked_as_own || crate::agent::own_for(&saved.url))
         && let Some(own) = own_agent(&opts, &headers)
     {
         shared.event(
-            "Going on under Mister Download Manager's own name, as the site's bot check asked",
+            "Going on under Volt Download Manager's own name, as the site's bot check asked",
         );
         opts = speaking_own(&opts, own);
     }
@@ -3141,7 +3141,7 @@ async fn run_resume(
     let seen = shared.seen.get_or_init(Default::default).clone();
     let client = client(&opts, &saved.url, &as_get, &seen)?;
     // Only the browser-like connection got past the site's bot check (#668): it goes on with
-    // it, at the address it had (MDM's own connection would be refused); its first connection
+    // it, at the address it had (VDM's own connection would be refused); its first connection
     // asks for its part before the others follow (`wait_for_ranges`).
     // So does one whose site rule asks for it (#1778).
     let browser_like = saved.browser_like || opts.browser_first && opts.post.is_none();
@@ -3829,7 +3829,7 @@ fn family_name(v4: bool) -> &'static str {
 
 /// #1660: a host a download asks over its other IP family, after it refused a request with a
 /// plain 403. Some file hosts sign a link for the address that loaded its page, and a browser
-/// that loaded it over IPv4 leaves a link MDM's IPv6 connection is refused with (or the other
+/// that loaded it over IPv4 leaves a link VDM's IPv6 connection is refused with (or the other
 /// way round): a fresh link that looks expired.
 ///
 /// The choice is the download's own (`Options::family`), never the process's: another download
@@ -4029,7 +4029,7 @@ struct FirstAsk<'a> {
     cancel: &'a CancellationToken,
 }
 
-/// A first request's client, its answer (or why not) and whether it went as MDM (#372).
+/// A first request's client, its answer (or why not) and whether it went as VDM (#372).
 type FirstAnswer = (
     Client,
     Result<((Response, HeaderMap), Duration), Error>,
@@ -4037,8 +4037,8 @@ type FirstAnswer = (
 );
 
 impl FirstAsk<'_> {
-    /// `first_get` at `url` with its client; asked once more as MDM when the browser's
-    /// User-Agent is refused (#372, `opts` then goes on as MDM: the third value says so).
+    /// `first_get` at `url` with its client; asked once more as VDM when the browser's
+    /// User-Agent is refused (#372, `opts` then goes on as VDM: the third value says so).
     async fn at(
         &self,
         opts: &mut Options,
@@ -4058,10 +4058,10 @@ impl FirstAsk<'_> {
             .await?;
         match first {
             Err(e) if agent_refused(&e) && opts.agent_fallback.is_some() => {
-                // #372: the rest of the download goes as MDM too.
+                // #372: the rest of the download goes as VDM too.
                 opts.user_agent = opts.agent_fallback.take().unwrap_or_default();
                 shared.event(
-                    "The server refused the browser's User-Agent; asking as Mister Download Manager",
+                    "The server refused the browser's User-Agent; asking as Volt Download Manager",
                 );
                 let client1 = client(opts, url, self.as_get, self.seen)?;
                 let (first, by) = noting_refuser(first_get(
@@ -4069,7 +4069,7 @@ impl FirstAsk<'_> {
                 ))
                 .await;
                 // Refused so again: a site that refuses the browser's User-Agent and this
-                // family at once is asked as MDM over the other family too.
+                // family at once is asked as VDM over the other family too.
                 let (client1, first) = self
                     .over_other_family(opts, url, headers, client1, first, by)
                     .await?;
@@ -4121,7 +4121,7 @@ impl FirstAsk<'_> {
 
     /// #1422: the first request once more, after the site's bot check refused the download's
     /// User-Agent and the browser-like connection too (`refused`, the error told if this fails
-    /// as well): on MDM's own connection under `own` (`Options::own_agent`), at the same address
+    /// as well): on VDM's own connection under `own` (`Options::own_agent`), at the same address
     /// with the same headers (cookies, Referer, range), once. With the answer, the options and
     /// client the download goes on with; the site is remembered for the session.
     async fn as_own(
@@ -4135,7 +4135,7 @@ impl FirstAsk<'_> {
         let (shared, cancel) = (self.shared, self.cancel);
         let host = url.host_str().unwrap_or("?");
         shared.event(format!(
-            "{host}: refused the way a browser connects too; asking once more as Mister \
+            "{host}: refused the way a browser connects too; asking once more as Volt \
              Download Manager itself ({own})"
         ));
         let opts = speaking_own(opts, own);
@@ -4144,14 +4144,14 @@ impl FirstAsk<'_> {
             Ok(answer) => {
                 crate::agent::remember_own(url);
                 shared.event(format!(
-                    "{host}: let Mister Download Manager through under its own name; \
+                    "{host}: let Volt Download Manager through under its own name; \
                      downloading so (remembered for this session)"
                 ));
                 Ok((opts, client, answer))
             }
             Err(e @ (Error::Cancelled | Error::Adapter(_))) => Err(e),
             Err(e) => {
-                shared.event(format!("{host}, asked as Mister Download Manager: {e}"));
+                shared.event(format!("{host}, asked as Volt Download Manager: {e}"));
                 Err(refused)
             }
         }
@@ -4159,13 +4159,13 @@ impl FirstAsk<'_> {
 }
 
 /// A plain 403, which a browser's User-Agent may have brought on (#372). A site's bot check
-/// isn't asked again as MDM: it gets one try the way a browser connects (`browser_first`).
+/// isn't asked again as VDM: it gets one try the way a browser connects (`browser_first`).
 fn agent_refused(e: &Error) -> bool {
     matches!(e, Error::Status(s) if s.as_u16() == 403)
 }
 
-/// A first answer that refuses MDM's connection for not being a browser's (#668): the site's bot
-/// check (`Error::BotCheck`, Cloudflare's), or 412 Precondition Failed, which MDM's first
+/// A first answer that refuses VDM's connection for not being a browser's (#668): the site's bot
+/// check (`Error::BotCheck`, Cloudflare's), or 412 Precondition Failed, which VDM's first
 /// request, sent without any precondition (no `If-…` header), can only get as such a refusal
 /// (FileHippo's, #630).
 fn refused_as_a_program(e: &Error) -> bool {
@@ -4181,7 +4181,7 @@ fn own_agent(opts: &Options, headers: &HeaderMap) -> Option<String> {
         .filter(|own| *own != opts.user_agent && !headers.contains_key(header::USER_AGENT))
 }
 
-/// `opts` speaking under MDM's own name `own` (#1422): no other User-Agent is tried after it.
+/// `opts` speaking under VDM's own name `own` (#1422): no other User-Agent is tried after it.
 fn speaking_own(opts: &Options, own: String) -> Options {
     let mut opts = opts.clone();
     opts.speak_as(own);
@@ -4189,7 +4189,7 @@ fn speaking_own(opts: &Options, own: String) -> Options {
     opts
 }
 
-/// #668: the first request once more, after the site refused MDM's own connection as a
+/// #668: the first request once more, after the site refused VDM's own connection as a
 /// program's (`refused_as_a_program`, its error `refused`): through the browser-like connection
 /// (`crate::browserlike`), at the same address with the same headers, once, its answer checked
 /// as the first one is. When that fails too, `refused` is what is told (the error users know,
@@ -4249,7 +4249,7 @@ type BrowserAnswer = (
 /// #1778: the first request the way a browser connects at once, when a site rule asks for it
 /// (`Options::browser_first`), with its answer (the file's: `check_first`). None when it isn't
 /// asked for, can't be (a build without it, a form's POST) or didn't get the file: the request
-/// then goes on MDM's own connection as any other, the reason told to `event`.
+/// then goes on VDM's own connection as any other, the reason told to `event`.
 async fn browser_at_once(
     opts: &Options,
     url: &Url,
@@ -4275,7 +4275,7 @@ async fn browser_at_once(
         Err(e @ (Error::Cancelled | Error::Adapter(_))) => Err(e),
         Err(e) => {
             event(format!(
-                "{host}, asked the way a browser connects as its site rule says: {e}; asking on                  Mister Download Manager's own connection"
+                "{host}, asked the way a browser connects as its site rule says: {e}; asking on                  Volt Download Manager's own connection"
             ));
             Ok(None)
         }
@@ -5501,7 +5501,7 @@ fn other_version(ctx: &Ctx, resp: &Head) -> bool {
 /// How long an answer from another copy waits for the download to learn its digest.
 const DIGEST_WAIT: Duration = Duration::from_secs(10);
 
-/// [`refused_if_range`] with a digest, where the download has none yet (it started before MDM
+/// [`refused_if_range`] with a digest, where the download has none yet (it started before VDM
 /// kept them, or on an answer without one): the same file or another can't be told yet.
 fn unproven_copy(ctx: &Ctx, sent: Option<&HeaderValue>, resp: &Head) -> bool {
     let v = ctx.validators.lock().unwrap();
@@ -5530,7 +5530,7 @@ async fn await_digest(ctx: &Ctx) -> Result<(), Error> {
 
 /// Whether a part's answer may be this file's by its digest: one it carries must be the
 /// download's; once copies are told apart only by it (`by_digest`), it must carry one. A
-/// download without a digest yet (started before MDM kept them, or on a server that sent none)
+/// download without a digest yet (started before VDM kept them, or on a server that sent none)
 /// learns it from a part the server validated (`validated`: it was asked with `If-Range`): that
 /// part is the version on disk, so its digest is too.
 fn digest_agrees(ctx: &Ctx, validated: bool, resp: &Head) -> bool {
@@ -7401,7 +7401,7 @@ mod tests {
     fn drive_gets_a_browsers_agent_and_only_drive() {
         let u = |s: &str| Url::parse(s).unwrap();
         let browser = Some(sites::gdrive::USER_AGENT);
-        // MDM's automatic agent (the default browser's, #668), by default.
+        // VDM's automatic agent (the default browser's, #668), by default.
         let auto = Options::default();
         assert!(auto.automatic_agent && auto.site_agent());
         for drive in [
@@ -7437,7 +7437,7 @@ mod tests {
                 None
             );
         }
-        // MDM's former agent, asked with when a browser's is refused (#372), still gets it.
+        // VDM's former agent, asked with when a browser's is refused (#372), still gets it.
         let mut fallback = Options::default();
         fallback.speak_as(crate::agent::IE11_USER_AGENT.to_owned());
         assert!(fallback.site_agent());

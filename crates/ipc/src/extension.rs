@@ -7,15 +7,15 @@ pub const UNPACKED_ID: &str = "oogbclbbninliongijffeeggalppliok";
 /// Its ID in the Chrome Web Store, which signs it with the store's own key
 /// (tools/extension/pack.ps1 leaves the manifest's key out of the store's copy). [`store_id`] is
 /// `None` while this is not a valid ID (a placeholder), and then nothing names it.
-pub const STORE_ID: &str = "ejoleppdfgjdndddcjoehopknmlglojp";
+pub const STORE_ID: &str = "nohbbkcmjcipcgehinijiolbcpjopjnc";
 /// Its IDs in Microsoft Edge Add-ons and Opera add-ons, which give their own; placeholders until
 /// listed there, never served then (`valid_id`).
 pub const OTHER_STORE_IDS: [&str; 2] = ["EDGE_ADDONS_ID_PENDING", "OPERA_ADDONS_ID_PENDING"];
 /// The Firefox add-on's page on addons.mozilla.org (listed: Firefox installs and updates it from
 /// there).
-pub const FIREFOX_PAGE: &str = "https://addons.mozilla.org/firefox/addon/mister-download-manager/";
+pub const FIREFOX_PAGE: &str = "https://addons.mozilla.org/firefox/addon/volt-download-manager/";
 /// The Firefox add-on's ID (extension/manifest.firefox.json).
-pub const FIREFOX_ID: &str = "integration@misterdownloadmanager.com";
+pub const FIREFOX_ID: &str = "integration@voltdownloadmanager.mikaillab.com";
 /// Chrome's update service: an external-install entry naming it makes Chrome offer the store's
 /// extension at its next start (developer.chrome.com, "Alternative extension distribution
 /// options").
@@ -47,7 +47,7 @@ pub fn chromium_ids() -> Vec<&'static str> {
 /// install from it), once it is listed: the listing's own address, its name then its ID.
 pub fn store_page() -> Option<String> {
     store_id()
-        .map(|id| format!("https://chromewebstore.google.com/detail/mister-download-manager/{id}"))
+        .map(|id| format!("https://chromewebstore.google.com/detail/volt-download-manager/{id}"))
 }
 
 /// The tutorial that adds the extension: from the stores, and by hand (a build of its own, or
@@ -55,7 +55,7 @@ pub fn store_page() -> Option<String> {
 /// the interface language (the app's help::page_url).
 pub const GUIDE_DOC: &str = "guide-catch-browser-downloads.md";
 
-/// The help page for a browser that doesn't reach Mister Download Manager, at the section for
+/// The help page for a browser that doesn't reach Volt Download Manager, at the section for
 /// `why` (the native host's reasons, and the app's own checks): its file in docs/ and the
 /// section, as GUIDE_DOC.
 pub fn help_doc(why: &str) -> String {
@@ -129,7 +129,7 @@ mod tests {
     /// allowed_origins and the host's own caller check are this list.
     #[test]
     fn store_and_unpacked_both_served() {
-        assert_eq!(STORE_ID, "ejoleppdfgjdndddcjoehopknmlglojp");
+        assert_eq!(STORE_ID, "nohbbkcmjcipcgehinijiolbcpjopjnc");
         assert_eq!(UNPACKED_ID, "oogbclbbninliongijffeeggalppliok");
         let ids = chromium_ids();
         assert!(
@@ -139,7 +139,7 @@ mod tests {
         assert_eq!(
             store_page().as_deref(),
             Some(
-                "https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp"
+                "https://chromewebstore.google.com/detail/volt-download-manager/nohbbkcmjcipcgehinijiolbcpjopjnc"
             )
         );
     }

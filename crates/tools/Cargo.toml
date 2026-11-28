@@ -1,6 +1,6 @@
 [package]
-name = "mdm-tools"
-description = "Verified, pinned installs of helper tools (yt-dlp) for Mister Download Manager"
+name = "vdm-tools"
+description = "Verified, pinned installs of helper tools (yt-dlp) for Volt Download Manager"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,8 +15,8 @@ bytes.workspace = true
 craft-atomic.workspace = true
 futures.workspace = true
 hex.workspace = true
-mdm-engine.workspace = true
-mdm-ipc.workspace = true
+vdm-engine.workspace = true
+vdm-ipc.workspace = true
 reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -34,15 +34,15 @@ tar = { version = "0.4.46", default-features = false }
 flate2.workspace = true
 
 [dev-dependencies]
-mdm-labserver.workspace = true
+vdm-labserver.workspace = true
 tempfile.workspace = true
 # The manifest's budget is tested on Tokio's paused clock (src/manifest.rs).
 tokio = { workspace = true, features = ["test-util"] }
 
 [features]
 # Update now's end-to-end tests only, never in a release (tools/installer and release.yml don't
-# turn it on): MDM_TEST_UPDATE_KEY names a test key a fake release's checksum list may be signed
-# with instead of MDM's release key.
+# turn it on): VDM_TEST_UPDATE_KEY names a test key a fake release's checksum list may be signed
+# with instead of VDM's release key.
 test-update = []
 
 # A fake yt-dlp and the checks against it in one program (#68; see the file).

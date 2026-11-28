@@ -2,8 +2,8 @@
 //! window since #1839 (setup.rs): yt-dlp finds a page's video, ffmpeg joins its picture and
 //! sound, and, only where the computer has no JavaScript runtime, Node.js solves YouTube's
 //! challenges (#1570; YairDies' idea, #1541). Each is explained, says whether it is there, and has
-//! its own Install button and progress; nothing is downloaded until one is pressed (through MDM's
-//! own engine, checked against its publisher's signed checksums: see mdm_tools). Next leaves them
+//! its own Install button and progress; nothing is downloaded until one is pressed (through VDM's
+//! own engine, checked against its publisher's signed checksums: see vdm_tools). Next leaves them
 //! to Tasks → Download video from a page, which offers them again.
 
 use std::sync::Arc;
@@ -21,7 +21,7 @@ pub struct Offer {
     /// Which helpers are there (yt-dlp, ffmpeg, Node.js): read when the page is made and again
     /// after each install here, not every frame (it reads files).
     have: Have,
-    /// Node.js is offered too: the computer has no JavaScript runtime yt-dlp can use, and MDM
+    /// Node.js is offered too: the computer has no JavaScript runtime yt-dlp can use, and VDM
     /// has a Node.js for it. What can be told without running anything when the page is made
     /// (`jsruntime::current_now`); when a runtime on the computer must first be asked for its
     /// version, that is done off the window's thread ([`RuntimeProbe`]) and the row comes (or not)
@@ -50,14 +50,14 @@ struct Found {
 impl Found {
     /// Read it from the tools folder `dir` (and the system: the PATH, the runtimes' folders).
     fn read(dir: Option<&std::path::Path>) -> Found {
-        let node = if !mdm_tools::jsruntime::available() {
+        let node = if !vdm_tools::jsruntime::available() {
             Some(false)
         } else {
             match dir {
                 None => Some(false),
                 Some(d) => {
-                    let ytdlp = mdm_tools::installed(d).map(|i| i.exe);
-                    mdm_tools::jsruntime::current_now(Some(d), ytdlp.as_deref())
+                    let ytdlp = vdm_tools::installed(d).map(|i| i.exe);
+                    vdm_tools::jsruntime::current_now(Some(d), ytdlp.as_deref())
                         .map(|found| found.is_none())
                 }
             }
@@ -101,9 +101,9 @@ impl Have {
     /// What the tools folder `dir` (and the system) has.
     fn read(dir: &std::path::Path) -> Have {
         Have {
-            ytdlp: mdm_tools::installed(dir).is_some(),
-            ffmpeg: mdm_tools::ffmpeg::installed(dir).is_some(),
-            node: mdm_tools::node::installed(dir).is_some(),
+            ytdlp: vdm_tools::installed(dir).is_some(),
+            ffmpeg: vdm_tools::ffmpeg::installed(dir).is_some(),
+            node: vdm_tools::node::installed(dir).is_some(),
         }
     }
 
@@ -125,7 +125,7 @@ struct RuntimeProbe {
     /// It needs doing.
     wanted: bool,
     /// Its answer, once there.
-    slot: Option<Arc<Mutex<Option<Option<mdm_tools::jsruntime::Runtime>>>>>,
+    slot: Option<Arc<Mutex<Option<Option<vdm_tools::jsruntime::Runtime>>>>>,
 }
 
 impl RuntimeProbe {
@@ -144,7 +144,7 @@ impl RuntimeProbe {
         let (out, wake) = (slot.clone(), ctx.clone());
         std::thread::spawn(move || {
             let ytdlp = ytdlp();
-            let found = mdm_tools::jsruntime::current(dir.as_deref(), ytdlp.as_deref());
+            let found = vdm_tools::jsruntime::current(dir.as_deref(), ytdlp.as_deref());
             *out.lock().unwrap() = Some(found);
             wake.request_repaint();
         });
@@ -152,7 +152,7 @@ impl RuntimeProbe {
     }
 
     /// Its answer, once (then it is done).
-    fn answer(&mut self) -> Option<Option<mdm_tools::jsruntime::Runtime>> {
+    fn answer(&mut self) -> Option<Option<vdm_tools::jsruntime::Runtime>> {
         let found = self.slot.as_ref()?.lock().unwrap().take()?;
         self.wanted = false;
         self.slot = None;
@@ -161,13 +161,13 @@ impl RuntimeProbe {
 }
 
 /// Whether to offer the helpers at this start: never asked, and one of them is missing (ffmpeg
-/// counts only where MDM can install one, Windows; elsewhere the system's is used).
+/// counts only where VDM can install one, Windows; elsewhere the system's is used).
 pub fn worth_asking() -> bool {
-    let Some(dir) = mdm_tools::tools_dir() else {
+    let Some(dir) = vdm_tools::tools_dir() else {
         return false;
     };
-    mdm_tools::installed(&dir).is_none()
-        || (cfg!(windows) && mdm_tools::ffmpeg::installed(&dir).is_none())
+    vdm_tools::installed(&dir).is_none()
+        || (cfg!(windows) && vdm_tools::ffmpeg::installed(&dir).is_none())
 }
 
 /// The first row of the page's rows: where they start under the window's banner and steps.
@@ -179,7 +179,7 @@ impl Offer {
     /// Runs no program: a runtime that must be asked is asked from `page`, off its thread. What
     /// is there is read beside the window's thread (#1292).
     pub fn new() -> Self {
-        let dir = mdm_tools::tools_dir();
+        let dir = vdm_tools::tools_dir();
         let looking = dir.clone();
         match read_beside("helpers: what is there", move || {
             Found::read(looking.as_deref())
@@ -264,7 +264,7 @@ impl Offer {
             .any(|(i, answer)| *i == t && answer.lock().unwrap().is_none())
     }
 
-    /// Whether `t` can be installed from here now: missing, not under way, and MDM has a copy of
+    /// Whether `t` can be installed from here now: missing, not under way, and VDM has a copy of
     /// it for this system (ffmpeg only on Windows: elsewhere the system's is used).
     fn installable(&self, t: Tool) -> bool {
         self.dir.is_some()
@@ -274,7 +274,7 @@ impl Offer {
             && (t != Tool::Ffmpeg || cfg!(windows))
     }
 
-    /// Install MDM's own copy of `t` in the background (`mdm_tools::autoupdate::install_own`:
+    /// Install VDM's own copy of `t` in the background (`vdm_tools::autoupdate::install_own`:
     /// checked against its publisher's signed checksums, then kept up to date as Helpers' own
     /// copies are). It goes on when the window closes.
     fn install(&mut self, t: Tool, rt: &tokio::runtime::Handle, ctx: &egui::Context) {
@@ -285,8 +285,8 @@ impl Offer {
         let (out, wake) = (slot.clone(), ctx.clone());
         let net = crate::settings::own_net();
         rt.spawn(async move {
-            let now = mdm_tools::autoupdate::unix_now();
-            let res = mdm_tools::autoupdate::install_own(&dir, t, &net, now).await;
+            let now = vdm_tools::autoupdate::unix_now();
+            let res = vdm_tools::autoupdate::install_own(&dir, t, &net, now).await;
             if let Err(e) = &res {
                 tracing::warn!("helper download failed: {}: {e}", t.name());
             }
@@ -363,12 +363,12 @@ impl Offer {
         // The computer's runtime, asked off this thread: Node.js offered if none will do (only
         // before an install starts, so the rows stay as they were when it was pressed).
         let dir = self.dir.clone();
-        let ytdlp = move || dir.as_deref().and_then(mdm_tools::installed).map(|i| i.exe);
+        let ytdlp = move || dir.as_deref().and_then(vdm_tools::installed).map(|i| i.exe);
         self.probe.start(self.dir.clone(), ytdlp, ui.ctx());
         if let Some(found) = self.probe.answer()
             && self.installs.is_empty()
         {
-            self.node = mdm_tools::jsruntime::available() && found.is_none();
+            self.node = vdm_tools::jsruntime::available() && found.is_none();
         }
         self.follow();
         let running = self.rows().into_iter().any(|t| self.installing(t));
@@ -416,7 +416,7 @@ impl Offer {
             );
             // Its state, at the row's end: there, downloading, or its Install button.
             if self.have.of(t) {
-                // i18n: the first start's video helpers: beside a helper that is there already (MDM's own copy or the system's)
+                // i18n: the first start's video helpers: beside a helper that is there already (VDM's own copy or the system's)
                 let there = crate::i18n::t("Installed");
                 // A drawn check before it (#2008), the same on every system.
                 let rc = winui::marked_text_right(
@@ -433,7 +433,7 @@ impl Offer {
                 let progress = self
                     .dir
                     .as_deref()
-                    .and_then(|d| mdm_tools::autoupdate::checking(d, t));
+                    .and_then(|d| vdm_tools::autoupdate::checking(d, t));
                 let f = progress.as_ref().and_then(|p| p.fraction());
                 winui::meter(&p, r(o, trail_x, y + 8.0, trail, 8.0), f.unwrap_or(0.0));
                 let line = match f {
@@ -645,7 +645,7 @@ fn row_text(t: Tool, dir: Option<&std::path::Path>) -> (Icon, &'static str, Stri
             .to_owned(),
         ),
         Tool::Ffmpeg => {
-            let ffmpeg_here = dir.and_then(mdm_tools::ffmpeg::installed).is_some();
+            let ffmpeg_here = dir.and_then(vdm_tools::ffmpeg::installed).is_some();
             (
                 Icon::HelperMerge,
                 // i18n: helper name and what it does (ffmpeg is a program's name)
@@ -657,7 +657,7 @@ fn row_text(t: Tool, dir: Option<&std::path::Path>) -> (Icon, &'static str, Stri
                     .to_owned()
                 } else {
                     crate::i18n::t(
-                        "Sites send their best quality as separate video and audio, and ffmpeg joins them. On this system MDM uses yours: install ffmpeg with your package manager.",
+                        "Sites send their best quality as separate video and audio, and ffmpeg joins them. On this system VDM uses yours: install ffmpeg with your package manager.",
                     )
                     .to_owned()
                 },
@@ -683,50 +683,50 @@ fn promise(node: bool) -> (Icon, &'static str, &'static str) {
         "Free, official and checked",
         if node {
             crate::i18n::t(
-                "All three are open source. MDM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.",
+                "All three are open source. VDM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.",
             )
         } else {
             crate::i18n::t(
-                "Both are open source. MDM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.",
+                "Both are open source. VDM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.",
             )
         },
     )
 }
 
-// ---- Video helpers: MDM's own copies or the person's (#51) ------------------------------------
+// ---- Video helpers: VDM's own copies or the person's (#51) ------------------------------------
 
-use mdm_tools::autoupdate::{Settled, Tool};
-use mdm_tools::chosen::Helper;
+use vdm_tools::autoupdate::{Settled, Tool};
+use vdm_tools::chosen::Helper;
 
 /// Helpers (Download video from a page or a gallery → Helpers...): for yt-dlp, ffmpeg and
-/// gallery-dl (#58), where MDM takes it from (its own copy, or a program of the person's), and the
+/// gallery-dl (#58), where VDM takes it from (its own copy, or a program of the person's), and the
 /// way to choose another: one copy of each for every program that uses them (#51). Then the
 /// JavaScript runtime yt-dlp needs for YouTube (#1448, #1470, #1570): one the person chose, else
-/// the computer's own (Deno, Node.js, QuickJS, Bun), else Node.js, MDM's own copy, downloaded and
-/// checked here (`mdm_tools::jsruntime`). MDM's own copies are kept up to date
-/// (#1544, `mdm_tools::autoupdate`): each row says how its copy stands, with Update and Go back to
+/// the computer's own (Deno, Node.js, QuickJS, Bun), else Node.js, VDM's own copy, downloaded and
+/// checked here (`vdm_tools::jsruntime`). VDM's own copies are kept up to date
+/// (#1544, `vdm_tools::autoupdate`): each row says how its copy stands, with Update and Go back to
 /// the previous version; Check for updates checks them all, and the switch below turns the
 /// automatic updates off.
 pub struct Programs {
     dir: Option<std::path::PathBuf>,
     /// The helpers as found (read again after each change, not every frame: it reads files).
-    found: [Option<mdm_tools::Installed>; 3],
+    found: [Option<vdm_tools::Installed>; 3],
     /// The JavaScript runtime yt-dlp uses (`jsruntime::current`), read with `found`: at once when
     /// that runs nothing (`current_now`), else from `probe`, off the window's thread.
-    runtime: Option<mdm_tools::jsruntime::Runtime>,
+    runtime: Option<vdm_tools::jsruntime::Runtime>,
     probe: RuntimeProbe,
-    /// MDM's own copy of each tool (`Tool::ALL`'s order) as its updates stand, read with `found`.
+    /// VDM's own copy of each tool (`Tool::ALL`'s order) as its updates stand, read with `found`.
     own: [Own; 4],
     /// The update state (`<tools>/updates.json`), read with `found`.
-    updates: mdm_tools::autoupdate::State,
+    updates: vdm_tools::autoupdate::State,
     /// `autoupdate::generation()` when they were read: read again when it moves.
     seen: u64,
     /// A chosen program being checked (`--version`), and what it answered.
     checking: Option<(Helper, Answer)>,
-    /// MDM's own yt-dlp or gallery-dl being downloaded in place of the system's (#452, #571),
+    /// VDM's own yt-dlp or gallery-dl being downloaded in place of the system's (#452, #571),
     /// and how that went.
     installing: Option<(Helper, Answer)>,
-    /// MDM's own Node.js being downloaded, and how that went.
+    /// VDM's own Node.js being downloaded, and how that went.
     installing_runtime: Option<Answer>,
     /// A runtime just chosen being checked, and what it answered.
     checking_runtime: Option<Answer>,
@@ -741,35 +741,35 @@ pub struct Programs {
 
 /// What the Helpers window reads from the disk ([`Programs::look`]).
 struct ProgramsRead {
-    found: [Option<mdm_tools::Installed>; 3],
+    found: [Option<vdm_tools::Installed>; 3],
     /// The runtime, when it could be told without running anything (`jsruntime::current_now`).
-    runtime: Option<Option<mdm_tools::jsruntime::Runtime>>,
+    runtime: Option<Option<vdm_tools::jsruntime::Runtime>>,
     own: [Own; 4],
-    updates: mdm_tools::autoupdate::State,
+    updates: vdm_tools::autoupdate::State,
 }
 
 impl ProgramsRead {
     /// Read it from the tools folder `dir` (and the system's PATH).
     fn read(dir: &std::path::Path) -> ProgramsRead {
         let found = [
-            mdm_tools::installed(dir),
-            mdm_tools::ffmpeg::installed(dir),
-            mdm_tools::gallery::installed(dir),
+            vdm_tools::installed(dir),
+            vdm_tools::ffmpeg::installed(dir),
+            vdm_tools::gallery::installed(dir),
         ];
         let ytdlp = found[0].as_ref().map(|i| i.exe.as_path());
-        let runtime = mdm_tools::jsruntime::current_now(Some(dir), ytdlp);
-        let updates = mdm_tools::autoupdate::read(dir);
+        let runtime = vdm_tools::jsruntime::current_now(Some(dir), ytdlp);
+        let updates = vdm_tools::autoupdate::read(dir);
         let mut own: [Own; 4] = Default::default();
         for t in Tool::ALL {
-            use mdm_tools::autoupdate as au;
+            use vdm_tools::autoupdate as au;
             let root = t.root(dir);
             let current = au::own(dir, t);
-            let newer_than_current = |i: &mdm_tools::Installed, older: bool| {
+            let newer_than_current = |i: &vdm_tools::Installed, older: bool| {
                 current.as_ref().is_some_and(|c| {
                     if older {
-                        mdm_tools::autoupdate::is_newer(&c.version, &i.version)
+                        vdm_tools::autoupdate::is_newer(&c.version, &i.version)
                     } else {
-                        mdm_tools::autoupdate::is_newer(&i.version, &c.version)
+                        vdm_tools::autoupdate::is_newer(&i.version, &c.version)
                     }
                 })
             };
@@ -788,14 +788,14 @@ impl ProgramsRead {
     }
 }
 
-/// MDM's own copy of a tool, as its updates stand.
+/// VDM's own copy of a tool, as its updates stand.
 #[derive(Default)]
 struct Own {
     /// The version in use, the one kept to go back to (older), and a newer one waiting for the
     /// downloads using the tool to end.
-    current: Option<mdm_tools::Installed>,
-    previous: Option<mdm_tools::Installed>,
-    staged: Option<mdm_tools::Installed>,
+    current: Option<vdm_tools::Installed>,
+    previous: Option<vdm_tools::Installed>,
+    staged: Option<vdm_tools::Installed>,
 }
 
 const HELPERS: [Helper; 3] = [Helper::YtDlp, Helper::Ffmpeg, Helper::GalleryDl];
@@ -834,20 +834,20 @@ fn tool_of(h: Helper) -> Tool {
 /// What a row's own-copy button does (#1801), from where its program comes from now.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum OwnButton {
-    /// Forget the program the person chose: MDM's own copy is used again (installed first when
+    /// Forget the program the person chose: VDM's own copy is used again (installed first when
     /// there is none).
     Forget,
-    /// Download and install MDM's own copy: `first` where there is none yet ("Install …"), else
+    /// Download and install VDM's own copy: `first` where there is none yet ("Install …"), else
     /// in place of the system's (#452, #571).
     Install { first: bool },
-    /// Greyed: MDM's own copy is already the one used, or MDM has none for this system (the
+    /// Greyed: VDM's own copy is already the one used, or VDM has none for this system (the
     /// row's status says so).
     Off,
 }
 
 impl OwnButton {
     /// For a row whose program is one the person chose (`chosen`), else the one found
-    /// (`found`: whether it is the system's, None when there is none), where MDM has (`has_own`)
+    /// (`found`: whether it is the system's, None when there is none), where VDM has (`has_own`)
     /// or hasn't a copy of its own for this system and processor.
     fn of(chosen: bool, found: Option<bool>, has_own: bool) -> OwnButton {
         match found {
@@ -860,11 +860,11 @@ impl OwnButton {
     }
 
     /// Its label (translated by the button): "Install yt-dlp" (or its tool's) where there is
-    /// nothing yet, else "Use MDM's own copy".
+    /// nothing yet, else "Use VDM's own copy".
     fn label(self, t: Tool) -> &'static str {
         if self != (OwnButton::Install { first: true }) {
-            // i18n: Video helpers: button: go back to the copy MDM downloads and checks itself
-            return crate::i18n::mark("Use MDM's own copy");
+            // i18n: Video helpers: button: go back to the copy VDM downloads and checks itself
+            return crate::i18n::mark("Use VDM's own copy");
         }
         match t {
             // i18n: button: download and install the yt-dlp program
@@ -879,21 +879,21 @@ impl OwnButton {
     }
 }
 
-/// A row's status while MDM's own copy of `t` downloads (#1801): how far, once its size is known,
+/// A row's status while VDM's own copy of `t` downloads (#1801): how far, once its size is known,
 /// as an update says it.
 fn downloading_own(dir: Option<&std::path::Path>, tool: Tool) -> String {
     use crate::i18n::{fmt, t};
     match dir
-        .and_then(|d| mdm_tools::autoupdate::checking(d, tool))
+        .and_then(|d| vdm_tools::autoupdate::checking(d, tool))
         .and_then(|p| p.fraction())
     {
         Some(f) => fmt(
-            // i18n: Helpers: MDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
-            t("Downloading MDM's own copy... {percent}%"),
+            // i18n: Helpers: VDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
+            t("Downloading VDM's own copy... {percent}%"),
             &[("percent", &format!("{:.0}", f * 100.0))],
         ),
-        // i18n: Video helpers: MDM's own yt-dlp is being downloaded
-        None => t("Downloading MDM's own copy...").to_owned(),
+        // i18n: Video helpers: VDM's own yt-dlp is being downloaded
+        None => t("Downloading VDM's own copy...").to_owned(),
     }
 }
 
@@ -907,7 +907,7 @@ impl Programs {
     /// What is there is read beside the window's thread (#1292); the window waits for it at most
     /// [`FIRST_WAIT`] the first time.
     pub fn new() -> Self {
-        let mut p = Self::made(mdm_tools::tools_dir(), true);
+        let mut p = Self::made(vdm_tools::tools_dir(), true);
         if let Some(rx) = p.reading.take() {
             match rx.recv_timeout(FIRST_WAIT) {
                 Ok(read) => p.take(read),
@@ -952,7 +952,7 @@ impl Programs {
         let Some(dir) = self.dir.clone() else {
             return;
         };
-        self.seen = mdm_tools::autoupdate::generation();
+        self.seen = vdm_tools::autoupdate::generation();
         if !self.beside {
             self.take(ProgramsRead::read(&dir));
             return;
@@ -1000,8 +1000,8 @@ impl Programs {
         self.own = read.own;
     }
 
-    /// MDM's own Node.js (#1570): downloaded and checked against its release's signed checksums,
-    /// from then on the runtime yt-dlp is told of when the computer has none (`mdm_tools::jsruntime`).
+    /// VDM's own Node.js (#1570): downloaded and checked against its release's signed checksums,
+    /// from then on the runtime yt-dlp is told of when the computer has none (`vdm_tools::jsruntime`).
     /// It goes on if the window is closed.
     fn install_runtime(
         &mut self,
@@ -1013,9 +1013,9 @@ impl Programs {
         self.error = None;
     }
 
-    /// MDM's own yt-dlp, ffmpeg or gallery-dl, where there is none yet (#1801) or in place of
+    /// VDM's own yt-dlp, ffmpeg or gallery-dl, where there is none yet (#1801) or in place of
     /// the system's (#452, #571): downloaded and checked as usual, from then on the one used
-    /// (`mdm_tools::installed` and the like) and kept up to date. It goes on if the window is
+    /// (`vdm_tools::installed` and the like) and kept up to date. It goes on if the window is
     /// closed.
     fn install_own(
         &mut self,
@@ -1028,8 +1028,8 @@ impl Programs {
         self.error = None;
     }
 
-    /// Every row's install of MDM's own copy of `t`, in the background
-    /// (`mdm_tools::autoupdate::install_own`: its progress shown as an update's, and the
+    /// Every row's install of VDM's own copy of `t`, in the background
+    /// (`vdm_tools::autoupdate::install_own`: its progress shown as an update's, and the
     /// automatic checks going on from it).
     fn start_install(
         t: Tool,
@@ -1041,8 +1041,8 @@ impl Programs {
         let (out, wake) = (slot.clone(), ctx.clone());
         let net = crate::settings::own_net();
         rt.spawn(async move {
-            let now = mdm_tools::autoupdate::unix_now();
-            let res = mdm_tools::autoupdate::install_own(&dir, t, &net, now).await;
+            let now = vdm_tools::autoupdate::unix_now();
+            let res = vdm_tools::autoupdate::install_own(&dir, t, &net, now).await;
             *out.lock().unwrap() = Some(res.map(|_| ()).map_err(|e| crate::errors::tools(&e)));
             wake.request_repaint();
         });
@@ -1064,12 +1064,12 @@ impl Programs {
         rt.spawn(async move {
             let mut failed = None;
             for t in tools {
-                let now = mdm_tools::autoupdate::unix_now();
-                let res = mdm_tools::autoupdate::check(
+                let now = vdm_tools::autoupdate::unix_now();
+                let res = vdm_tools::autoupdate::check(
                     &dir,
                     t,
                     &net,
-                    mdm_tools::autoupdate::Why::Asked,
+                    vdm_tools::autoupdate::Why::Asked,
                     now,
                 )
                 .await;
@@ -1097,7 +1097,7 @@ impl Programs {
         let slot: Answer = Arc::new(Mutex::new(None));
         let (out, wake) = (slot.clone(), ctx.clone());
         std::thread::spawn(move || {
-            let res = mdm_tools::autoupdate::go_back(&dir, t);
+            let res = vdm_tools::autoupdate::go_back(&dir, t);
             match &res {
                 Ok(Settled::Switched(i)) => tracing::info!("{} back to {}", t.name(), i.version),
                 Ok(Settled::Staged(i)) => {
@@ -1157,7 +1157,7 @@ impl Programs {
             let slot: Answer = Arc::new(Mutex::new(None));
             let (out, wake) = (slot.clone(), ctx.clone());
             std::thread::spawn(move || {
-                let res = mdm_tools::jsruntime::choose(&dir, &path)
+                let res = vdm_tools::jsruntime::choose(&dir, &path)
                     .map(|_| ())
                     .map_err(|e| crate::errors::tools(&e));
                 *out.lock().unwrap() = Some(res);
@@ -1176,7 +1176,7 @@ impl Programs {
             self.look();
         }
         // An update under way (here or by itself), or done since: the rows follow it.
-        if mdm_tools::autoupdate::generation() != self.seen {
+        if vdm_tools::autoupdate::generation() != self.seen {
             self.look();
         }
         if self.any_update_running() || self.updating.is_some() {
@@ -1189,7 +1189,7 @@ impl Programs {
                 let slot = Arc::new(Mutex::new(None));
                 let (out, wake) = (slot.clone(), ctx.clone());
                 std::thread::spawn(move || {
-                    let res = mdm_tools::chosen::choose(&dir, h, &path)
+                    let res = vdm_tools::chosen::choose(&dir, h, &path)
                         .map(|_| ())
                         .map_err(|e| crate::errors::tools(&e));
                     *out.lock().unwrap() = Some(res);
@@ -1202,7 +1202,7 @@ impl Programs {
         window(
             ctx,
             "video-helpers",
-            // i18n: window title: where MDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
+            // i18n: window title: where VDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
             "Helpers",
             [500.0, 402.0],
             false,
@@ -1211,7 +1211,7 @@ impl Programs {
         )
     }
 
-    /// How MDM's own copy of `t` stands, for its row's first line: an update under way, one
+    /// How VDM's own copy of `t` stands, for its row's first line: an update under way, one
     /// waiting, one done lately, one found, up to date. None before its first check.
     fn update_status(&self, tool: Tool) -> Option<String> {
         use crate::i18n::{fmt, t};
@@ -1220,7 +1220,7 @@ impl Programs {
         if let Some(p) = self
             .dir
             .as_deref()
-            .and_then(|d| mdm_tools::autoupdate::checking(d, tool))
+            .and_then(|d| vdm_tools::autoupdate::checking(d, tool))
         {
             return Some(match p.fraction() {
                 Some(f) => fmt(
@@ -1228,7 +1228,7 @@ impl Programs {
                     t("Downloading the update... {percent}%"),
                     &[("percent", &format!("{:.0}", f * 100.0))],
                 ),
-                // i18n: Helpers: MDM is asking whether a newer version of a helper exists
+                // i18n: Helpers: VDM is asking whether a newer version of a helper exists
                 None => t("Checking for updates...").to_owned(),
             });
         }
@@ -1240,30 +1240,30 @@ impl Programs {
             ));
         }
         let state = self.updates.of(tool);
-        let now = mdm_tools::autoupdate::unix_now();
+        let now = vdm_tools::autoupdate::unix_now();
         if let Some(u) = &state.updated
             && u.to == current.version
             && (0..UPDATED_SHOWN).contains(&(now - u.at))
         {
             return Some(fmt(
-                // i18n: Helpers: MDM updated its own copy of a helper lately; {version} = the new version
+                // i18n: Helpers: VDM updated its own copy of a helper lately; {version} = the new version
                 t("Updated to {version}"),
                 &[("version", &u.to)],
             ));
         }
         if state.failed.is_some() {
-            // i18n: Helpers: the last update check failed (no network...); MDM checks again later by itself
-            return Some(t("Couldn't check for updates: MDM tries again later").to_owned());
+            // i18n: Helpers: the last update check failed (no network...); VDM checks again later by itself
+            return Some(t("Couldn't check for updates: VDM tries again later").to_owned());
         }
         match &state.latest {
-            Some(latest) if mdm_tools::autoupdate::is_newer(latest, &current.version) => {
+            Some(latest) if vdm_tools::autoupdate::is_newer(latest, &current.version) => {
                 Some(fmt(
                     // i18n: Helpers: a newer version of a helper exists ("Update" downloads it); {version} = its version
                     t("Version {version} available"),
                     &[("version", latest)],
                 ))
             }
-            // i18n: Helpers: MDM's own copy of a helper is the newest version
+            // i18n: Helpers: VDM's own copy of a helper is the newest version
             Some(_) => Some(t("Up to date").to_owned()),
             None => None,
         }
@@ -1288,27 +1288,27 @@ impl Programs {
             let chosen = self
                 .dir
                 .as_deref()
-                .and_then(|d| mdm_tools::chosen::chosen(d, h));
+                .and_then(|d| vdm_tools::chosen::chosen(d, h));
             // One of the person's, maybe passed over (a gallery-dl too old, #236).
             let mine = chosen.is_some();
             let too_old = chosen
                 .as_ref()
-                .filter(|c| h == Helper::GalleryDl && mdm_tools::gallery::too_old(&c.version));
+                .filter(|c| h == Helper::GalleryDl && vdm_tools::gallery::too_old(&c.version));
             let checking = self.checking.as_ref().is_some_and(|(c, _)| *c == h);
             let downloading = self.installing.as_ref().is_some_and(|(i, _)| *i == h);
-            // Whether MDM downloads a copy of its own on this system and processor: yt-dlp
+            // Whether VDM downloads a copy of its own on this system and processor: yt-dlp
             // almost everywhere, gallery-dl not on macOS nor Linux on ARM, ffmpeg on 64-bit
             // Windows only (BtbN builds none for 32-bit Windows).
             let has_own = match h {
-                Helper::YtDlp => mdm_tools::ytdlp_asset().is_some(),
-                Helper::GalleryDl => mdm_tools::gallery::asset().is_some(),
-                Helper::Ffmpeg => mdm_tools::ffmpeg::available(),
+                Helper::YtDlp => vdm_tools::ytdlp_asset().is_some(),
+                Helper::GalleryDl => vdm_tools::gallery::asset().is_some(),
+                Helper::Ffmpeg => vdm_tools::ffmpeg::available(),
             };
-            // MDM's own copy, where MDM has one for this system and processor: back from the
+            // VDM's own copy, where VDM has one for this system and processor: back from the
             // person's own program, in place of the system's (which may be the person's to keep
             // up to date, #452, #571), or installed where there is none yet (#1801).
             let own_button =
-                OwnButton::of(mine, found.map(mdm_tools::Installed::is_system), has_own);
+                OwnButton::of(mine, found.map(vdm_tools::Installed::is_system), has_own);
             let status = match (too_old, found) {
                 _ if downloading => downloading_own(self.dir.as_deref(), tool_of(h)),
                 _ if checking => {
@@ -1316,13 +1316,13 @@ impl Programs {
                     crate::i18n::t("Checking the program...").to_owned()
                 }
                 (Some(old), _) => crate::i18n::fmt(
-                    // i18n: Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest MDM can use
+                    // i18n: Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest VDM can use
                     crate::i18n::t(
-                        "Your own program ({version}) is too old: MDM needs {oldest} or newer",
+                        "Your own program ({version}) is too old: VDM needs {oldest} or newer",
                     ),
                     &[
                         ("version", &old.version),
-                        ("oldest", mdm_tools::gallery::OLDEST),
+                        ("oldest", vdm_tools::gallery::OLDEST),
                     ],
                 ),
                 (None, Some(i)) if mine => crate::i18n::fmt(
@@ -1339,19 +1339,19 @@ impl Programs {
                     &[("path", &crate::i18n::ltr(&i.exe.display().to_string()))],
                 ),
                 (None, Some(i)) => crate::i18n::fmt(
-                    // i18n: Video helpers: {version} = the version of MDM's own copy
-                    crate::i18n::t("Mister Download Manager's own copy, version {version}"),
+                    // i18n: Video helpers: {version} = the version of VDM's own copy
+                    crate::i18n::t("Volt Download Manager's own copy, version {version}"),
                     &[("version", &i.version)],
                 ),
                 // Linux and macOS as before: there the system's package manager (or Homebrew)
-                // installs what MDM has no copy of, and MDM finds it.
+                // installs what VDM has no copy of, and VDM finds it.
                 // i18n: Video helpers: no copy of this helper yet
                 (None, None) if has_own || !cfg!(windows) => {
                     crate::i18n::t("Not installed yet").to_owned()
                 }
-                // i18n: Video helpers: MDM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+                // i18n: Video helpers: VDM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
                 (None, None) => crate::i18n::t(
-                    "MDM has no copy for this system: install it, or use another program",
+                    "VDM has no copy for this system: install it, or use another program",
                 )
                 .to_owned(),
             };
@@ -1366,11 +1366,11 @@ impl Programs {
                 ("helper", k),
             );
             winui::readable(ui, status_rc, ("helper-status", k), &status);
-            // Its updates: MDM's own copy's, or the person's to make (#1544).
+            // Its updates: VDM's own copy's, or the person's to make (#1544).
             let name_end =
                 o.x + INSET + winui::text_width_font(&p, winui::tahoma_bold(), h.name()) + 10.0;
             let updates = if found.is_some_and(|i| mine || i.is_system()) {
-                // i18n: Helpers: a program the person chose, or the system's copy: MDM doesn't update it, the person (or their package manager) does
+                // i18n: Helpers: a program the person chose, or the system's copy: VDM doesn't update it, the person (or their package manager) does
                 Some(crate::i18n::t("Updated by you").to_owned())
             } else {
                 self.update_status(tool_of(h))
@@ -1433,14 +1433,14 @@ impl Programs {
                 false,
                 None,
             );
-            // "Use MDM's own copy" on every row: said with its helper's name (#1407); the
+            // "Use VDM's own copy" on every row: said with its helper's name (#1407); the
             // Install labels already carry it.
-            if own_label == "Use MDM's own copy" {
+            if own_label == "Use VDM's own copy" {
                 winui::name(
                     &own_b,
                     &crate::i18n::fmt(
-                        // i18n: Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
-                        crate::i18n::t("Use MDM's own copy of {name}"),
+                        // i18n: Helpers: the "Use VDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
+                        crate::i18n::t("Use VDM's own copy of {name}"),
                         &[("name", h.name())],
                     ),
                 );
@@ -1450,11 +1450,11 @@ impl Programs {
             {
                 match own_button {
                     OwnButton::Forget => {
-                        self.error = mdm_tools::chosen::forget(&dir, h)
+                        self.error = vdm_tools::chosen::forget(&dir, h)
                             .err()
                             .map(|e| crate::errors::tools(&e));
                         self.look();
-                        // Nothing left once the choice is gone: MDM's own comes, as the
+                        // Nothing left once the choice is gone: VDM's own comes, as the
                         // button said.
                         if self.error.is_none() && self.found[k].is_none() && has_own {
                             self.install_own(h, dir, rt, ui.ctx());
@@ -1476,14 +1476,14 @@ impl Programs {
             ui,
             o + egui::vec2(14.0, 332.0),
             &mut auto,
-            // i18n: Helpers: checkbox: MDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
-            "Keep MDM's helpers up to date automatically",
+            // i18n: Helpers: checkbox: VDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
+            "Keep VDM's helpers up to date automatically",
             enabled,
         );
         if auto != self.updates.auto
             && let Some(dir) = self.dir.as_deref()
         {
-            mdm_tools::autoupdate::set_auto(dir, auto);
+            vdm_tools::autoupdate::set_auto(dir, auto);
             self.updates.auto = auto;
         }
         let [check_at, close_at] = winui::button_row(
@@ -1495,10 +1495,10 @@ impl Programs {
         )[..] else {
             unreachable!("two buttons")
         };
-        // MDM's earlier Deno counts as its runtime's own copy: its update brings Node.js (#1570).
+        // VDM's earlier Deno counts as its runtime's own copy: its update brings Node.js (#1570).
         let earlier_deno = self.runtime.as_ref().is_some_and(|r| {
-            r.from == mdm_tools::jsruntime::Origin::Own
-                && r.kind == mdm_tools::jsruntime::Kind::Deno
+            r.from == vdm_tools::jsruntime::Origin::Own
+                && r.kind == vdm_tools::jsruntime::Kind::Deno
         });
         let own: Vec<Tool> = Tool::ALL
             .into_iter()
@@ -1531,7 +1531,7 @@ impl Programs {
         if winui::button(
             ui,
             r(o, check_at.0, y, check_at.1, 21.0),
-            // i18n: Helpers: button: look for newer versions of MDM's own helpers now, and install them
+            // i18n: Helpers: button: look for newer versions of VDM's own helpers now, and install them
             "Check for updates",
             if own.is_empty() || self.busy() || self.any_update_running() {
                 ButtonKind::Disabled
@@ -1561,7 +1561,7 @@ impl Programs {
         }
     }
 
-    /// A row's update status (`status`, after its name, from `from`) and, for MDM's own copy,
+    /// A row's update status (`status`, after its name, from `from`) and, for VDM's own copy,
     /// Update and Go back to its previous version, at the row's right end.
     #[allow(clippy::too_many_arguments)]
     fn update_row(
@@ -1591,7 +1591,7 @@ impl Programs {
             // "Update" and "Go back to ..." repeat on every row: a screen reader says each
             // with its helper's name (#1407); the runtime's is "Node.js", not "node".
             let for_tool = match t {
-                Tool::Node => mdm_tools::jsruntime::Kind::Node.label(),
+                Tool::Node => vdm_tools::jsruntime::Kind::Node.label(),
                 _ => t.name(),
             };
             let mut row: Vec<(&str, f32, f32)> = Vec::new();
@@ -1604,7 +1604,7 @@ impl Programs {
                 || self
                     .dir
                     .as_deref()
-                    .is_some_and(|d| mdm_tools::autoupdate::checking(d, t).is_some());
+                    .is_some_and(|d| vdm_tools::autoupdate::checking(d, t).is_some());
             let kind = if busy {
                 ButtonKind::Disabled
             } else {
@@ -1682,12 +1682,12 @@ impl Programs {
             || self.updating.is_some()
     }
 
-    /// An update check runs in this copy of MDM (the window's, or MDM's own by itself).
+    /// An update check runs in this copy of VDM (the window's, or VDM's own by itself).
     fn any_update_running(&self) -> bool {
         self.dir.as_deref().is_some_and(|d| {
             Tool::ALL
                 .iter()
-                .any(|t| mdm_tools::autoupdate::checking(d, *t).is_some())
+                .any(|t| vdm_tools::autoupdate::checking(d, *t).is_some())
         })
     }
 
@@ -1695,8 +1695,8 @@ impl Programs {
     /// JavaScript challenge, and without a runtime its look-ups are slow, list few qualities or
     /// fail. It says which runtime yt-dlp uses and where it comes from: one the person chose
     /// (**Use another program...**, any runtime yt-dlp supports: YairDies' idea, #1541), the
-    /// computer's own, or MDM's own Node.js, which **Use MDM's own copy** downloads where the
-    /// computer has none (and which replaces the Deno earlier versions of MDM installed).
+    /// computer's own, or VDM's own Node.js, which **Use VDM's own copy** downloads where the
+    /// computer has none (and which replaces the Deno earlier versions of VDM installed).
     fn runtime_row(
         &mut self,
         ui: &mut Ui,
@@ -1705,7 +1705,7 @@ impl Programs {
         k: usize,
         rt: &tokio::runtime::Handle,
     ) {
-        use mdm_tools::jsruntime::{Kind, Origin};
+        use vdm_tools::jsruntime::{Kind, Origin};
         let y = o.y + 8.0 + k as f32 * 78.0;
         // i18n: Video helpers: the row of the JavaScript runtime (Node.js, Deno...) yt-dlp needs for YouTube's videos
         let title = crate::i18n::t("JavaScript runtime (for YouTube)");
@@ -1721,11 +1721,11 @@ impl Programs {
         // Painted text a screen reader couldn't see before (#1407).
         winui::readable(ui, title_rc, ("helper-name", k), title);
         let runtime = self.runtime.clone();
-        // MDM's own Node.js, the one in use.
+        // VDM's own Node.js, the one in use.
         let own_node = runtime
             .as_ref()
             .is_some_and(|r| r.from == Origin::Own && r.kind == Kind::Node);
-        // What it is for, in one line after its name; for MDM's own copy, Update and Go back there
+        // What it is for, in one line after its name; for VDM's own copy, Update and Go back there
         // instead, and how its updates stand after its version below (the title is long in some
         // languages, the room beside it short).
         let after = winui::text_width_font(p, winui::tahoma_bold(), title) + 10.0;
@@ -1747,10 +1747,10 @@ impl Programs {
             );
             winui::readable(ui, what_rc, ("helper-what", k), what);
         }
-        let available = mdm_tools::jsruntime::available();
+        let available = vdm_tools::jsruntime::available();
         let path_of =
-            |r: &mdm_tools::jsruntime::Runtime| crate::i18n::ltr(&r.exe.display().to_string());
-        let named = |r: &mdm_tools::jsruntime::Runtime| match &r.version {
+            |r: &vdm_tools::jsruntime::Runtime| crate::i18n::ltr(&r.exe.display().to_string());
+        let named = |r: &vdm_tools::jsruntime::Runtime| match &r.version {
             Some(v) => format!("{} {v}", r.kind.label()),
             None => r.kind.label().to_owned(),
         };
@@ -1758,7 +1758,7 @@ impl Programs {
         let status = if self.installing_runtime.is_some() {
             downloading_own(self.dir.as_deref(), Tool::Node)
         } else if looking {
-            // i18n: Video helpers: MDM is asking the JavaScript runtimes on the computer (Node.js, Deno...) for their versions, to see which one yt-dlp can use
+            // i18n: Video helpers: VDM is asking the JavaScript runtimes on the computer (Node.js, Deno...) for their versions, to see which one yt-dlp can use
             crate::i18n::t("Looking for a JavaScript runtime on this computer...").to_owned()
         } else if self.checking_runtime.is_some() {
             crate::i18n::t("Checking the program...").to_owned()
@@ -1770,14 +1770,14 @@ impl Programs {
                     &[("runtime", &named(r)), ("path", &path_of(r))],
                 ),
                 (Origin::System, _) => crate::i18n::fmt(
-                    // i18n: Video helpers: the computer's own JavaScript runtime, used as it is (MDM needn't download one); {runtime} = its name and version ("Node.js 24.11.0", "Deno 2.5.6"), {path} = where it is
+                    // i18n: Video helpers: the computer's own JavaScript runtime, used as it is (VDM needn't download one); {runtime} = its name and version ("Node.js 24.11.0", "Deno 2.5.6"), {path} = where it is
                     crate::i18n::t("{runtime}, your system's, nothing to download: {path}"),
                     &[("runtime", &named(r)), ("path", &path_of(r))],
                 ),
                 (Origin::Own, Kind::Node) => {
                     let own = crate::i18n::fmt(
-                        // i18n: Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
-                        crate::i18n::t("{runtime}, Mister Download Manager's own copy"),
+                        // i18n: Video helpers: VDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
+                        crate::i18n::t("{runtime}, Volt Download Manager's own copy"),
                         &[("runtime", &named(r))],
                     );
                     match &updates {
@@ -1786,9 +1786,9 @@ impl Programs {
                     }
                 }
                 (Origin::Own, _) => crate::i18n::fmt(
-                    // i18n: Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
+                    // i18n: Video helpers: the Deno an earlier version of VDM installed, still used until VDM's own Node.js replaces it (by the next update, or Use VDM's own copy); {runtime} = "Deno" and its version
                     crate::i18n::t(
-                        "{runtime}, MDM's earlier copy: Node.js takes its place at the next update",
+                        "{runtime}, VDM's earlier copy: Node.js takes its place at the next update",
                     ),
                     &[("runtime", &named(r))],
                 ),
@@ -1796,9 +1796,9 @@ impl Programs {
         } else if available {
             crate::i18n::t("Not installed yet").to_owned()
         } else {
-            // i18n: Video helpers: MDM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+            // i18n: Video helpers: VDM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
             crate::i18n::t(
-                "MDM has no copy for this system: install Node.js or Deno, or use another program",
+                "VDM has no copy for this system: install Node.js or Deno, or use another program",
             )
             .to_owned()
         };
@@ -1814,8 +1814,8 @@ impl Programs {
         );
         winui::readable(ui, status_rc, ("helper-status", k), &status);
         let chosen = runtime.as_ref().is_some_and(|r| r.from == Origin::Chosen);
-        // MDM's own copy, as the helpers' rows bring it: back from a chosen runtime, or
-        // downloaded where the computer has none ("Install Node.js") or only MDM's earlier Deno
+        // VDM's own copy, as the helpers' rows bring it: back from a chosen runtime, or
+        // downloaded where the computer has none ("Install Node.js") or only VDM's earlier Deno
         // (which it replaces, as the system's copy of a helper); never in place of the
         // computer's own runtime.
         let own_button = OwnButton::of(
@@ -1880,14 +1880,14 @@ impl Programs {
             false,
             None,
         );
-        // "Use MDM's own copy" on every row: said with its helper's name (#1407); the
+        // "Use VDM's own copy" on every row: said with its helper's name (#1407); the
         // Install labels already carry it.
-        if own_label == "Use MDM's own copy" {
+        if own_label == "Use VDM's own copy" {
             winui::name(
                 &own_b,
                 &crate::i18n::fmt(
-                    // i18n: Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
-                    crate::i18n::t("Use MDM's own copy of {name}"),
+                    // i18n: Helpers: the "Use VDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
+                    crate::i18n::t("Use VDM's own copy of {name}"),
                     &[("name", Kind::Node.label())],
                 ),
             );
@@ -1896,12 +1896,12 @@ impl Programs {
             && let Some(dir) = self.dir.clone()
         {
             if chosen {
-                self.error = mdm_tools::jsruntime::forget(&dir)
+                self.error = vdm_tools::jsruntime::forget(&dir)
                     .err()
                     .map(|e| crate::errors::tools(&e));
                 self.look();
-                // Nothing found once the choice is gone: MDM's own is downloaded (once the
-                // computer's runtimes, if they must be asked, have answered: Use MDM's own copy
+                // Nothing found once the choice is gone: VDM's own is downloaded (once the
+                // computer's runtimes, if they must be asked, have answered: Use VDM's own copy
                 // again then).
                 if self.runtime.is_none() && !self.probe.wanted && available {
                     self.install_runtime(dir, rt, ui.ctx());
@@ -1913,8 +1913,8 @@ impl Programs {
     }
 }
 
-/// MDM's own helpers kept up to date while it runs (#1544): a few seconds after the start, then
-/// every [`Keeper::EVERY`], the checks that are due (`mdm_tools::autoupdate::run_due`: each tool
+/// VDM's own helpers kept up to date while it runs (#1544): a few seconds after the start, then
+/// every [`Keeper::EVERY`], the checks that are due (`vdm_tools::autoupdate::run_due`: each tool
 /// at most as often as its own interval, remembered across starts), off the window's thread.
 #[derive(Default)]
 pub struct Keeper {
@@ -1928,8 +1928,8 @@ impl Keeper {
     /// How often what is due is looked at.
     pub const EVERY: std::time::Duration = std::time::Duration::from_secs(15 * 60);
 
-    /// Start a round when one is due: `started` is when MDM started. Off-screen test runs (and
-    /// tests) only when MDM_HELPER_UPDATES=1 says so: their tools folder is a test's.
+    /// Start a round when one is due: `started` is when VDM started. Off-screen test runs (and
+    /// tests) only when VDM_HELPER_UPDATES=1 says so: their tools folder is a test's.
     pub fn tick(
         &mut self,
         rt: &tokio::runtime::Handle,
@@ -1937,7 +1937,7 @@ impl Keeper {
         ctx: Option<&egui::Context>,
     ) {
         use std::sync::atomic::Ordering;
-        let asked = std::env::var_os("MDM_HELPER_UPDATES").is_some_and(|v| v == "1");
+        let asked = std::env::var_os("VDM_HELPER_UPDATES").is_some_and(|v| v == "1");
         if (cfg!(test) || crate::offscreen()) && !asked {
             return;
         }
@@ -1954,7 +1954,7 @@ impl Keeper {
             }
             return;
         }
-        let Some(dir) = mdm_tools::tools_dir() else {
+        let Some(dir) = vdm_tools::tools_dir() else {
             return;
         };
         self.last = Some(std::time::Instant::now());
@@ -1962,8 +1962,8 @@ impl Keeper {
         let running = self.running.clone();
         let net = crate::settings::own_net();
         rt.spawn(async move {
-            let now = mdm_tools::autoupdate::unix_now();
-            for (tool, found) in mdm_tools::autoupdate::run_due(&dir, &net, now).await {
+            let now = vdm_tools::autoupdate::unix_now();
+            for (tool, found) in vdm_tools::autoupdate::run_due(&dir, &net, now).await {
                 tracing::info!("helper update check: {}: {found:?}", tool.name());
             }
             running.store(false, Ordering::Release);
@@ -1984,10 +1984,10 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let tools = dir.path().join("tools");
         std::fs::create_dir_all(&tools).unwrap();
-        let before = mdm_tools::jsruntime::probes();
+        let before = vdm_tools::jsruntime::probes();
         let first = Offer::with_dir(Some(tools.clone()));
         let helpers = Programs::with_dir(Some(tools.clone()));
-        assert_eq!(mdm_tools::jsruntime::probes(), before);
+        assert_eq!(vdm_tools::jsruntime::probes(), before);
         // Whatever this computer has, it is either known now or left to the probe.
         assert!(first.probe.slot.is_none() && helpers.probe.slot.is_none());
         if helpers.probe.wanted {
@@ -1995,9 +1995,9 @@ mod tests {
         }
     }
 
-    /// #1801: a helper not installed yet gets "Install <it>" where MDM has a copy for this
+    /// #1801: a helper not installed yet gets "Install <it>" where VDM has a copy for this
     /// system, greyed where it hasn't; the system's copy is replaced, a chosen program forgotten,
-    /// MDM's own copy in use leaves nothing to do.
+    /// VDM's own copy in use leaves nothing to do.
     #[test]
     fn the_own_copy_button_installs_what_is_missing() {
         use OwnButton::*;
@@ -2010,28 +2010,28 @@ mod tests {
             Install { first: false }
         );
         assert_eq!(OwnButton::of(false, Some(true), false), Off);
-        // MDM's own copy in use.
+        // VDM's own copy in use.
         assert_eq!(OwnButton::of(false, Some(false), true), Off);
-        // The person's own program, wherever MDM has a copy or not.
+        // The person's own program, wherever VDM has a copy or not.
         for found in [None, Some(true), Some(false)] {
             assert_eq!(OwnButton::of(true, found, true), Forget);
             assert_eq!(OwnButton::of(true, found, false), Forget);
         }
         // Labels: each tool's own Install, already in the catalogs (gallery-dl's window, Download
-        // video), else Use MDM's own copy.
+        // video), else Use VDM's own copy.
         let install = Install { first: true };
         assert_eq!(install.label(Tool::GalleryDl), "Install gallery-dl");
         assert_eq!(install.label(Tool::YtDlp), "Install yt-dlp");
         assert_eq!(install.label(Tool::Ffmpeg), "Install ffmpeg");
         assert_eq!(install.label(Tool::Node), "Install Node.js");
         for b in [Install { first: false }, Forget, Off] {
-            assert_eq!(b.label(Tool::GalleryDl), "Use MDM's own copy");
+            assert_eq!(b.label(Tool::GalleryDl), "Use VDM's own copy");
         }
     }
 
     /// #1839: the page downloads nothing by itself: made and read, every missing helper only
     /// offers its Install button, and an empty tools folder has yt-dlp to install (ffmpeg too on
-    /// Windows, where MDM has its own).
+    /// Windows, where VDM has its own).
     #[test]
     fn the_helpers_page_downloads_nothing_unasked() {
         let dir = tempfile::tempdir().unwrap();
@@ -2076,11 +2076,11 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         assert_eq!(
             downloading_own(Some(dir.path()), Tool::GalleryDl),
-            "Downloading MDM's own copy..."
+            "Downloading VDM's own copy..."
         );
         assert_eq!(
             downloading_own(None, Tool::Node),
-            "Downloading MDM's own copy..."
+            "Downloading VDM's own copy..."
         );
     }
 }

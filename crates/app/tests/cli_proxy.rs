@@ -6,11 +6,11 @@
 use std::path::Path;
 use std::process::{Command, Output};
 
-use mdm_labserver::{Config, LabServer};
+use vdm_labserver::{Config, LabServer};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_voltdownloadmanager");
 /// A host nothing on this computer can look up: only through the proxy can it be reached.
-const SITE: &str = "mdm-test.invalid";
+const SITE: &str = "vdm-test.invalid";
 
 async fn lab() -> LabServer {
     LabServer::start(Config::default()).await.unwrap()
@@ -36,11 +36,11 @@ async fn get(url: String, data: &Path, extra: &[&str]) -> Output {
     tokio::task::spawn_blocking(move || {
         let out = tempfile::tempdir().unwrap();
         Command::new(APP)
-            .arg(mdm_cli::FLAG)
+            .arg(vdm_cli::FLAG)
             .args(["--json", "get", &url, "-c", "2", "-o"])
             .arg(out.path())
             .args(&extra)
-            .env("MDM_DATA_DIR", &data)
+            .env("VDM_DATA_DIR", &data)
             // The proxy variables of whoever runs the tests stay out of it.
             .env_remove("HTTP_PROXY")
             .env_remove("HTTPS_PROXY")
@@ -152,13 +152,13 @@ async fn the_proxy_switch_wins_over_options() {
 fn a_password_in_the_proxy_switch_is_refused() {
     let dir = tempfile::tempdir().unwrap();
     for (proxy, says) in [
-        ("http://ann:secret@127.0.0.1:8080", "MDM_PROXY_PASSWORD"),
+        ("http://ann:secret@127.0.0.1:8080", "VDM_PROXY_PASSWORD"),
         ("ftp://127.0.0.1:21", "not a proxy's"),
     ] {
         let out = Command::new(APP)
-            .arg(mdm_cli::FLAG)
+            .arg(vdm_cli::FLAG)
             .args(["get", "http://127.0.0.1:9/a", "--proxy", proxy])
-            .env("MDM_DATA_DIR", dir.path())
+            .env("VDM_DATA_DIR", dir.path())
             .output()
             .unwrap();
         assert!(!out.status.success());

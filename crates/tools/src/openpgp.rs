@@ -1,5 +1,5 @@
 //! Just enough OpenPGP (RFC 9580, and RFC 4880 before it) to check a detached signature by one
-//! of the keys MDM pins: yt-dlp's (RSA) and MDM's own release key (Ed25519, in its legacy
+//! of the keys VDM pins: yt-dlp's (RSA) and VDM's own release key (Ed25519, in its legacy
 //! EdDSA form, algorithm 22). Both sign their checksum lists as binary documents with v4
 //! signatures; that, with SHA-256 or SHA-512, is all this understands, and anything else fails.
 //! The keys are built into the program, so their self-signatures aren't checked cryptographically,
@@ -606,7 +606,7 @@ fn left_pad(bytes: &[u8], len: usize) -> Option<Vec<u8>> {
     Some(padded)
 }
 
-/// A throwaway Ed25519 key made in a test, which signs as MDM's release key does (a v4 legacy
+/// A throwaway Ed25519 key made in a test, which signs as VDM's release key does (a v4 legacy
 /// EdDSA key, detached v4 signatures of binary documents over SHA-256): lists signed in a test
 /// without any key kept on disk.
 #[cfg(test)]
@@ -669,7 +669,7 @@ impl TestKey {
         out
     }
 
-    /// The public key, ASCII-armored, as `keys/mdm-release.asc` is.
+    /// The public key, ASCII-armored, as `keys/vdm-release.asc` is.
     pub(crate) fn public_armored(&self) -> String {
         let packets = Self::packet(TAG_PUBLIC_KEY, &self.body);
         let b64 = |bytes: &[u8]| base64::engine::general_purpose::STANDARD.encode(bytes);
@@ -733,17 +733,17 @@ mod tests {
             b"some list.\n",
             &sig
         ));
-        assert!(!verify(MDM_KEY, data, &sig));
+        assert!(!verify(VDM_KEY, data, &sig));
     }
 
-    const MDM_KEY: &[u8] = include_bytes!("../keys/mdm-release.asc");
+    const VDM_KEY: &[u8] = include_bytes!("../keys/vdm-release.asc");
     const YTDLP_KEY: &[u8] = include_bytes!("../keys/yt-dlp.asc");
-    const MDM_SUMS: &[u8] = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt");
-    const MDM_SIG: &[u8] = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt.sig");
+    const VDM_SUMS: &[u8] = include_bytes!("../tests/fixtures/vdm-SHA256SUMS.txt");
+    const VDM_SIG: &[u8] = include_bytes!("../tests/fixtures/vdm-SHA256SUMS.txt.sig");
     const YTDLP_SUMS: &[u8] = include_bytes!("../tests/fixtures/SHA2-256SUMS");
     const YTDLP_SIG: &[u8] = include_bytes!("../tests/fixtures/SHA2-256SUMS.sig");
     const BOTH: [(&[u8], &[u8], &[u8]); 2] = [
-        (MDM_KEY, MDM_SUMS, MDM_SIG),
+        (VDM_KEY, VDM_SUMS, VDM_SIG),
         (YTDLP_KEY, YTDLP_SUMS, YTDLP_SIG),
     ];
 
@@ -793,8 +793,8 @@ mod tests {
             keys[0].clone()
         };
         assert_eq!(
-            fingerprint(MDM_KEY),
-            "5826D399249DE856EA087D802E293C28E8A69D74"
+            fingerprint(VDM_KEY),
+            "9BCF08519A966D0A2463CA44B955B5CB8D346786"
         );
         assert_eq!(
             fingerprint(YTDLP_KEY),
@@ -837,20 +837,20 @@ mod tests {
     /// signature's time, or revoked, the real signature fails.
     #[test]
     fn key_flags_expiry_and_revocation_are_honoured() {
-        let raw = unarmor(MDM_KEY, "PUBLIC KEY BLOCK").unwrap();
+        let raw = unarmor(VDM_KEY, "PUBLIC KEY BLOCK").unwrap();
         let mut keys = public_keys(&raw).unwrap();
         assert_eq!(keys.len(), 1);
-        let sig = Signature::parse(MDM_SIG).unwrap();
-        assert!(sig.verifies(&keys[0], MDM_SUMS));
+        let sig = Signature::parse(VDM_SIG).unwrap();
+        assert!(sig.verifies(&keys[0], VDM_SUMS));
         keys[0].can_sign = false;
-        assert!(!sig.verifies(&keys[0], MDM_SUMS));
+        assert!(!sig.verifies(&keys[0], VDM_SUMS));
         keys[0].can_sign = true;
         keys[0].expires = Some(u64::from(sig.created));
-        assert!(!sig.verifies(&keys[0], MDM_SUMS), "expired as it signed");
+        assert!(!sig.verifies(&keys[0], VDM_SUMS), "expired as it signed");
         keys[0].expires = Some(u64::from(sig.created) + 1);
-        assert!(sig.verifies(&keys[0], MDM_SUMS));
+        assert!(sig.verifies(&keys[0], VDM_SUMS));
         keys[0].revoked = true;
-        assert!(!sig.verifies(&keys[0], MDM_SUMS));
+        assert!(!sig.verifies(&keys[0], VDM_SUMS));
         // What a self-signature's subpackets say, read back.
         let flags_only = [
             4,
@@ -930,23 +930,23 @@ mod tests {
 
     #[test]
     fn each_key_signs_for_itself_only() {
-        assert!(!verify(YTDLP_KEY, MDM_SUMS, MDM_SIG));
-        assert!(!verify(MDM_KEY, YTDLP_SUMS, YTDLP_SIG));
-        assert!(!verify(MDM_KEY, MDM_SUMS, MDM_KEY));
-        assert!(!verify(MDM_SIG, MDM_SUMS, MDM_SIG));
+        assert!(!verify(YTDLP_KEY, VDM_SUMS, VDM_SIG));
+        assert!(!verify(VDM_KEY, YTDLP_SUMS, YTDLP_SIG));
+        assert!(!verify(VDM_KEY, VDM_SUMS, VDM_KEY));
+        assert!(!verify(VDM_SIG, VDM_SUMS, VDM_SIG));
     }
 
     #[test]
     fn armor_is_checked_by_its_checksum() {
-        let armored = armor(MDM_SIG, crc24(MDM_SIG));
-        assert!(verify(MDM_KEY, MDM_SUMS, armored.as_bytes()));
-        let wrong = armor(MDM_SIG, crc24(MDM_SIG) ^ 1);
-        assert!(!verify(MDM_KEY, MDM_SUMS, wrong.as_bytes()));
+        let armored = armor(VDM_SIG, crc24(VDM_SIG));
+        assert!(verify(VDM_KEY, VDM_SUMS, armored.as_bytes()));
+        let wrong = armor(VDM_SIG, crc24(VDM_SIG) ^ 1);
+        assert!(!verify(VDM_KEY, VDM_SUMS, wrong.as_bytes()));
         // A damaged key: "mDME" begins its data.
-        let key = String::from_utf8(MDM_KEY.to_vec())
+        let key = String::from_utf8(VDM_KEY.to_vec())
             .unwrap()
             .replacen("mDME", "mDMF", 1);
-        assert!(!verify(key.as_bytes(), MDM_SUMS, MDM_SIG));
+        assert!(!verify(key.as_bytes(), VDM_SUMS, VDM_SIG));
     }
 
     #[test]
@@ -970,7 +970,7 @@ mod tests {
             assert!(!verify(&bytes, YTDLP_SUMS, YTDLP_SIG));
             let text: String = bytes.iter().map(|&b| char::from(b'+' + b % 80)).collect();
             let armored = format!("-----BEGIN PGP SIGNATURE-----\n\n{text}\n=");
-            assert!(!verify(MDM_KEY, MDM_SUMS, armored.as_bytes()));
+            assert!(!verify(VDM_KEY, VDM_SUMS, armored.as_bytes()));
         }
         // The real keys and signatures, each byte damaged in turn, and cut short.
         for (key, sums, sig) in BOTH {

@@ -3,11 +3,11 @@
 //! Windows on ARM; BtbN builds none for 32-bit Windows), downloaded on first need, its `bin/`
 //! unpacked into `tools/ffmpeg/<version>/`, switched to atomically, the previous version kept.
 //!
-//! Which build, and the SHA-256 it must have, come from MDM's own list of the builds its
+//! Which build, and the SHA-256 it must have, come from VDM's own list of the builds its
 //! maintainers checked (`ffmpeg-builds.txt`, made by `tools/release/ffmpeg_list.py`), signed with
-//! MDM's release key ([`crate::signed_by_mdm`]) and published with each release of MDM
+//! VDM's release key ([`crate::signed_by_vdm`]) and published with each release of VDM
 //! (release.yml), as its `SHA256SUMS.txt` is. The list must carry that signature, must be no older
-//! than the newest one this copy of MDM has seen (its sequence number, kept in
+//! than the newest one this copy of VDM has seen (its sequence number, kept in
 //! `tools/ffmpeg/builds-list.json`), and the zip is installed only when its SHA-256 is the one the
 //! list gives. Nothing BtbN's release says is trusted on its own (its checksum file, GitHub's
 //! digest): a list that can't be fetched or checked means no ffmpeg is installed.
@@ -19,28 +19,28 @@ use serde::{Deserialize, Serialize};
 use crate::autoupdate::Got;
 use crate::{Error, Installed, mark_downloaded, newer};
 
-/// MDM's signed list of the ffmpeg builds it installs, a file of its latest release; its
+/// VDM's signed list of the ffmpeg builds it installs, a file of its latest release; its
 /// signature is the same address with `.sig`.
 const LIST: &str =
-    "https://github.com/anefzaoui/misterdownloadmanager/releases/latest/download/ffmpeg-builds.txt";
+    "https://github.com/mikailhossenimran/voltdownloadmanager/releases/latest/download/ffmpeg-builds.txt";
 /// The list's first line: what it is, and its format.
-const FORMAT: &str = "mdm-ffmpeg-builds 1";
-/// The newest list's sequence number this copy of MDM has seen, in `tools/ffmpeg/`.
+const FORMAT: &str = "vdm-ffmpeg-builds 1";
+/// The newest list's sequence number this copy of VDM has seen, in `tools/ffmpeg/`.
 const SEEN: &str = "builds-list.json";
 
-/// Why MDM's signed list of ffmpeg builds let no build in.
+/// Why VDM's signed list of ffmpeg builds let no build in.
 #[derive(Debug, thiserror::Error)]
 pub enum ListError {
     /// It couldn't be fetched (why).
     #[error("it couldn't be downloaded ({0})")]
     Unavailable(Box<Error>),
-    /// Its signature isn't by MDM's release key, or it has none.
-    #[error("it isn't signed by MDM's release key")]
+    /// Its signature isn't by VDM's release key, or it has none.
+    #[error("it isn't signed by VDM's release key")]
     Unsigned,
     /// An older list than one already seen: never gone back to.
     #[error("it is older than one already seen (number {got}, {seen} before)")]
     Older { got: u64, seen: u64 },
-    /// Not a list this MDM can read (what is wrong).
+    /// Not a list this VDM can read (what is wrong).
     #[error("it can't be read: {0}")]
     Unreadable(String),
     /// It names no build for this system and processor.
@@ -57,7 +57,7 @@ pub fn build() -> Option<&'static str> {
     build_for(std::env::consts::OS, std::env::consts::ARCH)
 }
 
-/// Whether MDM downloads an ffmpeg of its own on this system ([`build`]). Where it doesn't, the
+/// Whether VDM downloads an ffmpeg of its own on this system ([`build`]). Where it doesn't, the
 /// person's own (chosen in Helpers) or the system's is used.
 pub fn available() -> bool {
     build().is_some()
@@ -95,7 +95,7 @@ struct Build {
     /// The system and the processor, as Rust names them (`windows`, `x86_64`).
     os: String,
     arch: String,
-    /// MDM's version for it: its stable line, then its build's date (`9.0.20261031`).
+    /// VDM's version for it: its stable line, then its build's date (`9.0.20261031`).
     version: String,
     sha256: [u8; 32],
     /// Where it is downloaded from, and its file name (the address's last part).
@@ -103,7 +103,7 @@ struct Build {
     name: String,
 }
 
-/// MDM's list of the ffmpeg builds it installs, and of Mesa's software renderer (`mesa` lines,
+/// VDM's list of the ffmpeg builds it installs, and of Mesa's software renderer (`mesa` lines,
 /// [`crate::mesa`], #476): one list, signed once.
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) struct List {
@@ -117,7 +117,7 @@ pub(crate) struct List {
 /// `build <os> <arch> <version> <sha256> <address>` for each system, and a line
 /// `mesa <os> <arch> <version> <sha256> <size> <address> <file>=<sha256>…` for each system Mesa's
 /// software renderer is offered on ([`crate::mesa::Build`]). Blank lines and `#` comments are
-/// skipped, and lines of another kind left for a later MDM (an MDM from before the `mesa` lines
+/// skipped, and lines of another kind left for a later VDM (an VDM from before the `mesa` lines
 /// passes over them); a line of these kinds that isn't as it should be makes the whole list
 /// unreadable.
 pub(crate) fn parse(text: &str) -> Result<List, ListError> {
@@ -128,7 +128,7 @@ pub(crate) fn parse(text: &str) -> Result<List, ListError> {
         .filter(|l| !l.is_empty() && !l.starts_with('#'));
     let head = lines.next().unwrap_or_default();
     if head.split_whitespace().ne(FORMAT.split_whitespace()) {
-        return Err(bad("not a list of ffmpeg builds this MDM reads".into()));
+        return Err(bad("not a list of ffmpeg builds this VDM reads".into()));
     }
     let mut sequence = None;
     let mut builds: Vec<Build> = Vec::new();
@@ -249,7 +249,7 @@ fn seen(root: &Path) -> u64 {
 /// Mesa's lines: each keeps its own).
 pub(crate) async fn checked_list(
     root: &Path,
-    net: &mdm_engine::Options,
+    net: &vdm_engine::Options,
     source: &Source<'_>,
 ) -> Result<List, ListError> {
     let fetched = async {
@@ -287,18 +287,18 @@ pub(crate) async fn checked_list(
     Ok(list)
 }
 
-/// The list's address: MDM's latest release's.
+/// The list's address: VDM's latest release's.
 pub(crate) fn list_url() -> String {
     // The real app's tests only (feature `test-update`, never in a release): a list on a lab
-    // server, signed with the test key MDM_TEST_UPDATE_KEY names (`signed_by_mdm`).
+    // server, signed with the test key VDM_TEST_UPDATE_KEY names (`signed_by_vdm`).
     #[cfg(feature = "test-update")]
-    if let Ok(url) = std::env::var("MDM_TEST_FFMPEG_LIST") {
+    if let Ok(url) = std::env::var("VDM_TEST_FFMPEG_LIST") {
         return url;
     }
     LIST.to_owned()
 }
 
-/// The ffmpeg to use: the person's own (`chosen`, #51), else MDM's install in `dir`
+/// The ffmpeg to use: the person's own (`chosen`, #51), else VDM's install in `dir`
 /// (`dir/ffmpeg/current.json`), if any and still there; else the system's own. Its `exe` is
 /// `ffmpeg(.exe)`; yt-dlp is given its folder.
 pub fn installed(dir: &Path) -> Option<Installed> {
@@ -310,7 +310,7 @@ pub fn installed(dir: &Path) -> Option<Installed> {
     own.or_else(|| crate::system::installed("ffmpeg"))
 }
 
-/// MDM's own install in `dir`.
+/// VDM's own install in `dir`.
 fn own(dir: &Path) -> Option<Installed> {
     std::fs::read(dir.join("ffmpeg").join("current.json"))
         .ok()
@@ -318,11 +318,11 @@ fn own(dir: &Path) -> Option<Installed> {
         .filter(|i| i.exe.is_file())
 }
 
-/// Install the build MDM's signed list names into `dir` unless the installed one is as new, the
-/// zip downloaded with MDM's engine (`net`), counted into `progress`.
+/// Install the build VDM's signed list names into `dir` unless the installed one is as new, the
+/// zip downloaded with VDM's engine (`net`), counted into `progress`.
 pub async fn install_latest(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &vdm_engine::Options,
     progress: Option<&crate::update::Progress>,
 ) -> Result<Installed, Error> {
     // The person's own copy: theirs to update (#51).
@@ -338,14 +338,14 @@ pub async fn install_latest(
 /// once the runs using ffmpeg end.
 pub(crate) async fn install_with(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &vdm_engine::Options,
     progress: Option<&crate::update::Progress>,
     floor: Option<&str>,
 ) -> Result<Got, Error> {
     let list = list_url();
     let source = Source {
         list: &list,
-        signed: &crate::signed_by_mdm,
+        signed: &crate::signed_by_vdm,
     };
     let system = (std::env::consts::OS, std::env::consts::ARCH);
     install_from(dir, net, progress, floor, &source, system).await
@@ -355,7 +355,7 @@ pub(crate) async fn install_with(
 /// them).
 async fn install_from(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &vdm_engine::Options,
     progress: Option<&crate::update::Progress>,
     floor: Option<&str>,
     source: &Source<'_>,
@@ -403,7 +403,7 @@ async fn install_from(
     let res = unpack(&zip_path, &root, &version, &build.url);
     let _ = std::fs::remove_file(&zip_path);
     let exe = res?;
-    tracing::info!("ffmpeg {version} verified against MDM's signed list and installed");
+    tracing::info!("ffmpeg {version} verified against VDM's signed list and installed");
     let settled = Some(crate::autoupdate::settle(
         &root,
         Installed {
@@ -586,7 +586,7 @@ mod tests {
     }
 
     /// The list release.yml signs and publishes with each release reads, and names an LGPL
-    /// shared build for each processor MDM installs ffmpeg on, from a dated release of BtbN's
+    /// shared build for each processor VDM installs ffmpeg on, from a dated release of BtbN's
     /// (whose files stay; its `latest` release's change each day), at an address of GitHub's.
     #[test]
     fn the_list_a_release_publishes_reads() {
@@ -606,7 +606,7 @@ mod tests {
     }
 
     /// What isn't a list of this format, or a line of it that isn't as it should be, is
-    /// refused whole; comments, blank lines and lines of a kind a later MDM adds are passed over.
+    /// refused whole; comments, blank lines and lines of a kind a later VDM adds are passed over.
     #[test]
     fn lists_that_cant_be_read() {
         let good = list_text(7, &[("x86_64", &[1; 32], "https://x/a.zip")]);
@@ -616,7 +616,7 @@ mod tests {
         let sum = hex::encode([1; 32]);
         for bad in [
             String::new(),
-            "mdm-ffmpeg-builds 2\nsequence 1\n".into(),
+            "vdm-ffmpeg-builds 2\nsequence 1\n".into(),
             format!("sequence 1\n{FORMAT}\n"),
             format!("{FORMAT}\n"),
             format!("{FORMAT}\nsequence x\n"),
@@ -665,12 +665,12 @@ mod tests {
         arch: &str,
         signed: &(dyn Fn(&[u8], &[u8]) -> bool + Sync),
     ) -> Result<Got, Error> {
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(vdm_engine::Proxy::None);
         let source = Source { list, signed };
         install_from(dir, &net, None, None, &source, ("windows", arch)).await
     }
 
-    /// End to end against a lab server: a list signed by a key made here (as MDM's release key
+    /// End to end against a lab server: a list signed by a key made here (as VDM's release key
     /// signs the real one) and a zip it names are installed; a zip that isn't the one the list
     /// names, a list signed by another key, an older list than one already seen and no list at
     /// all are refused, and nothing of them is installed.
@@ -683,7 +683,7 @@ mod tests {
         let arm = "ffmpeg-n9.0.2-39-g7adfbe40dc-winarm64-lgpl-shared-9.0.zip";
         zip_of(&f.join(x64), "the checked build");
         zip_of(&f.join(arm), "a build nobody checked");
-        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+        let lab = vdm_labserver::LabServer::start(vdm_labserver::Config {
             files: Some(f.to_owned()),
             ..Default::default()
         })

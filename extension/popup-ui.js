@@ -1,5 +1,5 @@
 // The toolbar popup's shared pieces (#1496), for popup.js and popup-downloads.js: its icons
-// (drawn for MDM, one stroke weight, no icon font), sizes, speeds and times in the browser's
+// (drawn for VDM, one stroke weight, no icon font), sizes, speeds and times in the browser's
 // language, a download's status line and the buttons it has, a menu, a confirmation, moving
 // through a group with the arrow keys, and a long name cut in its middle. Nothing here runs at
 // load but definitions: tools/extension/test.mjs loads this file to test them.
@@ -156,7 +156,7 @@ function fractionOf(d) {
   return d.size > 0 ? Math.min(1, Math.max(0, (Number(d.downloaded) || 0) / d.size)) : null;
 }
 
-// Seconds left: the app's (`left`), else from its speed (another MDM older than the field).
+// Seconds left: the app's (`left`), else from its speed (another VDM older than the field).
 function leftOf(d) {
   if (Number.isFinite(d.left)) return d.left;
   if (d.speed > 0 && d.size > 0) return Math.max(0, (d.size - (Number(d.downloaded) || 0)) / d.speed);
@@ -213,7 +213,7 @@ function statusOf(d, now = Date.now(), lang = uiLang()) {
   }
 }
 
-// The buttons a download has: `local` (this computer's MDM: its file is here), `share` (the app
+// The buttons a download has: `local` (this computer's VDM: its file is here), `share` (the app
 // opens the system's share sheet). Each: open, folder, copyFile, share, copyLink, pause,
 // resume, again (download it again), remove, del.
 function actionsOf(d, { local = true, share = false } = {}) {
@@ -234,7 +234,7 @@ function actionsOf(d, { local = true, share = false } = {}) {
   };
 }
 
-// The popup's word for why a button did nothing (mdm_ipc::api::recent_why, the host's
+// The popup's word for why a button did nothing (vdm_ipc::api::recent_why, the host's
 // appState, the remote control's), or null when it worked.
 function actWhyText(why) {
   const known = {
@@ -521,15 +521,15 @@ async function copyText(text) {
 
 // The add-on's pages in the browsers' stores (the README's and the website's): the copy there is
 // signed, stays after a restart and the browser keeps it up to date.
-const STORE_FIREFOX = "https://addons.mozilla.org/firefox/addon/mister-download-manager/";
-const STORE_CHROME = "https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp";
+const STORE_FIREFOX = "https://addons.mozilla.org/firefox/addon/volt-download-manager/";
+const STORE_CHROME = "https://chromewebstore.google.com/detail/volt-download-manager/nohbbkcmjcipcgehinijiolbcpjopjnc";
 
 // What the popup says about how this copy was installed (#1613), from management.getSelf()'s
 // `installType` (it needs no "management" permission, in Chromium or Firefox). Only a copy loaded
 // by hand, "development" (Load unpacked in Chromium; Load Temporary Add-on in Firefox), is told
 // it won't update itself, in Firefox that it goes when Firefox restarts too, with the link to its
 // browser's store; null for the rest: the store's copy ("normal"), a policy's ("admin"), one
-// another program installed ("sideload": MDM's setup has Chrome add the store's copy that way, and
+// another program installed ("sideload": VDM's setup has Chrome add the store's copy that way, and
 // it updates from the store), and "other" (nothing to tell about it). `firefox`: Firefox's family
 // (Zen, LibreWolf, Waterfox), the others take the Chrome Web Store's.
 function installNote(self, firefox) {

@@ -1,10 +1,10 @@
 //! Files out of a ZIP on a server (#1775). A ZIP keeps its table of contents (the central
-//! directory) at its end, so on a server that sends parts of a file (`Range`) MDM lists what is
+//! directory) at its end, so on a server that sends parts of a file (`Range`) VDM lists what is
 //! inside with a few small requests ([`look`] as a download is about to start, [`list`]), and
 //! takes the files picked out by fetching only their own bytes: each one's local header and data
 //! ([`Fetch`]). Stored and Deflate files are unpacked here,
 //! their bytes counted and checked against the CRC-32 the table gives, and handed to the caller,
-//! which writes them (the app: `mdm_extract::put_file`, the extraction's own writer). Anything
+//! which writes them (the app: `vdm_extract::put_file`, the extraction's own writer). Anything
 //! else is refused with its reason ([`Problem`]): another compression method, an encrypted file,
 //! an archive split over several disks, a server that sends no parts.
 //!
@@ -35,7 +35,7 @@ use crate::limiter::Limiter;
 
 /// The largest table of contents read from a server.
 pub const MAX_DIRECTORY: u64 = 32 << 20;
-/// The most entries a table may hold (the extraction's own limit, `mdm_extract::Limits`).
+/// The most entries a table may hold (the extraction's own limit, `vdm_extract::Limits`).
 pub const MAX_ENTRIES: u64 = 100_000;
 /// The longest name an entry may have, in bytes.
 pub const MAX_NAME: usize = 4096;
@@ -75,7 +75,7 @@ pub enum Problem {
     Mismatch(&'static str),
     /// The file is encrypted.
     Encrypted,
-    /// The file is compressed with this method, which MDM doesn't unpack here (only stored, 0,
+    /// The file is compressed with this method, which VDM doesn't unpack here (only stored, 0,
     /// and Deflate, 8).
     Method(u16),
     /// The file is no longer in the archive (or never was).
@@ -153,7 +153,7 @@ pub struct Entry {
 }
 
 impl Entry {
-    /// A file MDM can offer: not a folder, not a link.
+    /// A file VDM can offer: not a folder, not a link.
     pub fn is_file(&self) -> bool {
         !self.dir && !self.link
     }
@@ -1421,7 +1421,7 @@ mod tests {
     fn limits_and_lies_are_refused() {
         let zip = zip_of(&[("a.bin", 0, b"aaaa", crc(b"aaaa"), 4)], false);
         let end = zip.len() - END_FIXED;
-        // A table larger than MDM reads.
+        // A table larger than VDM reads.
         let mut big = zip.clone();
         big[end + 12..end + 16].copy_from_slice(&(MAX_DIRECTORY as u32 + 1).to_le_bytes());
         assert_eq!(read_all(&big), Err(Problem::TooBig));

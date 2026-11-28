@@ -1,6 +1,6 @@
 //! Supervised helper processes (yt-dlp, gallery-dl): every child is in a Windows Job Object of
 //! its own that kills it when we exit (even on a crash), or on Linux and macOS in a process group
-//! of its own that MDM's end kills ([`end_all`]), runs without a console window, gets its
+//! of its own that VDM's end kills ([`end_all`]), runs without a console window, gets its
 //! arguments in fixed layers (the user's extras, ours, then the fixed ones and `--` before the
 //! URL) with CR / LF / NUL refused, keeps only a short stderr tail for messages, and goes through
 //! the chosen network adapter (#35, `crate::relay`).
@@ -30,7 +30,7 @@ pub enum ProcError {
     Failed { tool: String, message: String },
     /// The chosen network adapter is down, or yt-dlp can't be held to it here (#35).
     #[error(transparent)]
-    Adapter(#[from] mdm_engine::NetError),
+    Adapter(#[from] vdm_engine::NetError),
     /// A video's files would pass the system's path limits in its folder (#1102): its name
     /// (`<folder>/<stem>`) is too long there, or the folder is too deep for any.
     #[error("the path is too long for this system with the files saved beside it: {}", .0.display())]
@@ -39,15 +39,15 @@ pub enum ProcError {
 
 /// Options → Proxy / Socks → Network adapter (#35) for the helpers and the media-server checks;
 /// the app shares it as it changes ([`set_route`]).
-static ROUTE: std::sync::RwLock<mdm_engine::Route> = std::sync::RwLock::new(mdm_engine::Route::Any);
+static ROUTE: std::sync::RwLock<vdm_engine::Route> = std::sync::RwLock::new(vdm_engine::Route::Any);
 /// Options → Connection → DNS (#36): what the relay looks the helpers' servers up with.
-static DNS: std::sync::RwLock<Option<mdm_engine::DnsChoice>> = std::sync::RwLock::new(None);
+static DNS: std::sync::RwLock<Option<vdm_engine::DnsChoice>> = std::sync::RwLock::new(None);
 /// The relay the helpers go through while an adapter is chosen, started when first needed.
 static RELAY: Mutex<Option<Arc<crate::relay::Relay>>> = Mutex::new(None);
 
 /// The network adapter the helpers and the media-server checks go through (the app's setting).
 /// A change closes what the relay has open (it was held to the old route).
-pub fn set_route(route: mdm_engine::Route) {
+pub fn set_route(route: vdm_engine::Route) {
     if *ROUTE.read().unwrap() != route {
         *ROUTE.write().unwrap() = route;
         if let Some(relay) = RELAY.lock().unwrap().as_ref() {
@@ -56,19 +56,19 @@ pub fn set_route(route: mdm_engine::Route) {
     }
 }
 
-pub fn route() -> mdm_engine::Route {
+pub fn route() -> vdm_engine::Route {
     ROUTE.read().unwrap().clone()
 }
 
 /// The DNS the helpers' servers are looked up with while an adapter is chosen (the app's
 /// setting; the system's until set).
-pub fn set_dns(dns: mdm_engine::DnsChoice) {
+pub fn set_dns(dns: vdm_engine::DnsChoice) {
     if DNS.read().unwrap().as_ref() != Some(&dns) {
         *DNS.write().unwrap() = Some(dns);
     }
 }
 
-fn dns() -> mdm_engine::DnsChoice {
+fn dns() -> vdm_engine::DnsChoice {
     DNS.read().unwrap().clone().unwrap_or_default()
 }
 
@@ -267,7 +267,7 @@ pub fn look_up(
 static SYSTEM_CERTS: AtomicBool = AtomicBool::new(false);
 
 /// yt-dlp's arguments for the certificates it checks sites with: its own list (Mozilla's, from
-/// Python's `certifi`), or the system's (`system`). The system's is what MDM's own connections
+/// Python's `certifi`), or the system's (`system`). The system's is what VDM's own connections
 /// and the browsers trust (rustls-platform-verifier, #668): there an antivirus's web filter or a
 /// proxy that reads HTTPS adds the certificate it signs sites with, and yt-dlp's own list,
 /// without it, said `CERTIFICATE_VERIFY_FAILED` for every page the browser opened (#955). Not
@@ -415,12 +415,12 @@ pub fn cookie_trouble(line: &str) -> bool {
 }
 
 /// Options -> Proxy / Socks for the helpers (#363): yt-dlp and gallery-dl go through the same proxy
-/// as MDM's downloads. The app shares it as it changes ([`set_proxy`]).
-static PROXY: std::sync::RwLock<mdm_engine::Proxy> =
-    std::sync::RwLock::new(mdm_engine::Proxy::None);
+/// as VDM's downloads. The app shares it as it changes ([`set_proxy`]).
+static PROXY: std::sync::RwLock<vdm_engine::Proxy> =
+    std::sync::RwLock::new(vdm_engine::Proxy::None);
 
 /// The proxy every helper run goes through (the app's setting).
-pub fn set_proxy(proxy: mdm_engine::Proxy) {
+pub fn set_proxy(proxy: vdm_engine::Proxy) {
     if *PROXY.read().unwrap() != proxy {
         *PROXY.write().unwrap() = proxy;
     }
@@ -429,12 +429,12 @@ pub fn set_proxy(proxy: mdm_engine::Proxy) {
 /// The site rules that set a proxy (#1960, Options → Connection → Site rules): a helper's run for
 /// a page they name goes through the rule's proxy (or straight to the site) instead of
 /// [`PROXY`], as that page's downloads do.
-static SITE_PROXIES: std::sync::RwLock<Vec<mdm_ipc::siterules::SiteRule>> =
+static SITE_PROXIES: std::sync::RwLock<Vec<vdm_ipc::siterules::SiteRule>> =
     std::sync::RwLock::new(Vec::new());
 
 /// Keep the helpers on the site rules' proxies (cheap when they didn't change). The command
 /// line gives none when its own `--proxy` was given: that one for everything then.
-pub fn set_site_rules(rules: &[mdm_ipc::siterules::SiteRule]) {
+pub fn set_site_rules(rules: &[vdm_ipc::siterules::SiteRule]) {
     let wanted: Vec<_> = rules
         .iter()
         .filter(|r| r.proxy.is_some())
@@ -447,11 +447,11 @@ pub fn set_site_rules(rules: &[mdm_ipc::siterules::SiteRule]) {
 
 /// A site rule's proxy for the engine (#1960): straight to the server, or through its proxy for
 /// every scheme (a download's own proxy is given the same way), with its login.
-pub fn rule_proxy(proxy: &mdm_ipc::siterules::SiteProxy) -> mdm_engine::Proxy {
-    use mdm_ipc::siterules::SiteProxy;
+pub fn rule_proxy(proxy: &vdm_ipc::siterules::SiteProxy) -> vdm_engine::Proxy {
+    use vdm_ipc::siterules::SiteProxy;
     match proxy {
-        SiteProxy::Direct => mdm_engine::Proxy::None,
-        SiteProxy::Through { url, login } => mdm_engine::Proxy::Manual {
+        SiteProxy::Direct => vdm_engine::Proxy::None,
+        SiteProxy::Through { url, login } => vdm_engine::Proxy::Manual {
             url: url.clone(),
             login: login.clone(),
             http: true,
@@ -462,9 +462,9 @@ pub fn rule_proxy(proxy: &mdm_ipc::siterules::SiteProxy) -> mdm_engine::Proxy {
 
 /// The proxy the site rules give `url` (the first that names it and sets one), as the helpers
 /// have them ([`set_site_rules`]); None: Options'.
-pub fn site_proxy(url: &url::Url) -> Option<mdm_engine::Proxy> {
+pub fn site_proxy(url: &url::Url) -> Option<vdm_engine::Proxy> {
     let rules = SITE_PROXIES.read().unwrap();
-    mdm_ipc::siterules::for_url(&rules, &[], url)
+    vdm_ipc::siterules::for_url(&rules, &[], url)
         .proxy
         .as_ref()
         .map(rule_proxy)
@@ -491,12 +491,12 @@ enum ProxyGiven {
 /// so the helper does what it did before. `Direct` ("No proxy/socks" chosen on purpose, #1616):
 /// direct, around the system's proxy too. A script that gives no usable answer leaves it to the
 /// system's settings, as for a download.
-fn proxy_given(proxy: &mdm_engine::Proxy, url: Option<&url::Url>) -> ProxyGiven {
-    use mdm_engine::{Proxy, pac};
+fn proxy_given(proxy: &vdm_engine::Proxy, url: Option<&url::Url>) -> ProxyGiven {
+    use vdm_engine::{Proxy, pac};
     let system = |url: Option<&url::Url>| {
         // A helper's run with no address known yet (a page's looked-up info) asks for any.
         let any = url::Url::parse("https://example.com/").expect("a valid address");
-        mdm_engine::net::system_proxy(url.unwrap_or(&any))
+        vdm_engine::net::system_proxy(url.unwrap_or(&any))
     };
     let plain = |p: Option<String>| p.map_or(ProxyGiven::Nothing, ProxyGiven::Argument);
     match proxy {
@@ -547,8 +547,8 @@ fn proxy_given(proxy: &mdm_engine::Proxy, url: Option<&url::Url>) -> ProxyGiven 
 
 /// The scheme (`http`, `https`) of `url` that Options' manual proxy, set with an address, isn't
 /// ticked for: a helper's run for it goes straight to the site.
-fn manual_skips(proxy: &mdm_engine::Proxy, url: Option<&url::Url>) -> Option<&'static str> {
-    let mdm_engine::Proxy::Manual {
+fn manual_skips(proxy: &vdm_engine::Proxy, url: Option<&url::Url>) -> Option<&'static str> {
+    let vdm_engine::Proxy::Manual {
         url: address,
         http,
         https,
@@ -568,15 +568,15 @@ fn through_proxy(cmd: &mut Command, helper: Helper, url: Option<&str>) -> Vec<St
     let page = url.and_then(|u| url::Url::parse(u).ok());
     if let Some(proxy) = page.as_ref().and_then(site_proxy) {
         let given = match proxy {
-            mdm_engine::Proxy::None => ProxyGiven::Direct,
+            vdm_engine::Proxy::None => ProxyGiven::Direct,
             _ => proxy_given(&proxy, page.as_ref()),
         };
         return give_proxy(cmd, helper, given);
     }
     let proxy = PROXY.read().unwrap().clone();
-    // Said in MDM's log once for each setting (#1448: it went straight to YouTube unsaid).
+    // Said in VDM's log once for each setting (#1448: it went straight to YouTube unsaid).
     if let Some(scheme) = manual_skips(&proxy, page.as_ref()) {
-        static SAID: Mutex<Option<mdm_engine::Proxy>> = Mutex::new(None);
+        static SAID: Mutex<Option<vdm_engine::Proxy>> = Mutex::new(None);
         let mut said = SAID
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -673,9 +673,9 @@ fn through_adapter(
 ) -> Result<Vec<String>, ProcError> {
     match route() {
         // No adapter: Options -> Proxy / Socks (#363).
-        mdm_engine::Route::Any => Ok(through_proxy(cmd, helper, url)),
-        mdm_engine::Route::Down { label } => Err(mdm_engine::NetError::Down { label }.into()),
-        mdm_engine::Route::Bound(_) => {
+        vdm_engine::Route::Any => Ok(through_proxy(cmd, helper, url)),
+        vdm_engine::Route::Down { label } => Err(vdm_engine::NetError::Down { label }.into()),
+        vdm_engine::Route::Bound(_) => {
             let url = relay()?.url();
             for var in PROXY_VARS {
                 cmd.env(var, &url);
@@ -713,7 +713,7 @@ const FFMPEG_PROTOCOLS: &str = "file,crypto,data,http,https,tls,tcp,httpproxy";
 /// ones (no configuration file of the person's, never a question on the console), then `--` and
 /// the address. Its output is read as UTF-8, as yt-dlp's is (#79). With an adapter chosen it goes
 /// through the relay (#35, [`through_adapter`]). Only options `tool`'s version accepts
-/// (`gallery::Accepts`, #236: a distribution's may be older than MDM's own copy).
+/// (`gallery::Accepts`, #236: a distribution's may be older than VDM's own copy).
 pub fn gallery_dl(
     tool: &crate::Installed,
     ours: &[String],
@@ -759,7 +759,7 @@ pub struct FromBrowser {
     pub origin: Option<String>,
     pub user_agent: Option<String>,
     pub cookies: Option<String>,
-    pub jar: Vec<mdm_ipc::BrowserCookie>,
+    pub jar: Vec<vdm_ipc::BrowserCookie>,
 }
 
 /// A private cookie file in the Netscape format yt-dlp's `--cookies` reads, removed when
@@ -786,7 +786,7 @@ impl FromBrowser {
         if let Some(ua) = given(&self.user_agent) {
             args.extend(["--user-agent".to_owned(), safe(ua)?.to_owned()]);
         }
-        // yt-dlp sends it with the address and keeps it in each format's headers, which MDM's
+        // yt-dlp sends it with the address and keeps it in each format's headers, which VDM's
         // engine sends with the stream's playlists and each of its pieces (#769).
         if let Some(origin) = given(&self.origin) {
             args.extend([
@@ -835,7 +835,7 @@ fn field(s: &str) -> bool {
 /// The browser's cookies (`cookies.getAll`'s), each for its own domain, path and flags: yt-dlp
 /// sends a cookie of `.youtube.com` to www.youtube.com when the page was music.youtube.com, and
 /// one of the page's host alone to that host only.
-fn jar_cookies(jar: &[mdm_ipc::BrowserCookie]) -> String {
+fn jar_cookies(jar: &[vdm_ipc::BrowserCookie]) -> String {
     let flag = |b: bool| if b { "TRUE" } else { "FALSE" };
     let mut text = String::from(NETSCAPE);
     for c in jar {
@@ -919,7 +919,7 @@ fn cookie_file(text: &str) -> std::io::Result<CookieFile> {
     use std::sync::atomic::{AtomicU64, Ordering};
     static N: AtomicU64 = AtomicU64::new(0);
     let path = crate::workdir::temp_dir().join(format!(
-        "mdm-cookies-{}-{}.txt",
+        "vdm-cookies-{}-{}.txt",
         std::process::id(),
         N.fetch_add(1, Ordering::Relaxed)
     ));
@@ -940,13 +940,13 @@ fn cookie_file(text: &str) -> std::io::Result<CookieFile> {
 const UTF8: [&str; 2] = ["--encoding", "utf-8"];
 
 /// yt-dlp's or gallery-dl's program, built as it will run: output in UTF-8 ([`UTF8`]), and in
-/// the helpers' folder with it as TEMP, TMP and TMPDIR ([`crate::workdir`]), never MDM's own
-/// working folder, which is whatever started MDM gave it: the install folder from the Start
+/// the helpers' folder with it as TEMP, TMP and TMPDIR ([`crate::workdir`]), never VDM's own
+/// working folder, which is whatever started VDM gave it: the install folder from the Start
 /// menu or the browser (#834: Chrome starts its host in the host's folder), and
 /// `C:\Windows\System32` when Windows starts it with the session (#1216). On Windows yt-dlp
 /// makes the small file it tries a format with (a YouTube video put online in the last two
 /// days, a stream marked as protected) in its working folder: its `get_output_path('temp')` is
-/// `.` there when MDM gives no `-P temp:`. [`spawn`] gives the same to any other program. On Android
+/// `.` there when VDM gives no `-P temp:`. [`spawn`] gives the same to any other program. On Android
 /// the program is run as [`program`] runs it (yt-dlp through the bundled Python).
 fn helper_command(exe: &Path) -> Command {
     let mut cmd = program(exe);
@@ -988,7 +988,7 @@ fn program_in(dirs: &[PathBuf], name: &str) -> Option<PathBuf> {
 }
 
 /// `file` in one of `dirs`, the absolute ones only: a relative PATH entry (`.`, `bin`) is a
-/// folder under wherever MDM was started, so a program found there is one anybody who could
+/// folder under wherever VDM was started, so a program found there is one anybody who could
 /// put a file in that folder chose.
 fn file_in(dirs: &[PathBuf], file: &str) -> Option<PathBuf> {
     dirs.iter()
@@ -1036,7 +1036,7 @@ fn nvm_nodes(home: &Path) -> Vec<PathBuf> {
 /// yt-dlp's order of priority (its README: deno, node, quickjs, bun), each kind where it is
 /// looked for in turn: Deno on the PATH (`dirs`), where its own installer puts it
 /// (`~/.deno/bin`: no PATH of a program started from the desktop has it), or in `more` (folders a
-/// runtime installed after MDM started is in, [`runtime_dirs`], which on Windows also carries
+/// runtime installed after VDM started is in, [`runtime_dirs`], which on Windows also carries
 /// `~/.deno/bin` and `~/.bun/bin`); Node.js on the PATH, under nvm (newest first), or in `more`;
 /// QuickJS (`qjs`, the executable must be named so); Bun, which yt-dlp deprecated, last.
 /// Whether each is a version yt-dlp can use is `jsruntime`'s to ask.
@@ -1071,8 +1071,8 @@ fn js_runtimes_in(
 }
 
 /// Where installers put a JavaScript runtime (#852): winget's links (Deno, Node.js) and Node.js's
-/// own installer. They add these to the PATH of programs started after them, not to MDM's own,
-/// so a runtime installed while MDM runs is found here when the video is looked up again.
+/// own installer. They add these to the PATH of programs started after them, not to VDM's own,
+/// so a runtime installed while VDM runs is found here when the video is looked up again.
 /// None elsewhere: a package manager's folder is on the PATH already ([`usable_dirs`]).
 fn runtime_dirs() -> Vec<PathBuf> {
     #[cfg(windows)]
@@ -1090,14 +1090,14 @@ fn runtime_dirs() -> Vec<PathBuf> {
 /// The folders of `path` (a PATH value) a helper can walk, in their order (#508): yt-dlp looks
 /// through the PATH folders, and one Windows refused to open ("[WinError 448] The path cannot be
 /// traversed because it contains an untrusted mount point": a junction Redirection Guard
-/// doesn't trust) ended the look-up. A folder MDM can't open (gone, refused, not a folder) is
+/// doesn't trust) ended the look-up. A folder VDM can't open (gone, refused, not a folder) is
 /// left out; one reached through a junction or link is given as the folder it leads to, so the
 /// helper crosses no mount point on its way, even when Windows holds the helper to stricter
-/// rules than MDM. Every other folder stays as it was written.
+/// rules than VDM. Every other folder stays as it was written.
 ///
 /// On Linux and macOS the package managers' folders follow, when the PATH lacks them (#659): a
 /// helper found there ([`crate::system`]) looks there for its own tools too (yt-dlp for Deno
-/// and ffmpeg), even when MDM was opened from Finder, whose PATH has no Homebrew.
+/// and ffmpeg), even when VDM was opened from Finder, whose PATH has no Homebrew.
 fn usable_dirs(path: &std::ffi::OsStr) -> Vec<PathBuf> {
     #[allow(unused_mut)]
     let mut dirs: Vec<PathBuf> = std::env::split_paths(path)
@@ -1158,7 +1158,7 @@ fn child_path(path: &std::ffi::OsStr) -> Option<std::ffi::OsString> {
     std::env::join_paths(usable_dirs(path)).ok()
 }
 
-/// Give `cmd` the PATH of [`child_path`]: of the one it was given, else of MDM's own. Every
+/// Give `cmd` the PATH of [`child_path`]: of the one it was given, else of VDM's own. Every
 /// helper starts here ([`spawn`]), and ffmpeg, started by yt-dlp, inherits it.
 fn with_usable_path(cmd: &mut Command) {
     let is_path = |k: &std::ffi::OsStr| {
@@ -1181,7 +1181,7 @@ fn with_usable_path(cmd: &mut Command) {
     }
 }
 
-/// The folders of MDM's PATH a helper gets ([`usable_dirs`]: a node.exe behind a junction is
+/// The folders of VDM's PATH a helper gets ([`usable_dirs`]: a node.exe behind a junction is
 /// named by its real folder).
 fn path_dirs() -> Vec<PathBuf> {
     std::env::var_os("PATH")
@@ -1196,9 +1196,9 @@ fn home_dir() -> Option<PathBuf> {
         .map(PathBuf::from)
 }
 
-/// The JavaScript runtimes on this computer for the yt-dlp at `ytdlp`, MDM's own aside
-/// ([`js_runtimes_in`]): in the PATH folders a helper gets ([`path_dirs`]), and beside MDM's own
-/// yt-dlp (per the EJS guide, a runtime beside `yt-dlp.exe` counts too; only MDM's, never a
+/// The JavaScript runtimes on this computer for the yt-dlp at `ytdlp`, VDM's own aside
+/// ([`js_runtimes_in`]): in the PATH folders a helper gets ([`path_dirs`]), and beside VDM's own
+/// yt-dlp (per the EJS guide, a runtime beside `yt-dlp.exe` counts too; only VDM's, never a
 /// folder a chosen program sits in, where a node.exe nobody meant could land and be run).
 /// Looked for afresh, so one installed meanwhile counts at the next look-up (#852).
 pub fn system_js_runtimes(ytdlp: Option<&Path>) -> Vec<(crate::jsruntime::Kind, PathBuf)> {
@@ -1213,7 +1213,7 @@ pub fn system_js_runtimes(ytdlp: Option<&Path>) -> Vec<(crate::jsruntime::Kind, 
 }
 
 /// The arguments that tell the yt-dlp at `exe` of its JavaScript runtime (`jsruntime::current`:
-/// the person's choice, the computer's own, MDM's own), when there is one. Read at each run, so
+/// the person's choice, the computer's own, VDM's own), when there is one. Read at each run, so
 /// the one Helpers just installed or chose is used from the next look-up on.
 fn js_runtime_found(exe: &Path) -> Option<Vec<std::ffi::OsString>> {
     // Android: the APK's QuickJS (android.rs).
@@ -1247,7 +1247,7 @@ fn knows_js_runtimes(version: &str) -> bool {
     !dated || !crate::newer(JS_RUNTIMES_SINCE, version)
 }
 
-/// Whether the yt-dlp at `exe` has `--js-runtimes`: MDM's own and a chosen one by the version
+/// Whether the yt-dlp at `exe` has `--js-runtimes`: VDM's own and a chosen one by the version
 /// they were installed or chosen with; the system's is asked (`--version`), once a session.
 /// Not known (it didn't answer): taken to have it, as before.
 fn takes_js_runtimes(exe: &Path) -> bool {
@@ -1295,7 +1295,7 @@ pub fn program(exe: &Path) -> Command {
 }
 
 /// `--js-runtimes` for this computer's runtime, when yt-dlp must be told of it and knows how to
-/// hear it ([`takes_js_runtimes`]). Said in MDM's log each time it changes.
+/// hear it ([`takes_js_runtimes`]). Said in VDM's log each time it changes.
 fn js_runtime_args(exe: &Path) -> Vec<std::ffi::OsString> {
     let args = js_runtime_found(exe).unwrap_or_default();
     if args.is_empty() || !takes_js_runtimes(exe) {
@@ -1321,8 +1321,8 @@ pub fn set_user_config(on: bool) {
     USER_CONFIG.store(on, Ordering::Relaxed);
 }
 
-/// With the person's own config file read (yt-dlp reads it before every argument), what MDM
-/// can't leave to it, placed before MDM's own arguments so those still win: yt-dlp's own
+/// With the person's own config file read (yt-dlp reads it before every argument), what VDM
+/// can't leave to it, placed before VDM's own arguments so those still win: yt-dlp's own
 /// downloader (an external one, aria2c, prints no progress lines, and one named for HLS skips
 /// the fix-up of what the engine joined; live HLS still goes to ffmpeg, live DASH is left out
 /// as `native` would keep it from ffmpeg), no download archive (it skips a look-up of a video
@@ -1408,7 +1408,7 @@ pub fn ytdlp_info(
 
 /// A job of its own for one helper and every process it starts (#61): on Windows `yt-dlp.exe`
 /// is a launcher whose child does the work, and ffmpeg runs under that child. Closing the job
-/// (`Spawned::kill`, or MDM ending in any way) ends them all; ending the launcher alone left the
+/// (`Spawned::kill`, or VDM ending in any way) ends them all; ending the launcher alone left the
 /// download running, holding its file and the bandwidth.
 #[cfg(windows)]
 fn new_job() -> Option<win32job::Job> {
@@ -1417,7 +1417,7 @@ fn new_job() -> Option<win32job::Job> {
     win32job::Job::create_with_limit_info(&info).ok()
 }
 
-/// The helpers that run (#1301), and whether MDM is ending ([`end_all`]): after that, no helper
+/// The helpers that run (#1301), and whether VDM is ending ([`end_all`]): after that, no helper
 /// starts.
 struct Running {
     ended: bool,
@@ -1433,10 +1433,10 @@ static RUNNING: Mutex<Running> = Mutex::new(Running {
     groups: Vec::new(),
 });
 
-/// MDM ends (an Exit, the session's end, a command line's Ctrl+C or SIGTERM): every helper that
-/// runs ends with all it started, and none starts after. Windows' job objects end them with MDM
+/// VDM ends (an Exit, the session's end, a command line's Ctrl+C or SIGTERM): every helper that
+/// runs ends with all it started, and none starts after. Windows' job objects end them with VDM
 /// in any case; on Linux and macOS each helper's process group is killed here, as nothing ends it
-/// when MDM's process goes (#1301).
+/// when VDM's process goes (#1301).
 pub fn end_all() {
     let mut running = RUNNING.lock().unwrap_or_else(|e| e.into_inner());
     running.ended = true;
@@ -1458,7 +1458,7 @@ fn kill_group(group: u32) {
     if let Some(pid) = i32::try_from(group)
         .ok()
         .and_then(rustix::process::Pid::from_raw)
-        // Never "every process MDM may signal" (`kill(-1)`).
+        // Never "every process VDM may signal" (`kill(-1)`).
         .filter(|pid| *pid != rustix::process::Pid::INIT)
     {
         let _ = rustix::process::kill_process_group(pid, rustix::process::Signal::KILL);
@@ -1477,7 +1477,7 @@ pub struct Spawned {
     name: String,
     #[cfg(windows)]
     job: Option<win32job::Job>,
-    /// MDM's own helpers it runs (its program, the ffmpeg and Deno it is given), not switched to
+    /// VDM's own helpers it runs (its program, the ffmpeg and Deno it is given), not switched to
     /// a new version while it runs (#1544). Last: let go once it has ended.
     _hold: crate::autoupdate::Hold,
 }
@@ -1594,7 +1594,7 @@ fn with_cookie_trouble(message: String, warnings: &[String], tail: &VecDeque<Str
 
 /// Start `cmd` supervised: no window, in the job, stdout piped for the caller, stderr kept as a
 /// tail, with a PATH it can walk ([`with_usable_path`], #508), in a folder it can write that is
-/// also its TEMP ([`crate::workdir`], #834: never MDM's install folder).
+/// also its TEMP ([`crate::workdir`], #834: never VDM's install folder).
 pub fn spawn(mut cmd: Command, name: &str) -> Result<Spawned, ProcError> {
     with_usable_path(&mut cmd);
     crate::workdir::apply(&mut cmd, crate::workdir::folders());
@@ -1607,8 +1607,8 @@ pub fn spawn(mut cmd: Command, name: &str) -> Result<Spawned, ProcError> {
         const CREATE_NO_WINDOW: u32 = 0x0800_0000;
         cmd.creation_flags(CREATE_NO_WINDOW);
     }
-    // A process group of its own, which `kill` and MDM's end kill whole (#1301). Not MDM's: a
-    // Ctrl+C in MDM's terminal no longer reaches it, MDM ends it instead (`end_all`).
+    // A process group of its own, which `kill` and VDM's end kill whole (#1301). Not VDM's: a
+    // Ctrl+C in VDM's terminal no longer reaches it, VDM ends it instead (`end_all`).
     #[cfg(unix)]
     {
         use std::os::unix::process::CommandExt;
@@ -1622,7 +1622,7 @@ pub fn spawn(mut cmd: Command, name: &str) -> Result<Spawned, ProcError> {
     if running.ended {
         return Err(ProcError::Start(
             name.to_owned(),
-            std::io::Error::other("Mister Download Manager is closing"),
+            std::io::Error::other("Volt Download Manager is closing"),
         ));
     }
     let mut child = cmd
@@ -1800,7 +1800,7 @@ pub fn ended(slot: &Mutex<Option<Spawned>>) -> bool {
         .is_none_or(|s| !matches!(s.child.try_wait(), Ok(None)))
 }
 
-/// MDM's log, when a helper's output was still open [`AFTER_END`] after it ended (#1521).
+/// VDM's log, when a helper's output was still open [`AFTER_END`] after it ended (#1521).
 pub fn note_held_open(name: &str) {
     tracing::warn!(
         "{name} ended, but something it started kept its output open; its output was read for {} s more (#1521)",
@@ -1925,7 +1925,7 @@ mod tests {
         });
         assert_eq!(tried, 2);
         assert!(r.unwrap_err().to_string().contains("try 2"));
-        // Any other failure, or MDM's own limit on the whole run: not made again.
+        // Any other failure, or VDM's own limit on the whole run: not made again.
         for e in [
             failed("ERROR: [youtube] x: Video unavailable"),
             ProcError::Timeout("yt-dlp".into()),
@@ -1969,7 +1969,7 @@ mod tests {
         }
     }
 
-    /// A program is looked for in absolute folders only: `.` on the PATH would be wherever MDM
+    /// A program is looked for in absolute folders only: `.` on the PATH would be wherever VDM
     /// was started from.
     #[test]
     fn a_relative_folder_is_never_searched() {
@@ -2119,8 +2119,8 @@ mod tests {
         }
     }
 
-    fn cookie(name: &str, domain: &str, host_only: bool) -> mdm_ipc::BrowserCookie {
-        mdm_ipc::BrowserCookie {
+    fn cookie(name: &str, domain: &str, host_only: bool) -> vdm_ipc::BrowserCookie {
+        vdm_ipc::BrowserCookie {
             name: name.into(),
             value: format!("{name}-v"),
             domain: domain.into(),
@@ -2138,7 +2138,7 @@ mod tests {
         let b = FromBrowser {
             cookies: Some("SID=SID-v; pref=pref-v".into()),
             jar: vec![
-                mdm_ipc::BrowserCookie {
+                vdm_ipc::BrowserCookie {
                     secure: true,
                     expires: Some(1893456000.75),
                     path: "/".into(),
@@ -2146,18 +2146,18 @@ mod tests {
                 },
                 cookie("pref", "music.youtube.com", true),
                 // Without a leading dot, as Firefox may name a domain cookie.
-                mdm_ipc::BrowserCookie {
+                vdm_ipc::BrowserCookie {
                     path: "/account".into(),
                     ..cookie("acct", "youtube.com", false)
                 },
                 // A path that isn't one: the whole site.
-                mdm_ipc::BrowserCookie {
+                vdm_ipc::BrowserCookie {
                     path: "account".into(),
                     ..cookie("odd", "youtube.com", true)
                 },
                 // Never a field that would shift the others, an empty name or domain.
                 cookie("tab\tname", ".youtube.com", false),
-                mdm_ipc::BrowserCookie {
+                vdm_ipc::BrowserCookie {
                     value: "a\nb".into(),
                     ..cookie("line", ".youtube.com", false)
                 },
@@ -2200,7 +2200,7 @@ mod tests {
     /// schemes; "no proxy" and a script's DIRECT: nothing added, so yt-dlp's own default stays.
     #[test]
     fn a_helper_is_given_the_proxy_of_the_settings() {
-        use mdm_engine::Proxy;
+        use vdm_engine::Proxy;
         let manual = |login: Option<(&str, &str)>, http, https| Proxy::Manual {
             url: "http://127.0.0.1:10808".into(),
             login: login.map(|(u, p)| (u.to_owned(), p.to_owned())),
@@ -2228,7 +2228,7 @@ mod tests {
             ProxyGiven::Nothing,
             "https unticked: this https page isn't covered"
         );
-        // #1448: and that is said (MDM's log), for the scheme left out only.
+        // #1448: and that is said (VDM's log), for the scheme left out only.
         assert_eq!(
             manual_skips(&manual(None, true, false), Some(&youtube)),
             Some("https")
@@ -2278,7 +2278,7 @@ mod tests {
         let _proxy = GLOBAL_PROXY
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        use mdm_engine::Proxy;
+        use vdm_engine::Proxy;
         let url = "https://www.youtube.com/watch?v=x";
         let exe = std::path::Path::new("yt-dlp");
         set_proxy(Proxy::Manual {
@@ -2335,7 +2335,7 @@ mod tests {
         let _proxy = GLOBAL_PROXY
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        use mdm_engine::Proxy;
+        use vdm_engine::Proxy;
         let url = "https://www.youtube.com/watch?v=x";
         let exe = std::path::Path::new("yt-dlp");
         let tool = crate::Installed {
@@ -2359,7 +2359,7 @@ mod tests {
         struct NoneAgain;
         impl Drop for NoneAgain {
             fn drop(&mut self) {
-                set_proxy(mdm_engine::Proxy::None);
+                set_proxy(vdm_engine::Proxy::None);
             }
         }
         let _none_again = NoneAgain;
@@ -2423,8 +2423,8 @@ mod tests {
         let _proxy = GLOBAL_PROXY
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        use mdm_engine::Proxy;
-        use mdm_ipc::siterules::SiteRule;
+        use vdm_engine::Proxy;
+        use vdm_ipc::siterules::SiteRule;
         let exe = std::path::Path::new("yt-dlp");
         let options = "http://127.0.0.1:10808";
         set_proxy(Proxy::Manual {
@@ -2640,7 +2640,7 @@ mod tests {
         let found = js_runtimes_in(&dirs, &[], None);
         assert_eq!(found[0], (Kind::Node, exe(&path, "node")));
         // Deno from its own installer (`~/.deno/bin`), or one in a folder a runtime installed
-        // after MDM started is in (Windows: winget's links), before Node.js.
+        // after VDM started is in (Windows: winget's links), before Node.js.
         let more = root.path().join("winget-links");
         touch(&more, "node");
         assert_eq!(
@@ -2718,7 +2718,7 @@ mod tests {
             "../tests/fixtures/ytdlp-js-runtime/with-node.stderr"
         ));
         assert_eq!((none.len(), unsolved.len(), node.len()), (1, 3, 1));
-        // Its own words say it, whatever MDM found.
+        // Its own words say it, whatever VDM found.
         assert!(missing_js_runtime(&none, false));
         assert!(missing_js_runtime(&none, true));
         // A challenge left unsolved is a runtime's want only when this computer has none: with
@@ -2777,7 +2777,7 @@ mod tests {
         );
     }
 
-    /// #659: MDM opened from Finder has no Homebrew on its PATH, yet finds yt-dlp there; the
+    /// #659: VDM opened from Finder has no Homebrew on its PATH, yet finds yt-dlp there; the
     /// helper gets the package folders after its own, once each, so yt-dlp finds Deno and
     /// ffmpeg where Homebrew put them.
     #[cfg(unix)]
@@ -2804,7 +2804,7 @@ mod tests {
     /// #508 as it happened: Windows refuses a junction to a process held to Redirection Guard
     /// ("[WinError 448] ... untrusted mount point"). A stand-in for yt-dlp (PowerShell turning
     /// the guard on for itself, then opening each PATH folder) fails on a PATH through a
-    /// junction made here, and passes once started as MDM starts helpers: given the junction's
+    /// junction made here, and passes once started as VDM starts helpers: given the junction's
     /// real folder, in the same place.
     #[cfg(windows)]
     #[test]
@@ -3164,7 +3164,7 @@ foreach ($d in $env:PATH.Split(';')) {
     }
 
     /// #834: a helper (here a stand-in that prints where it runs and its temporary folders)
-    /// starts in the helpers' folder, not in MDM's own working folder, and has it as TEMP, TMP
+    /// starts in the helpers' folder, not in VDM's own working folder, and has it as TEMP, TMP
     /// and TMPDIR.
     #[test]
     fn a_helper_runs_in_the_helpers_folder() {
@@ -3200,7 +3200,7 @@ foreach ($d in $env:PATH.Split(';')) {
     }
 
     /// #1216: yt-dlp's and gallery-dl's commands are built to start in the helpers' folder, with
-    /// it as TEMP, TMP and TMPDIR, whatever folder MDM itself was started in
+    /// it as TEMP, TMP and TMPDIR, whatever folder VDM itself was started in
     /// (`C:\Windows\System32` when Windows starts it with the session): yt-dlp made the file
     /// it tries a format with there, and Windows refused it.
     #[test]
@@ -3230,7 +3230,7 @@ foreach ($d in $env:PATH.Split(';')) {
                 let value = cmd.get_envs().find(|(k, _)| *k == var).and_then(|(_, v)| v);
                 assert_eq!(value, Some(dir.as_os_str()), "{program} {var}");
             }
-            // And nothing it inherits is taken away: the rest of MDM's environment goes too.
+            // And nothing it inherits is taken away: the rest of VDM's environment goes too.
             assert!(cmd.get_envs().all(|(_, v)| v.is_some()), "{program}");
         }
     }
@@ -3337,7 +3337,7 @@ foreach ($d in $env:PATH.Split(';')) {
         assert_eq!(pieces, [&b"abcd"[..], b"efgh", b"\n"]);
     }
 
-    /// #1301: killing a helper (Stop, MDM's end) ends what it started too, as Windows' job
+    /// #1301: killing a helper (Stop, VDM's end) ends what it started too, as Windows' job
     /// downloads: a shell script starts a child that writes a line every second for a minute,
     /// holding the helper's stderr. Killed, the stderr closes long before the child's minute
     /// (its process group ended with the script), and the file stops growing.

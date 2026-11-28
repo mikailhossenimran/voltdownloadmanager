@@ -11,24 +11,24 @@
 | *Big Buck Bunny* (the film in the README's pictures of the download button over a video; not in the app) | Blender Foundation, <https://peach.blender.org> | Creative Commons Attribution 3.0 | `docs/images/video-button-*.png` |
 | Browser logos: Chrome, Chromium, Edge, Edge Legacy, Internet Explorer, Brave, Vivaldi, Opera, Opera GX, Firefox, Safari and Yandex from browser-logos 75.0.1; Zen, LibreWolf, Floorp, Waterfox, Thorium and Helium from each browser's own repository (before each browser's name: the browser extension's window, the first start's setup, Options → General's browser list, Test browser integration and Options → Sites Logins' cookies list), unchanged | browser-logos: Cătălin Mariș and contributors, <https://github.com/alrra/browser-logos>; the others: each browser's makers, the file and commit of each in `crates/app/assets/browsers/SOURCES.txt` | browser-logos' files MIT — `crates/app/assets/browsers/LICENSE-browser-logos.txt`; the others as `SOURCES.txt` lists (GPL-3.0, MPL-2.0, BSD-3-Clause, or none stated). **The logos are trademarks of their respective owners, used only to identify the browsers.** | `crates/app/assets/browsers/` |
 | Silk icon set 1.3 (Categories tree) | Mark James, <http://www.famfamfam.com/lab/icons/silk/> | Creative Commons Attribution 2.5 — `crates/app/assets/icons/silk/readme.txt` | `crates/app/assets/icons/silk/` |
-| Fluent UI System Icons 1.1.345, 49 of its icons (the Metro theme's toolbar, categories, file types and title-bar buttons), recoloured white to be tinted | Microsoft Corporation, <https://github.com/microsoft/fluentui-system-icons> (commit 9eb184e) | MIT — `crates/app/assets/themes/metro/icons/LICENSE` | `crates/app/assets/themes/metro/icons/` (its magnet, Torrents, torrent-file and Hide to the notification area icons are MDM's own) |
-| adwaita-icon-theme 51.0, 50 of its icons (the Adwaita theme's toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme's text colour when read | The GNOME Project, <https://gitlab.gnome.org/GNOME/adwaita-icon-theme> (commit 70ecd52) | LGPL-3.0 (of LGPL-3.0 or CC BY-SA 3.0 US) — `crates/app/assets/themes/adwaita/icons/LICENSE`, `COPYING` | `crates/app/assets/themes/adwaita/icons/` (its PDF, torrent-file and Hide to the notification area icons are MDM's own) |
-| breeze-icons 6.31, 51 of its icons (the Breeze theme's toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme's text colour when read | Uri Herrera and the KDE Visual Design Group, <https://invent.kde.org/frameworks/breeze-icons> (commit 60ca517) | LGPL-3.0-or-later — `crates/app/assets/themes/breeze/icons/LICENSE` | `crates/app/assets/themes/breeze/icons/` (its PDF and Hide to the notification area icons are MDM's own) |
+| Fluent UI System Icons 1.1.345, 49 of its icons (the Metro theme's toolbar, categories, file types and title-bar buttons), recoloured white to be tinted | Microsoft Corporation, <https://github.com/microsoft/fluentui-system-icons> (commit 9eb184e) | MIT — `crates/app/assets/themes/metro/icons/LICENSE` | `crates/app/assets/themes/metro/icons/` (its magnet, Torrents, torrent-file and Hide to the notification area icons are VDM's own) |
+| adwaita-icon-theme 51.0, 50 of its icons (the Adwaita theme's toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme's text colour when read | The GNOME Project, <https://gitlab.gnome.org/GNOME/adwaita-icon-theme> (commit 70ecd52) | LGPL-3.0 (of LGPL-3.0 or CC BY-SA 3.0 US) — `crates/app/assets/themes/adwaita/icons/LICENSE`, `COPYING` | `crates/app/assets/themes/adwaita/icons/` (its PDF, torrent-file and Hide to the notification area icons are VDM's own) |
+| breeze-icons 6.31, 51 of its icons (the Breeze theme's toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme's text colour when read | Uri Herrera and the KDE Visual Design Group, <https://invent.kde.org/frameworks/breeze-icons> (commit 60ca517) | LGPL-3.0-or-later — `crates/app/assets/themes/breeze/icons/LICENSE` | `crates/app/assets/themes/breeze/icons/` (its PDF and Hide to the notification area icons are VDM's own) |
 
-The app icon (`art/Mister Download Manager.png`) was made for Mister Download Manager by its
+The app icon (`art/Volt Download Manager.png`) was made for Volt Download Manager by its
 author, Ahmed Nefzaoui, with ChatGPT (OpenAI's image generation); every icon size is built from
 it by `tools/icon/build_icon.py`.
 
 The Luna, Aero and Aqua themes' icons (`crates/app/assets/themes/luna/icons/`, `aero/icons/`,
-`aqua/icons/`) were drawn for Mister Download Manager, as were the Metro, Adwaita and Breeze
-icons named MDM's own above; each set's `SOURCES.txt` lists them.
+`aqua/icons/`) were drawn for Volt Download Manager, as were the Metro, Adwaita and Breeze
+icons named VDM's own above; each set's `SOURCES.txt` lists them.
 
 The README's block icons (`docs/images/icons/`: arrow, globe, gift, magnet) were made for it
 with OpenAI's GPT-5 Image Mini by `tools/readme/icons.py`, given the app icon as the style to follow.
 
-## Archive extraction (mdm-extract)
+## Archive extraction (vdm-extract)
 
-The libraries Link grabber's archive extraction is built on (all compatible with MDM's GPL-3.0):
+The libraries Link grabber's archive extraction is built on (all compatible with VDM's GPL-3.0):
 
 | Library | Licence | For |
 |---|---|---|
@@ -39,28 +39,28 @@ The libraries Link grabber's archive extraction is built on (all compatible with
 7z and RAR archives are extracted by [7-Zip](https://www.7-zip.org/) (GNU LGPL, with the
 unRAR restriction for its RAR code), run as a separate program when the user has it installed.
 It is neither bundled nor linked: UnRAR's licence doesn't allow its code in a GPL program, and a
-built-in 7z decoder with all of 7z's methods made MDM about 1 MB larger. (The one 7z archive MDM
+built-in 7z decoder with all of 7z's methods made VDM about 1 MB larger. (The one 7z archive VDM
 reads itself is Mesa's software renderer's, below, with only the methods it uses.)
 
 ## Mesa's software renderer (Windows, downloaded on request)
 
-Where no graphics card draws MDM's windows on Windows, MDM offers to download Mesa's software
-OpenGL, llvmpipe (#476). It is **not** shipped with MDM: it is downloaded only when you press
+Where no graphics card draws VDM's windows on Windows, VDM offers to download Mesa's software
+OpenGL, llvmpipe (#476). It is **not** shipped with VDM: it is downloaded only when you press
 **Download**, from the Windows builds of [pal1000/mesa-dist-win](https://github.com/pal1000/mesa-dist-win)
-(MIT), checked against MDM's signed list, and kept in MDM's data folder (`tools\mesa`).
+(MIT), checked against VDM's signed list, and kept in VDM's data folder (`tools\mesa`).
 
 | Software | Author | Licence | For |
 |---|---|---|---|
-| [Mesa](https://mesa3d.org) (its `opengl32.dll` and `libgallium_wgl.dll`, with llvmpipe) | The Mesa 3D authors, <https://gitlab.freedesktop.org/mesa/mesa> | MIT, <https://docs.mesa3d.org/license.html> | drawing MDM's windows on the processor |
+| [Mesa](https://mesa3d.org) (its `opengl32.dll` and `libgallium_wgl.dll`, with llvmpipe) | The Mesa 3D authors, <https://gitlab.freedesktop.org/mesa/mesa> | MIT, <https://docs.mesa3d.org/license.html> | drawing VDM's windows on the processor |
 | [LLVM](https://llvm.org), built into Mesa's `libgallium_wgl.dll` (llvmpipe's code generator) | The LLVM project | Apache-2.0 WITH LLVM-exception | the same |
 | mesa-dist-win, the Windows build of the two above | pal1000 and contributors | MIT, <https://github.com/pal1000/mesa-dist-win/blob/master/LICENSE> | the same |
-| [sevenz-rust2](https://crates.io/crates/sevenz-rust2) 0.27, built into MDM | its authors, <https://github.com/hasenbanck/sevenz-rust2> (a fork of sevenz-rust) | Apache-2.0 | unpacking that build's `.7z` archive (its LZMA, LZMA2 and BCJ2 only) |
+| [sevenz-rust2](https://crates.io/crates/sevenz-rust2) 0.27, built into VDM | its authors, <https://github.com/hasenbanck/sevenz-rust2> (a fork of sevenz-rust) | Apache-2.0 | unpacking that build's `.7z` archive (its LZMA, LZMA2 and BCJ2 only) |
 
-## Torrents (mdm-torrent)
+## Torrents (vdm-torrent)
 
 Torrents run on [librqbit](https://github.com/ikatson/rqbit) by Igor Katson and its
-contributors (Apache-2.0), built from MDM's copy of it,
-[anefzaoui/rqbit](https://github.com/anefzaoui/rqbit), which adds MDM's own changes and these
+contributors (Apache-2.0), built from VDM's copy of it,
+[anefzaoui/rqbit](https://github.com/anefzaoui/rqbit), which adds VDM's own changes and these
 fixes taken from upstream ahead of its next release, each under Apache-2.0 by its author:
 
 | Author | Change (ikatson/rqbit pull request) |
@@ -79,4 +79,4 @@ System resources used at run time and **not** bundled: Windows fonts (Segoe UI, 
 Arial) and each system's own file-type icons (the Windows shell's, macOS Finder's, the Linux
 desktop's icon theme).
 
-MDM contains no artwork, text or code from Internet Download Manager (see the README).
+VDM contains no artwork, text or code from Internet Download Manager (see the README).

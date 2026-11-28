@@ -1,4 +1,4 @@
-/* The toolbar button's popup (#1496): MDM's own look, Windows 11's controls in light and dark,
+/* The toolbar button's popup (#1496): VDM's own look, Windows 11's controls in light and dark,
    one blue (#0078D4), read-only things flat grey. 400 px wide by default; it reflows from the
    360 px or so Firefox's overflow panel gives it up to the 800 px a browser allows (container
    queries on .shell), right to left, at any zoom. */

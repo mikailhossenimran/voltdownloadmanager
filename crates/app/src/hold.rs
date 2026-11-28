@@ -1,5 +1,5 @@
 //! Pop-ups that wait (#1773): while a full-screen game or app, a presentation or a full-screen
-//! video is on, or the screen is locked, the windows MDM would put forward by itself (Download
+//! video is on, or the screen is locked, the windows VDM would put forward by itself (Download
 //! complete, Downloads complete, a new version, the download limit's warning, an archive's
 //! test or password, the browser extension's offer, a link copied to the clipboard) wait, and
 //! show when the user is back, one after the other in the order they came. The downloads
@@ -8,7 +8,7 @@
 //!
 //! What answers the user's own action on this computer is never held: a link clicked in the
 //! browser opens its Download File Info (or Download video, Link grabber, Add torrent) at once,
-//! as does every window opened from MDM's menus. Nor is the Turn off countdown: it warns that
+//! as does every window opened from VDM's menus. Nor is the Turn off countdown: it warns that
 //! the computer is about to turn off, and its Cancel must stay within reach.
 //!
 //! Where the system can't tell (an unknown answer, a desktop without the state, macOS), nothing
@@ -261,7 +261,7 @@ pub fn system() -> Option<Busy> {
     #[cfg(target_os = "linux")]
     return crate::unix::pop_ups_wait();
     // macOS: no public call tells whether another program is full screen or presenting. It needs
-    // none for those: a full-screen app has a Space of its own, and MDM's windows (none of which
+    // none for those: a full-screen app has a Space of its own, and VDM's windows (none of which
     // joins every Space) open on the desktop's, never over it; the locked screen covers every
     // window. So they already wait there, and are where they were when the user goes back.
     #[cfg(not(any(windows, target_os = "linux")))]

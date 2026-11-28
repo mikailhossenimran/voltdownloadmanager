@@ -1,11 +1,11 @@
 //! Real-Debrid's REST API 1.0 and its OAuth v2 device flow, as documented at
-//! <https://api.real-debrid.com/> (read 2026-11-04). Only what MDM uses: the account, the
+//! <https://api.real-debrid.com/> (read 2026-11-04). Only what VDM uses: the account, the
 //! supported hosts, unrestricting a link, and signing in.
 //!
 //! - Every call carries `Authorization: Bearer <token>` (never `?auth_token=`, which ends up in
 //!   logs).
 //! - Errors are HTTP 4xx/5xx with `{"error": "...", "error_code": N}` (`fault`).
-//! - `remote` is always 0: MDM is a desktop program, and remote traffic is for servers.
+//! - `remote` is always 0: VDM is a desktop program, and remote traffic is for servers.
 
 use std::time::{Duration, Instant};
 
@@ -91,7 +91,7 @@ pub struct DeviceCode {
     pub verification_url: String,
 }
 
-/// `GET oauth/v2/device/credentials`: the user-bound credentials, once the user allowed MDM.
+/// `GET oauth/v2/device/credentials`: the user-bound credentials, once the user allowed VDM.
 #[derive(Clone, Debug, Deserialize)]
 pub(crate) struct DeviceCredentials {
     pub client_id: String,
@@ -132,9 +132,9 @@ fn after_bare_503(since: Duration, every: Duration, limit: Duration) -> Option<D
         .map(|left| left.min(every))
 }
 
-/// What an error answer means for MDM (the API documentation's list of codes).
+/// What an error answer means for VDM (the API documentation's list of codes).
 pub(crate) fn fault(status: u16, body: &[u8], retry_after: Option<u64>) -> Fault {
-    use mdm_engine::ServiceFault as F;
+    use vdm_engine::ServiceFault as F;
     let e: ErrorBody = serde_json::from_slice(body).unwrap_or(ErrorBody {
         error: String::new(),
         error_code: None,
@@ -193,7 +193,7 @@ pub(crate) async fn unrestrict(
     note: &(dyn Fn(String, Option<f32>) + Send + Sync),
     cancel: &CancellationToken,
 ) -> Result<Unrestricted, Fault> {
-    use mdm_engine::ServiceFault as F;
+    use vdm_engine::ServiceFault as F;
     let rd = &http.services.rd;
     let url = rd.rest.join("unrestrict/link").expect("relative");
     let form = [("link", link.as_str()), ("remote", "0")];
@@ -239,7 +239,7 @@ pub async fn device_code(http: &Http) -> Result<DeviceCode, Fault> {
 }
 
 /// Step 2, asked every `interval` seconds: the user-bound credentials once the user allowed
-/// MDM, None while waiting.
+/// VDM, None while waiting.
 pub(crate) async fn device_credentials(
     http: &Http,
     device_code: &str,
@@ -258,8 +258,8 @@ pub(crate) async fn device_credentials(
         // Not allowed yet: Real-Debrid answers with an error until then (its wording isn't
         // documented); a service that is down or asks to slow down is said as such.
         Err(Fault::Service(
-            mdm_engine::ServiceFault::ServiceDown | mdm_engine::ServiceFault::TooManyRequests(_),
-        )) => Err(Fault::Service(mdm_engine::ServiceFault::ServiceDown)),
+            vdm_engine::ServiceFault::ServiceDown | vdm_engine::ServiceFault::TooManyRequests(_),
+        )) => Err(Fault::Service(vdm_engine::ServiceFault::ServiceDown)),
         Err(Fault::Service(_)) => Ok(None),
         Err(e) => Err(e),
     }
@@ -320,7 +320,7 @@ pub(crate) async fn torrent_status(
     let info: crate::torrents::RdInfo = http.json(http.get(&url).bearer_auth(token), fault).await?;
     if info.status == "waiting_files_selection" {
         let files = crate::torrents::rd_selection(&info, chosen)
-            .map_err(|p| Fault::Service(mdm_engine::ServiceFault::ChosenFileMissing(p)))?;
+            .map_err(|p| Fault::Service(vdm_engine::ServiceFault::ChosenFileMissing(p)))?;
         let url = rest
             .join(&format!("torrents/selectFiles/{id}"))
             .expect("relative");
@@ -354,7 +354,7 @@ pub(crate) async fn torrent_delete(http: &Http, token: &str, id: &str) -> Result
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mdm_engine::ServiceFault as F;
+    use vdm_engine::ServiceFault as F;
 
     #[test]
     fn a_bare_503_is_asked_again_every_5_minutes_for_an_hour() {

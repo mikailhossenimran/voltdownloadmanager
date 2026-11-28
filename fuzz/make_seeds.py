@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SEEDS = ROOT / "fuzz" / "seeds"
 TOOLS = ROOT / "crates" / "tools" / "tests" / "fixtures"
 ENGINE = ROOT / "crates" / "engine" / "tests" / "data"
-SEP = b"\n--mdm-fuzz--\n"  # fuzz_targets/signature.rs
+SEP = b"\n--vdm-fuzz--\n"  # fuzz_targets/signature.rs
 
 
 def seed(target: str, name: str, data: bytes) -> None:
@@ -179,8 +179,8 @@ def torrents() -> None:
 
 def signatures() -> None:
     keys = TOOLS.parent.parent / "keys"
-    mdm = (TOOLS / "mdm-SHA256SUMS.txt").read_bytes()
-    seed("signature", "mdm", b"\x00" + (TOOLS / "mdm-SHA256SUMS.txt.sig").read_bytes() + SEP + mdm)
+    vdm = (TOOLS / "vdm-SHA256SUMS.txt").read_bytes()
+    seed("signature", "vdm", b"\x00" + (TOOLS / "vdm-SHA256SUMS.txt.sig").read_bytes() + SEP + vdm)
     seed(
         "signature",
         "ytdlp",
@@ -196,13 +196,13 @@ def signatures() -> None:
     )
     seed(
         "signature",
-        "mdm-key",
+        "vdm-key",
         b"\x03"
-        + (keys / "mdm-release.asc").read_bytes()
+        + (keys / "vdm-release.asc").read_bytes()
         + SEP
-        + (TOOLS / "mdm-SHA256SUMS.txt.sig").read_bytes()
+        + (TOOLS / "vdm-SHA256SUMS.txt.sig").read_bytes()
         + SEP
-        + mdm,
+        + vdm,
     )
 
 

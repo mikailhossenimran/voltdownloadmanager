@@ -2,7 +2,7 @@
 //! (`.ef2`), and downloads from either. IDM's import finds every web address in a file and shows
 //! them to check before they are added; so does ours (in Link grabber, grabber.rs). An `.ef2` file holds one block per
 //! download — `<`, the address, `referer: …` / `cookie: …` / `User-Agent: …` lines, `>` — so a
-//! list moves between IDM and MDM with its request context.
+//! list moves between IDM and VDM with its request context.
 
 use crate::model::Item;
 use std::path::{Path, PathBuf};
@@ -149,7 +149,7 @@ pub struct Imported {
     pub within: Vec<String>,
     /// The digest its site publishes for it (#1772: Hugging Face's SHA-256 of a large file,
     /// GitHub's of a release file): the finished file is checked against it.
-    pub checksum: Option<mdm_engine::verify::Hash>,
+    pub checksum: Option<vdm_engine::verify::Hash>,
     /// Comes unticked (#1772: a package's files, of which only those wanted are ticked).
     pub unticked: bool,
     /// A picture located on the browser's page (#1781: shown in it, not a link to it), sent by
@@ -224,7 +224,7 @@ fn ef2_blocks(text: &str) -> Vec<Imported> {
                         "referer" => d.referer = Some(v),
                         "cookie" => d.cookies = Some(v),
                         "user-agent" => d.user_agent = Some(v),
-                        "filename" => d.name = mdm_engine::naming::single_file_name(&v),
+                        "filename" => d.name = vdm_engine::naming::single_file_name(&v),
                         _ => {}
                     }
                 }
@@ -235,7 +235,7 @@ fn ef2_blocks(text: &str) -> Vec<Imported> {
 }
 
 fn downloadable(url: &str) -> bool {
-    url::Url::parse(url).is_ok_and(|u| mdm_engine::supported(&u))
+    url::Url::parse(url).is_ok_and(|u| vdm_engine::supported(&u))
 }
 
 /// Every download address in free text (a page saved as text, a list, a mail, a forum post):
@@ -306,7 +306,7 @@ impl Next {
 }
 
 /// Where the scheme before the "://" at `sep` starts: the letters right before it, or only
-/// their end when it is a scheme MDM downloads glued to a word (`Linkhttps://…`).
+/// their end when it is a scheme VDM downloads glued to a word (`Linkhttps://…`).
 fn scheme_start(lower: &str, sep: usize) -> usize {
     let start = lower[..sep]
         .char_indices()
@@ -361,20 +361,20 @@ fn trim_address(cand: &str, before: Option<char>) -> &str {
     }
 }
 
-/// An http(s) or ftp(s) address MDM downloads, as the address bar writes it; `&amp;` read as
+/// An http(s) or ftp(s) address VDM downloads, as the address bar writes it; `&amp;` read as
 /// `&` (an address copied out of a page's HTML).
 fn web_address(cand: &str) -> Option<String> {
     let cand = cand.replace("&amp;", "&");
     url::Url::parse(&cand)
         .ok()
-        .filter(|u| mdm_engine::supported(u) && u.host_str().is_some_and(|h| !h.is_empty()))
+        .filter(|u| vdm_engine::supported(u) && u.host_str().is_some_and(|h| !h.is_empty()))
         .map(String::from)
 }
 
 /// A magnet link to a torrent (one with its BitTorrent hash, `xt=urn:btih:` or `urn:btmh:`).
 fn magnet_link(cand: &str) -> Option<String> {
     let cand = cand.replace("&amp;", "&");
-    (mdm_torrent::Source::magnet(&cand).is_some() && magnet_hash(&cand).is_some()).then_some(cand)
+    (vdm_torrent::Source::magnet(&cand).is_some() && magnet_hash(&cand).is_some()).then_some(cand)
 }
 
 /// What [`unwrapped`] made of a link.
@@ -382,9 +382,9 @@ fn magnet_link(cand: &str) -> Option<String> {
 pub enum Wrapped {
     /// Not a `thunder://`, `flashget://` or `qqdl://` link: read as it is written.
     No,
-    /// One of them: the address inside, which MDM downloads.
+    /// One of them: the address inside, which VDM downloads.
     Address(String),
-    /// One of them without an address MDM downloads inside: nothing to download.
+    /// One of them without an address VDM downloads inside: nothing to download.
     Unsupported,
 }
 
@@ -403,11 +403,11 @@ const WRAPPED_BASE64: base64::engine::GeneralPurpose = base64::engine::GeneralPu
 /// `[FLASHGET]<address>[FLASHGET]` (and sometimes `&<something>` after the base64), QQ the
 /// address alone. The scheme is read in any case; a `/` after the base64 is left out.
 ///
-/// Only an address MDM downloads comes out (http, https, ftp, a magnet link to a torrent).
+/// Only an address VDM downloads comes out (http, https, ftp, a magnet link to a torrent).
 /// Base64 that can't be read, missing marks, bytes that are not UTF-8 (old links hold GBK
 /// text) and any other address inside are [`Wrapped::Unsupported`]. A wrapped link inside
 /// another is one of those too: a link is unwrapped once and never again, so no link can make
-/// MDM unwrap for ever.
+/// VDM unwrap for ever.
 pub fn unwrapped(link: &str) -> Wrapped {
     let link = link.trim();
     let Some((scheme, rest)) = link.split_once("://") else {
@@ -600,7 +600,7 @@ mod tests {
 
     const MAGNET: &str = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Show";
 
-    /// #1782: each wrapper round each kind of address MDM downloads gives that address, alone
+    /// #1782: each wrapper round each kind of address VDM downloads gives that address, alone
     /// and inside a sentence.
     #[test]
     fn a_wrapped_link_is_the_address_inside() {
@@ -680,10 +680,10 @@ mod tests {
         );
     }
 
-    /// #1782: a wrapper with nothing MDM downloads inside is not a download, and is not read
+    /// #1782: a wrapper with nothing VDM downloads inside is not a download, and is not read
     /// as some other address either.
     #[test]
-    fn a_wrapped_link_mdm_cannot_download_is_not_supported() {
+    fn a_wrapped_link_vdm_cannot_download_is_not_supported() {
         let address = "https://dl.example.org/pack/a.zip";
         let mut not: Vec<String> = Vec::new();
         // Another kind of address inside.
@@ -764,7 +764,7 @@ mod tests {
     }
 
     fn temp(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("mdm-transfer-{name}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("vdm-transfer-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
@@ -870,6 +870,6 @@ mod tests {
             text
         };
         assert_eq!(import(&list(1_000)).len(), 1_000);
-        mdm_labserver::growth::assert_linear(2_500, list, |text| import(&text));
+        vdm_labserver::growth::assert_linear(2_500, list, |text| import(&text));
     }
 }

@@ -8,7 +8,7 @@
 //!
 //! The zips are unpacked once per APK into `<data>/helpers` (libraries are loaded from there; only
 //! running a program from there is refused). yt-dlp itself is a Python zipapp, data rather than a
-//! program: MDM installs and updates it as on Linux, checked against yt-dlp's signature, and runs
+//! program: VDM installs and updates it as on Linux, checked against yt-dlp's signature, and runs
 //! it with the bundled Python ([`command`]). `<data>/helpers/bin` holds `ffmpeg`, `ffprobe` and
 //! `qjs`: links to the APK's programs under the names yt-dlp looks for.
 

@@ -1,5 +1,5 @@
 //! The preview pane (#1368): beside the download list, as Explorer's preview and details panes
-//! and Finder's preview are, the selected download's picture and what MDM knows of it. Its
+//! and Finder's preview are, the selected download's picture and what VDM knows of it. Its
 //! picture is the system's own thumbnail of the file, the one its file manager shows (Windows'
 //! shell, the freedesktop thumbnail cache on Linux, else a picture or a video's frame made here),
 //! or its type's large icon when there is none; then its name, type, size, status, where it was
@@ -874,7 +874,7 @@ pub fn picture_box(room: f32, picture: bool) -> Rect {
 /// A file's icon in the pane, when it has no picture (points).
 const ICON: f32 = 96.0;
 
-/// One download: its picture, its name and type, then what MDM knows of it.
+/// One download: its picture, its name and type, then what VDM knows of it.
 fn one(ui: &mut Ui, x0: f32, x1: f32, y0: f32, item: &Item) -> f32 {
     let p = ui.painter().clone();
     let ctx = ui.ctx().clone();
@@ -1115,7 +1115,7 @@ fn type_name(file_name: &str) -> String {
         .extension()
         .map(|e| e.to_string_lossy().to_ascii_lowercase())
         .unwrap_or_default();
-    // Keyed by the interface language too (MDM's own "{ext} File" is translated).
+    // Keyed by the interface language too (VDM's own "{ext} File" is translated).
     let key = (ext.clone(), crate::i18n::code());
     NAMES.with(|n| {
         n.borrow_mut()
@@ -1226,7 +1226,7 @@ mod tests {
     /// reach (a drive unplugged): looked at on the disk's thread, never the window's.
     #[test]
     fn the_disk_is_looked_at_beside_the_window() {
-        let dir = std::env::temp_dir().join(format!("mdm-preview-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("vdm-preview-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("photo.jpg");
         std::fs::write(&file, b"12345").unwrap();

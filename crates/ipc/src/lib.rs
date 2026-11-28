@@ -1,6 +1,6 @@
-//! Mister Download Manager's command channel (shared by the app, its command line and the browser host).
+//! Volt Download Manager's command channel (shared by the app, its command line and the browser host).
 //! Single-instance command channel. The running app listens on a localhost port and writes
-//! `{port, token}` to `%APPDATA%\misterdownloadmanager\ipc.json`; a second launch (IDM-style command line)
+//! `{port, token}` to `%APPDATA%\voltdownloadmanager\ipc.json`; a second launch (IDM-style command line)
 //! or the browser's native messaging host sends one JSON line per command, carrying the token.
 //! Only connections from 127.0.0.1 with the right token are accepted.
 
@@ -28,7 +28,7 @@ pub struct Command {
     pub dir: Option<String>,
     pub name: Option<String>,
     /// The checksum the finished file must have, as the command line takes it (`sha256:…`, a
-    /// bare hex value, …): `mdm_engine::verify::Hash` reads it.
+    /// bare hex value, …): `vdm_engine::verify::Hash` reads it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub checksum: Option<String>,
     /// `/a`: add to the main queue, don't start.
@@ -110,14 +110,14 @@ pub struct Command {
     /// The remote control: an uploaded .torrent file's bytes (never read from a request line).
     #[serde(skip)]
     pub torrent_file: Option<Vec<u8>>,
-    /// The remote control (#157, `misterdownloadmanager-cli pair`): show a new pairing code;
+    /// The remote control (#157, `voltdownloadmanager-cli pair`): show a new pairing code;
     /// answered with it, the page's addresses and a QR code to scan ([`api::PairAnswer`]).
     pub pair: bool,
     /// `/exit` (beyond IDM): the running app saves and quits (the installer, before an upgrade
     /// or an uninstall). Starts nothing when no app runs.
     pub exit: bool,
     /// `/startup` (beyond IDM): started with the session (Options → General → Launch on
-    /// startup, or the installer's "Start when Windows starts", #226): MDM starts in the
+    /// startup, or the installer's "Start when Windows starts", #226): VDM starts in the
     /// notification area, its window hidden. Changes nothing in a running app.
     pub startup: bool,
     /// `/fromhost` (beyond IDM, #1333): started by the browser native messaging host:
@@ -461,21 +461,21 @@ impl Handover {
 /// The data folder a headless run was given (`--data`, #157), before anything reads it.
 static DATA_DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
-/// Use `dir` as the data folder from now on (over `MDM_DATA_DIR`): `--headless --data <dir>`.
+/// Use `dir` as the data folder from now on (over `VDM_DATA_DIR`): `--headless --data <dir>`.
 pub fn set_data_dir(dir: PathBuf) {
     let _ = DATA_DIR.set(full(dir));
 }
 
 /// `dir` as a full path (#834): the helpers run in a folder of their own, and are given paths in
-/// the data folder (their programs, ffmpeg's place, the files MDM writes for them).
+/// the data folder (their programs, ffmpeg's place, the files VDM writes for them).
 fn full(dir: PathBuf) -> PathBuf {
     std::path::absolute(&dir).unwrap_or(dir)
 }
 
-/// The app's data folder, `%APPDATA%\misterdownloadmanager` (list, settings, channel, crash
+/// The app's data folder, `%APPDATA%\voltdownloadmanager` (list, settings, channel, crash
 /// log). The folder of the app's former codename, `idmnext`, is moved here once.
 ///
-/// `MDM_DATA_DIR` overrides it (a separate instance with its own list and channel: tests,
+/// `VDM_DATA_DIR` overrides it (a separate instance with its own list and channel: tests,
 /// screenshots). Portable mode: a writable `data` folder next to the program holds it all.
 ///
 /// Worked out once per run and kept (#565): the window asks for it on every tick (torrents'
@@ -487,14 +487,14 @@ pub fn data_dir() -> Option<PathBuf> {
     }
     static RESOLVED: std::sync::OnceLock<Option<PathBuf>> = std::sync::OnceLock::new();
     once(&RESOLVED, || {
-        if let Some(dir) = std::env::var_os("MDM_DATA_DIR") {
+        if let Some(dir) = std::env::var_os("VDM_DATA_DIR") {
             return Some(full(PathBuf::from(dir)));
         }
         if let Some(dir) = portable_dir() {
             return Some(dir);
         }
         let base = dirs::data_dir()?;
-        let dir = base.join("misterdownloadmanager");
+        let dir = base.join("voltdownloadmanager");
         let legacy = base.join("idmnext");
         if !dir.exists() && legacy.is_dir() {
             let _ = std::fs::rename(&legacy, &dir);
@@ -607,7 +607,7 @@ impl std::fmt::Display for SendError {
     }
 }
 
-/// Send `cmd` to a running Mister Download Manager, once (its own id: a [`Handover`] sent once).
+/// Send `cmd` to a running Volt Download Manager, once (its own id: a [`Handover`] sent once).
 pub fn send(cmd: &Command) -> Result<(), SendError> {
     Handover::new(cmd.clone()).send()
 }
@@ -682,7 +682,7 @@ pub fn serve(tx: Sender<Incoming>, wake: impl Fn() + Send + Sync + 'static) -> s
         private_write(&path, &json)?;
     }
     std::thread::Builder::new()
-        .name("mdm-ipc".into())
+        .name("vdm-ipc".into())
         .spawn(move || accept_loop(listener, token, tx, wake))?;
     Ok(())
 }
@@ -752,7 +752,7 @@ fn accept_loop(
         let (token, wake, tx, slot) = (token.clone(), wake.clone(), tx.clone(), in_flight.clone());
         let delivered = delivered.clone();
         let spawned = std::thread::Builder::new()
-            .name("mdm-ipc-conn".into())
+            .name("vdm-ipc-conn".into())
             .spawn(move || {
                 handle(&conn, &token, &tx, &delivered, &*wake);
                 slot.fetch_sub(1, Ordering::SeqCst);
@@ -974,10 +974,10 @@ pub fn random_token() -> String {
 }
 
 /// The argument every startup entry passes (the Run key, the XDG autostart entry, the
-/// LaunchAgent, the installer's): MDM starts in the notification area ([`Command::startup`]).
+/// LaunchAgent, the installer's): VDM starts in the notification area ([`Command::startup`]).
 pub const STARTUP: &str = "/startup";
 
-/// The argument passed when the browser native messaging host starts MDM (#1333): MDM starts
+/// The argument passed when the browser native messaging host starts VDM (#1333): VDM starts
 /// in the notification area with its main window hidden, without marking an OS session login.
 pub const FROM_HOST: &str = "/fromhost";
 

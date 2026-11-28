@@ -11,7 +11,7 @@ day they were last read, this build's when it read them.
 
     python tools/website/tallies.py        # read them now and print what the site would show
 
-MDM_SITE_NO_FETCH=1 reads nothing: the last known values (offline, repeatable screenshots).
+VDM_SITE_NO_FETCH=1 reads nothing: the last known values (offline, repeatable screenshots).
 """
 from __future__ import annotations
 
@@ -29,11 +29,11 @@ STORES_FILE = CONTENT / "stores.json"
 RATINGS_FILE = CONTENT / "ratings.json"
 DOWNLOADS_FILE = CONTENT / "downloads.json"
 
-CWS_ID = "ejoleppdfgjdndddcjoehopknmlglojp"
-CWS_PAGE = f"https://chromewebstore.google.com/detail/mister-download-manager/{CWS_ID}?hl=en"
-AMO_API = "https://addons.mozilla.org/api/v5/addons/addon/mister-download-manager/"
-UA = "misterdownloadmanager-site-build"
-RELEASES_API = "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases?per_page=100&page="
+CWS_ID = "nohbbkcmjcipcgehinijiolbcpjopjnc"
+CWS_PAGE = f"https://chromewebstore.google.com/detail/volt-download-manager/{CWS_ID}?hl=en"
+AMO_API = "https://addons.mozilla.org/api/v5/addons/addon/volt-download-manager/"
+UA = "voltdownloadmanager-site-build"
+RELEASES_API = "https://api.github.com/repos/mikailhossenimran/voltdownloadmanager/releases?per_page=100&page="
 
 
 def _today() -> str:
@@ -68,7 +68,7 @@ def _numbers(d: dict) -> dict:
 
 
 def _fetch() -> bool:
-    return os.environ.get("MDM_SITE_NO_FETCH") != "1"
+    return os.environ.get("VDM_SITE_NO_FETCH") != "1"
 
 
 # ---- The stores ------------------------------------------------------------------------------------

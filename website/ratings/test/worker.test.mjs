@@ -13,7 +13,7 @@ import { ATTEMPTS_KEEP_S, MAX_POSTS, PATH, WINDOW_S, ipKey, voterId } from "../s
 import worker from "../src/worker.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const SITE = "https://misterdownloadmanager.com";
+const SITE = "https://vdm.mikaillab.com";
 const SALT = "test-salt-0123456789abcdef0123456789abcdef";
 
 // D1's binding over node:sqlite: prepare/bind/first/all/run, and batch in one transaction, each
@@ -92,12 +92,12 @@ beforeEach(() => {
     IP_SALT: SALT,
     TURNSTILE_SECRET: "test-secret",
     ALLOWED_ORIGINS: `${SITE},http://127.0.0.1:8765`,
-    TURNSTILE_HOSTNAMES: "misterdownloadmanager.com",
+    TURNSTILE_HOSTNAMES: "vdm.mikaillab.com",
   };
   verified = [];
   turnstileAnswer = (token) =>
     Response.json(token === "good"
-      ? { success: true, hostname: "misterdownloadmanager.com", action: "rate" }
+      ? { success: true, hostname: "vdm.mikaillab.com", action: "rate" }
       : { success: false, "error-codes": ["invalid-input-response"] });
   globalThis.fetch = async (url, init) => {
     assert.equal(String(url), "https://challenges.cloudflare.com/turnstile/v0/siteverify");
@@ -151,7 +151,7 @@ describe("reading the numbers", () => {
     assert.equal(ok.headers.get("Access-Control-Allow-Origin"), "http://127.0.0.1:8765");
     assert.match(ok.headers.get("Access-Control-Allow-Methods"), /POST/);
     assert.equal(ok.headers.get("Access-Control-Allow-Headers"), "Content-Type");
-    assert.equal((await call("OPTIONS", { origin: "https://misterdownloadmanager.com.evil.example" })).status, 403);
+    assert.equal((await call("OPTIONS", { origin: "https://vdm.mikaillab.com.evil.example" })).status, 403);
   });
 
   it("knows only its own path and methods", async () => {
@@ -289,7 +289,7 @@ describe("what a rating must be", () => {
   it("refuses a token for another site or action", async () => {
     turnstileAnswer = () => Response.json({ success: true, hostname: "evil.example", action: "rate" });
     assert.equal((await vote(4)).status, 403);
-    turnstileAnswer = () => Response.json({ success: true, hostname: "misterdownloadmanager.com", action: "login" });
+    turnstileAnswer = () => Response.json({ success: true, hostname: "vdm.mikaillab.com", action: "login" });
     assert.equal((await vote(4)).status, 403);
     env.TURNSTILE_HOSTNAMES = "";
     turnstileAnswer = () => Response.json({ success: true, hostname: "example.com", action: "" });

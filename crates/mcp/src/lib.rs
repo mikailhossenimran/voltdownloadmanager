@@ -1,37 +1,37 @@
-//! Mister Download Manager's MCP server (Model Context Protocol). An AI assistant (Claude, Cursor,
+//! Volt Download Manager's MCP server (Model Context Protocol). An AI assistant (Claude, Cursor,
 //! VS Code, …) starts it and, through it, lists the running app's downloads, adds new ones and
 //! pauses, resumes or removes them. A thin bridge to the app's automation API
 //! (docs/command-line.md): nothing here downloads by itself. Guide: docs/ai-assistants.md.
 
 use std::sync::Arc;
 
-use mdm_ipc::Command;
-use mdm_ipc::api::{API_OFF as API_OFF_CODE, ErrorAnswer, ListAnswer};
+use vdm_ipc::Command;
+use vdm_ipc::api::{API_OFF as API_OFF_CODE, ErrorAnswer, ListAnswer};
 use rmcp::handler::server::{router::tool::ToolRouter, wrapper::Parameters};
 use rmcp::{ServerHandler, tool, tool_handler, tool_router};
 use schemars::JsonSchema;
 use serde::Deserialize;
 
-/// How a tool reaches the app: [`mdm_ipc::request`] in the program, a stand-in in tests.
+/// How a tool reaches the app: [`vdm_ipc::request`] in the program, a stand-in in tests.
 pub type Ask = Arc<dyn Fn(&Command) -> Result<String, String> + Send + Sync>;
 
 /// Downloads listed when the assistant doesn't say how many.
 const DEFAULT_LIMIT: usize = 100;
 
-const NOT_RUNNING: &str = "Mister Download Manager isn't running. Ask the user to start it, then \
+const NOT_RUNNING: &str = "Volt Download Manager isn't running. Ask the user to start it, then \
                            try again.";
-const API_OFF: &str = "Mister Download Manager's automation API is off. Ask the user to turn it \
-                       on once with `misterdownloadmanager-cli api on` (it stays on), then try \
+const API_OFF: &str = "Volt Download Manager's automation API is off. Ask the user to turn it \
+                       on once with `voltdownloadmanager-cli api on` (it stays on), then try \
                        again.";
 
-const INSTRUCTIONS: &str = "Controls Mister Download Manager, the download manager running on \
+const INSTRUCTIONS: &str = "Controls Volt Download Manager, the download manager running on \
     this computer. list_downloads shows its downloads with their ids (and optional id, status, \
     category, queue, or search filtering); pause_downloads, resume_downloads and \
     remove_downloads act on those ids; add_download adds an address (http, https, ftp, ftps \
     or a magnet link); start_queue starts a download queue (the main queue by default, or \
     by name); stop_queue stops a download queue (the main queue by default, or by name). \
     Listing and acting on downloads, stopping a queue, and starting a named queue need \
-    the app's automation API, which the user turns on with `misterdownloadmanager-cli api on`. \
+    the app's automation API, which the user turns on with `voltdownloadmanager-cli api on`. \
     Sizes, free space and speeds are in bytes and bytes per second.";
 
 #[derive(Deserialize, JsonSchema, Default)]
@@ -145,7 +145,7 @@ impl Server {
 #[tool_router]
 impl Server {
     #[tool(
-        description = "Lists Mister Download Manager's downloads, newest first: id, file, url, \
+        description = "Lists Volt Download Manager's downloads, newest first: id, file, url, \
                        path, status (Queued, Downloading, Stopped, Complete or Error), category, \
                        size and downloaded (bytes; size null while unknown), speed (bytes per \
                        second), when it was added and, for a failed one, why (error); with the \
@@ -167,7 +167,7 @@ impl Server {
     }
 
     #[tool(
-        description = "Adds a download to Mister Download Manager and starts it (or only queues \
+        description = "Adds a download to Volt Download Manager and starts it (or only queues \
                        it, with later). If the list already has the address, the app asks the \
                        user what to do.",
         annotations(
@@ -180,7 +180,7 @@ impl Server {
         let url = args.url.trim().to_owned();
         if !addable(&url) {
             return Err(format!(
-                "{url:?} isn't an address Mister Download Manager downloads: it takes http, \
+                "{url:?} isn't an address Volt Download Manager downloads: it takes http, \
                  https, ftp and ftps addresses and magnet links."
             ));
         }
@@ -249,7 +249,7 @@ impl Server {
     }
 
     #[tool(
-        description = "Removes downloads from Mister Download Manager's list by id, keeping \
+        description = "Removes downloads from Volt Download Manager's list by id, keeping \
                        their files, or deleting them from the disk too with delete_files. A \
                        running download must be paused first. Answers {\"done\": [ids], \
                        \"skipped\": [{\"id\", \"why\"}]}.",
@@ -272,7 +272,7 @@ impl Server {
     }
 
     #[tool(
-        description = "Starts Mister Download Manager's download queue (starts the main queue \
+        description = "Starts Volt Download Manager's download queue (starts the main queue \
                        if omitted, or a queue by name).",
         annotations(
             read_only_hint = false,
@@ -304,7 +304,7 @@ impl Server {
     }
 
     #[tool(
-        description = "Stops Mister Download Manager's download queue (stops the main queue \
+        description = "Stops Volt Download Manager's download queue (stops the main queue \
                        if omitted, or a queue by name).",
         annotations(
             read_only_hint = false,
@@ -336,7 +336,7 @@ impl ServerHandler for Server {
                 .build(),
         )
         .with_server_info(rmcp::model::Implementation::new(
-            "misterdownloadmanager",
+            "voltdownloadmanager",
             env!("CARGO_PKG_VERSION"),
         ))
         .with_instructions(INSTRUCTIONS)
@@ -350,30 +350,30 @@ fn explain(answer: Result<String, String>) -> Result<String, String> {
     match answer.as_str() {
         "timeout" => {
             return Err(
-                "Mister Download Manager didn't answer in time (a dialog may be open \
+                "Volt Download Manager didn't answer in time (a dialog may be open \
                         in it); try again."
                     .into(),
             );
         }
         "denied" => {
             return Err(
-                "Mister Download Manager refused the request: its channel file \
+                "Volt Download Manager refused the request: its channel file \
                         (ipc.json) is from another start. Ask the user to restart the app."
                     .into(),
             );
         }
         "gone" => {
             return Err(
-                "Mister Download Manager is closing; try again once it has started.".into(),
+                "Volt Download Manager is closing; try again once it has started.".into(),
             );
         }
         // The channel itself, not an answer: more connections than it takes at once, or a
         // request over its line limit. Neither is a success.
         "busy" => {
-            return Err("Mister Download Manager is busy with other requests; try again.".into());
+            return Err("Volt Download Manager is busy with other requests; try again.".into());
         }
         "too-large" => {
-            return Err("Mister Download Manager didn't take the request: it is too large.".into());
+            return Err("Volt Download Manager didn't take the request: it is too large.".into());
         }
         _ => {}
     }
@@ -381,13 +381,13 @@ fn explain(answer: Result<String, String>) -> Result<String, String> {
         return Err(if e.code.as_deref() == Some(API_OFF_CODE) {
             API_OFF.into()
         } else {
-            format!("Mister Download Manager: {}", e.error)
+            format!("Volt Download Manager: {}", e.error)
         });
     }
     Ok(answer)
 }
 
-/// What the app adds (`mdm_engine::supported`, and magnet links for Add torrent).
+/// What the app adds (`vdm_engine::supported`, and magnet links for Add torrent).
 fn addable(url: &str) -> bool {
     if url
         .get(..7)
@@ -403,7 +403,7 @@ fn addable(url: &str) -> bool {
 fn filter_list(answer: &str, args: &ListArgs) -> Result<String, String> {
     let list: ListAnswer =
         serde_json::from_str(answer).map_err(|e| format!("unreadable answer: {e}"))?;
-    let filter = mdm_ipc::api::ListFilter {
+    let filter = vdm_ipc::api::ListFilter {
         id: args.id,
         status: args.status.as_deref(),
         search: args.search.as_deref(),

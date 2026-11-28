@@ -1,14 +1,14 @@
-//! misterdownloadmanager-cli's `--json`, end to end: a download's progress and result as JSON lines, and failures as
+//! voltdownloadmanager-cli's `--json`, end to end: a download's progress and result as JSON lines, and failures as
 //! `{"error"}` with a failing exit code.
 
 use std::process::Command;
 
-use mdm_labserver::{Config, Faults, LabServer};
+use vdm_labserver::{Config, Faults, LabServer};
 use serde_json::Value;
 
-/// The app's program, which runs misterdownloadmanager-cli's commands when its launcher
+/// The app's program, which runs voltdownloadmanager-cli's commands when its launcher
 /// (crates/cli) starts it with `--cli`.
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_voltdownloadmanager");
 
 fn lines(out: &[u8]) -> Vec<Value> {
     String::from_utf8_lossy(out)
@@ -32,10 +32,10 @@ async fn a_download_reports_progress_then_done() {
     let data = tempfile::tempdir().unwrap();
     let out = tokio::task::spawn_blocking(move || {
         Command::new(APP)
-            .arg(mdm_cli::FLAG)
+            .arg(vdm_cli::FLAG)
             .args(["--json", "get", &s.url("/gen/3M?seed=5"), "-o"])
             .arg(&dest)
-            .env("MDM_DATA_DIR", data.path())
+            .env("VDM_DATA_DIR", data.path())
             .output()
             .unwrap()
     })
@@ -60,9 +60,9 @@ fn failures_are_json_with_a_failing_exit_code() {
     // No app runs on this data folder.
     let dir = tempfile::tempdir().unwrap();
     let out = Command::new(APP)
-        .arg(mdm_cli::FLAG)
+        .arg(vdm_cli::FLAG)
         .args(["--json", "status"])
-        .env("MDM_DATA_DIR", dir.path())
+        .env("VDM_DATA_DIR", dir.path())
         .output()
         .unwrap();
     assert!(!out.status.success());
@@ -73,9 +73,9 @@ fn failures_are_json_with_a_failing_exit_code() {
     );
 
     let out = Command::new(APP)
-        .arg(mdm_cli::FLAG)
+        .arg(vdm_cli::FLAG)
         .args(["--json", "resume"])
-        .arg(dir.path().join("missing.mdm.json"))
+        .arg(dir.path().join("missing.vdm.json"))
         .output()
         .unwrap();
     assert!(!out.status.success());

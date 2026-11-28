@@ -1,4 +1,4 @@
-//! Resume state: `<file>.mdm.json` beside the part file (notes/ENGINE.md §3).
+//! Resume state: `<file>.vdm.json` beside the part file (notes/ENGINE.md §3).
 //!
 //! Request headers (cookies, authorization) are deliberately not stored: whoever resumes the
 //! download supplies them again, so no credentials sit in the download folder.
@@ -44,8 +44,8 @@ pub struct ResumeState {
     /// The first run got past a refusal by asking with `Options::agent_fallback` instead of the
     /// browser's User-Agent (#372): a resume asks the same way.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub asked_as_mdm: bool,
-    /// Only MDM's own name (`Options::own_agent`) got past the site's bot check (#1422): a
+    pub asked_as_vdm: bool,
+    /// Only VDM's own name (`Options::own_agent`) got past the site's bot check (#1422): a
     /// resume asks under it too.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub asked_as_own: bool,
@@ -77,7 +77,7 @@ impl ResumeState {
             segments: Vec::new(),
             content_type: None,
             checksum: None,
-            asked_as_mdm: false,
+            asked_as_vdm: false,
             asked_as_own: false,
             final_get: false,
             browser_like: false,
@@ -241,10 +241,10 @@ fn is_strong_date(last_modified: &str, date: Option<&str>) -> bool {
     date >= lm + std::time::Duration::from_secs(1)
 }
 
-/// `<dest>.mdm.json`.
+/// `<dest>.vdm.json`.
 pub fn state_path(dest: &Path) -> PathBuf {
     let mut s = dest.as_os_str().to_owned();
-    s.push(".mdm.json");
+    s.push(".vdm.json");
     PathBuf::from(s)
 }
 
@@ -390,7 +390,7 @@ mod tests {
     #[test]
     fn the_old_single_validator_is_migrated() {
         let dir = tempfile::tempdir().unwrap();
-        let p = dir.path().join("a.bin.mdm.json");
+        let p = dir.path().join("a.bin.vdm.json");
         let old = r#"{"version":1,"url":"http://x/a","final_url":"http://cdn/a","dest":"a.bin",
             "size":5,"validator":"\"e\"","segments":[]}"#;
         std::fs::write(&p, old).unwrap();
@@ -413,7 +413,7 @@ mod tests {
     #[test]
     fn a_segment_that_goes_backwards_holds_no_bytes() {
         let dir = tempfile::tempdir().unwrap();
-        let p = dir.path().join("a.bin.mdm.json");
+        let p = dir.path().join("a.bin.vdm.json");
         std::fs::write(
             &p,
             br#"{"version":1,"url":"http://x/a","final_url":"http://x/a","dest":"a.bin",

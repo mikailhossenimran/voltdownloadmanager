@@ -4,25 +4,25 @@
 # read. The programs are then copied to ~/lab/bin/<label>/ (default: the ref's name), so builds of
 # several branches can be compared.
 #
-# Each ref is built in its own worktree, ~/lab/wt/<label>, never by switching ~/mdm: several agents
+# Each ref is built in its own worktree, ~/lab/wt/<label>, never by switching ~/vdm: several agents
 # share the lab, and one switching the shared checkout under another's build broke it (11-27). The
-# worktrees share ~/mdm/target, and one build runs at a time (a lock held from the build to the
+# worktrees share ~/vdm/target, and one build runs at a time (a lock held from the build to the
 # copy, so another build can't replace the programs before they are copied).
 #
 #   bash build.sh [<branch, pr/<number> or commit>] [<label>]     # e.g. main, fix/foo, pr/167
 #
-# MDM_PROFILE picks the cargo profile: `vmtest` (default; setup.sh defines it in ~/.cargo/config.toml:
+# VDM_PROFILE picks the cargo profile: `vmtest` (default; setup.sh defines it in ~/.cargo/config.toml:
 # release without LTO, incremental, a few minutes per branch) for functional checks, `release`
 # (fat LTO, what ships) when a check measures speed or size. Six jobs leave two cores to the desktop.
 set -uo pipefail
 . "$HOME/.cargo/env"
-cd "$HOME/mdm" || exit 1
+cd "$HOME/vdm" || exit 1
 ref_name=${1:-HEAD}
 label=${2:-$(echo "$ref_name" | tr '/' '-')}
 mkdir -p "$HOME/lab/wt"
 exec 9>"$HOME/lab/.build.lock"
 flock 9
-export CARGO_TARGET_DIR="$HOME/mdm/target"
+export CARGO_TARGET_DIR="$HOME/vdm/target"
 if [ $# -gt 0 ]; then
   git fetch -q origin '+refs/heads/*:refs/remotes/origin/*' '+refs/pull/*/head:refs/remotes/origin/pr/*'
   ref=$(git rev-parse -q --verify "origin/$1^{commit}" || git rev-parse -q --verify "$1^{commit}") || {
@@ -37,19 +37,19 @@ if [ $# -gt 0 ]; then
   fi
   cd "$wt" || exit 1
 fi
-profile=${MDM_PROFILE:-vmtest}
+profile=${VDM_PROFILE:-vmtest}
 log="$HOME/lab/build-$label.log"
 {
   echo "== $(git log --oneline -1)"
   echo "== cargo build --profile $profile -j 6 (app, browser host, command line, lab server) -> ~/lab/bin/$label"
 } | tee "$log"
 start=$(date +%s)
-cargo build --profile "$profile" -j 6 -p mdm-app -p mdm-nmhost -p mdm-cli -p mdm-labserver 2>&1 | tee -a "$log"
+cargo build --profile "$profile" -j 6 -p vdm-app -p vdm-nmhost -p vdm-cli -p vdm-labserver 2>&1 | tee -a "$log"
 status=${PIPESTATUS[0]}
 if [ "$status" = 0 ]; then
   out=$CARGO_TARGET_DIR/$profile; [ "$profile" = dev ] && out=$CARGO_TARGET_DIR/debug
   mkdir -p "$HOME/lab/bin/$label"
-  cp "$out"/misterdownloadmanager{,-nmhost,-cli} "$out"/labserver "$HOME/lab/bin/$label/"
+  cp "$out"/voltdownloadmanager{,-nmhost,-cli} "$out"/labserver "$HOME/lab/bin/$label/"
 fi
 echo "== exit $status after $(( $(date +%s) - start )) s" | tee -a "$log"
 cp "$log" "$HOME/lab/build.log"

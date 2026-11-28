@@ -1,13 +1,13 @@
 //! The offer of Mesa's software renderer, llvmpipe (#476), on Windows: where no graphics card has
-//! a driver MDM can draw with, Windows' own software renderer (WARP) draws, and keeps the
-//! processor far busier than llvmpipe does for the same windows. MDM doesn't ship llvmpipe; this
+//! a driver VDM can draw with, Windows' own software renderer (WARP) draws, and keeps the
+//! processor far busier than llvmpipe does for the same windows. VDM doesn't ship llvmpipe; this
 //! window offers it, with its size, and downloads it only on Download (the owner's rule: nothing
 //! downloads without a click). It comes once at a start that draws with WARP, and from View →
-//! Draw with at any time; it is installed by `mdm_tools::mesa` (checked against MDM's signed
-//! list), and draws from MDM's next start (renderer.rs).
+//! Draw with at any time; it is installed by `vdm_tools::mesa` (checked against VDM's signed
+//! list), and draws from VDM's next start (renderer.rs).
 //!
 //! The start's offer first reads that signed list (two small files, for the download's size), and
-//! only while the automatic update check is on, as the update check reads MDM's releases; with it
+//! only while the automatic update check is on, as the update check reads VDM's releases; with it
 //! off, only View → Draw with offers it. Linux and macOS have their own software OpenGL: this
 //! module is Windows' only.
 
@@ -25,13 +25,13 @@ type Slot<T> = Arc<Mutex<Option<T>>>;
 /// The window's client width; its height follows its text.
 const W: f32 = 460.0;
 
-/// Windows' software renderer draws MDM now: Direct3D 12 on WARP.
+/// Windows' software renderer draws VDM now: Direct3D 12 on WARP.
 pub fn warp_draws() -> bool {
     crate::renderer::active() == Some(crate::renderer::Api::Direct3D) && crate::renderer::software()
 }
 
 /// Is the start's offer worth making: WARP draws, llvmpipe isn't downloaded, the offer wasn't
-/// made before, and the automatic update check may read MDM's releases.
+/// made before, and the automatic update check may read VDM's releases.
 pub fn worth_offering(settings: &crate::settings::Settings) -> bool {
     warp_draws()
         && crate::renderer::mesa_dll().is_none()
@@ -39,7 +39,7 @@ pub fn worth_offering(settings: &crate::settings::Settings) -> bool {
         && settings.update_check
 }
 
-/// What MDM's signed list offers for this computer: Mesa's version and the download's size.
+/// What VDM's signed list offers for this computer: Mesa's version and the download's size.
 #[derive(Clone, Debug)]
 pub struct Offered {
     version: String,
@@ -56,8 +56,8 @@ pub fn look_up(rt: &tokio::runtime::Handle, ctx: &egui::Context) -> Lookup {
     let (out, ctx) = (slot.clone(), ctx.clone());
     let net = crate::settings::own_net();
     rt.spawn(async move {
-        let got = match mdm_tools::tools_dir() {
-            Some(dir) => mdm_tools::mesa::offer(&dir, &net)
+        let got = match vdm_tools::tools_dir() {
+            Some(dir) => vdm_tools::mesa::offer(&dir, &net)
                 .await
                 .map(|b| Offered {
                     version: b.version.clone(),
@@ -67,7 +67,7 @@ pub fn look_up(rt: &tokio::runtime::Handle, ctx: &egui::Context) -> Lookup {
                     tracing::info!("Mesa's software renderer isn't offered: {e}");
                     crate::errors::tools(&e)
                 }),
-            None => Err(t("MDM has no data folder").to_owned()),
+            None => Err(t("VDM has no data folder").to_owned()),
         };
         if let Ok(mut s) = out.lock() {
             *s = Some(got);
@@ -83,7 +83,7 @@ enum State {
     Offered(Offered),
     Downloading {
         offered: Offered,
-        progress: Arc<mdm_tools::update::Progress>,
+        progress: Arc<vdm_tools::update::Progress>,
         slot: Slot<Result<(), String>>,
         task: tokio::task::JoinHandle<()>,
     },
@@ -98,7 +98,7 @@ pub struct Offer {
 }
 
 impl Drop for Offer {
-    /// Closed while downloading (Cancel, or MDM closing): the download stops; its part stays
+    /// Closed while downloading (Cancel, or VDM closing): the download stops; its part stays
     /// beside the install, and a later Download goes on from it.
     fn drop(&mut self) {
         if let State::Downloading { task, .. } = &self.state {
@@ -125,7 +125,7 @@ impl Offer {
     }
 
     fn download(&mut self, offered: Offered, ctx: &egui::Context) {
-        let progress = Arc::new(mdm_tools::update::Progress::default());
+        let progress = Arc::new(vdm_tools::update::Progress::default());
         let slot: Slot<Result<(), String>> = Arc::new(Mutex::new(None));
         let (out, counted, ctx2) = (slot.clone(), progress.clone(), ctx.clone());
         let net = crate::settings::own_net();
@@ -135,8 +135,8 @@ impl Offer {
             offered.size
         );
         let task = self.rt.spawn(async move {
-            let got = match mdm_tools::tools_dir() {
-                Some(dir) => mdm_tools::mesa::install(&dir, &net, Some(&*counted))
+            let got = match vdm_tools::tools_dir() {
+                Some(dir) => vdm_tools::mesa::install(&dir, &net, Some(&*counted))
                     .await
                     .map(|i| {
                         tracing::info!("Mesa {} installed: {}", i.version, i.exe.display());
@@ -145,7 +145,7 @@ impl Offer {
                         tracing::warn!("Mesa's software renderer wasn't installed: {e}");
                         crate::errors::tools(&e)
                     }),
-                None => Err(t("MDM has no data folder").to_owned()),
+                None => Err(t("VDM has no data folder").to_owned()),
             };
             if let Ok(mut s) = out.lock() {
                 *s = Some(got);
@@ -160,7 +160,7 @@ impl Offer {
         };
     }
 
-    /// `Done(true)`: installed (MDM draws with it from its next start); `Closed`: not now.
+    /// `Done(true)`: installed (VDM draws with it from its next start); `Closed`: not now.
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<bool> {
         // What came back from the background since the last frame.
         let next = match &self.state {
@@ -193,13 +193,13 @@ impl Offer {
         }
         let size = |b: u64| crate::i18n::ltr(&crate::model::size(b));
         let (text, busy) = match &self.state {
-            // i18n: the software renderer's window: while MDM reads its signed list of the software renderers it may download (Mesa's llvmpipe: it draws MDM's windows where there is no graphics card)
+            // i18n: the software renderer's window: while VDM reads its signed list of the software renderers it may download (Mesa's llvmpipe: it draws VDM's windows where there is no graphics card)
             State::Looking(_) => (t("Looking up Mesa's software renderer...").to_owned(), None),
             State::Offered(o) => (
                 fmt(
-                    // i18n: the software renderer's window, offered once at a start where Windows' own software renderer (WARP, keep the name) draws MDM because no graphics card has a driver for it; llvmpipe (keep the name) is Mesa's software renderer; {size} = its download's size (e.g. 66.3 MB)
+                    // i18n: the software renderer's window, offered once at a start where Windows' own software renderer (WARP, keep the name) draws VDM because no graphics card has a driver for it; llvmpipe (keep the name) is Mesa's software renderer; {size} = its download's size (e.g. 66.3 MB)
                     t(
-                        "No graphics card here has a driver MDM can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? MDM draws with it from its next start.",
+                        "No graphics card here has a driver VDM can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? VDM draws with it from its next start.",
                     ),
                     &[("size", &size(o.size))],
                 ),
@@ -224,7 +224,7 @@ impl Offer {
             }
             State::Done => (
                 // i18n: the software renderer's window, once Mesa's llvmpipe is downloaded and checked
-                t("Mesa's software renderer is installed. MDM draws with it from its next start.")
+                t("Mesa's software renderer is installed. VDM draws with it from its next start.")
                     .to_owned(),
                 None,
             ),
@@ -245,7 +245,7 @@ impl Offer {
         let out: Outcome<()> = question(
             ctx,
             id,
-            // i18n: the window's title: Mesa's software renderer, offered where no graphics card draws MDM's windows
+            // i18n: the window's title: Mesa's software renderer, offered where no graphics card draws VDM's windows
             "Software renderer",
             [W, 96.0 + bar + extra],
             false,

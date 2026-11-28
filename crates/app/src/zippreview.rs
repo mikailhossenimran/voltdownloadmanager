@@ -1,17 +1,17 @@
 //! Zip preview (#1775): the files inside a ZIP on its server, listed from the archive's table of
-//! contents (read with a few range requests, `mdm_engine::remotezip`), to tick those to
+//! contents (read with a few range requests, `vdm_engine::remotezip`), to tick those to
 //! download instead of the whole archive. Opened by Preview in Download File Info, for a `.zip`
 //! address whose server sends parts of files. Its columns: File Name (the path in the archive),
 //! Packed, Size, Modified. OK hands the ticked files back to Download File Info, whose Start
 //! adds them as one download: each fetched alone, checked against its CRC-32 and written under
 //! a folder named after the archive, keeping its path there.
 //!
-//! Only files MDM can take out on their own are listed: stored or Deflate, not encrypted, not a
+//! Only files VDM can take out on their own are listed: stored or Deflate, not encrypted, not a
 //! link, a name that stays in its folder; the others are counted under the list.
 
 use std::sync::{Arc, Mutex};
 
-use mdm_engine::remotezip::Listing;
+use vdm_engine::remotezip::Listing;
 
 use crate::dialogs::{self, Outcome};
 use crate::winui::{self, ButtonKind, LIGHT_BG};
@@ -83,7 +83,7 @@ impl ZipPreview {
             let (out, ctx) = (read.clone(), ctx.clone());
             let (headers, opts) = (request.headers.clone(), request.opts.clone());
             rt.spawn(async move {
-                let got = mdm_engine::remotezip::list(&url, &headers, &opts, size)
+                let got = vdm_engine::remotezip::list(&url, &headers, &opts, size)
                     .await
                     .map_err(|e| {
                         tracing::info!("zip preview: the table couldn't be read: {e}");
@@ -195,7 +195,7 @@ impl ZipPreview {
                         line(ui, body_bottom + 46.0 - o.y, "zip-preview-ticked", &picked);
                         if rows.refused + rows.left_out > 0 {
                             let note = crate::i18n::fmt(
-                                // i18n: Zip preview, under the list: {n} files of the ZIP aren't listed because MDM can't take them out on their own: encrypted ones, ones packed in a way MDM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
+                                // i18n: Zip preview, under the list: {n} files of the ZIP aren't listed because VDM can't take them out on their own: encrypted ones, ones packed in a way VDM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
                                 crate::i18n::t(
                                     "{n} more can't be taken out on their own (encrypted, packed another way, or links)",
                                 ),
@@ -261,7 +261,7 @@ impl ZipPreview {
     }
 }
 
-/// The rows of `l`'s files MDM can take out, `ticked` ticked; the heading says the archive's
+/// The rows of `l`'s files VDM can take out, `ticked` ticked; the heading says the archive's
 /// name, its files and their size.
 fn rows_of(l: &Listing, archive: &str, ticked: &[String]) -> Rows {
     let mut rows = Rows {

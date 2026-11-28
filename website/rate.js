@@ -1,4 +1,4 @@
-// Mister Download Manager — the site's own star ratings (build.py rate_sheet; the Worker that
+// Volt Download Manager — the site's own star ratings (build.py rate_sheet; the Worker that
 // keeps them is website/ratings/). The sheet shows this build's numbers; once it comes near, they
 // are read again, with the visitor's own rating. A visitor picks one to five stars: a click sends
 // at once, the keyboard moves along the stars (a radio group) and Enter or Space sends. Sending
@@ -16,13 +16,13 @@
   var sheet = document.querySelector("[data-rate]");
   if (!sheet || !window.fetch || !window.Promise) return;
   var root = document.documentElement;
-  var I18N = window.MDM_I18N || {};
+  var I18N = window.VDM_I18N || {};
   function t(s) { return I18N[s] || s; }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lang = root.getAttribute("lang") || "en";
   var api = sheet.getAttribute("data-api");
   var WORDS = [t("Poor"), t("Fair"), t("Good"), t("Very good"), t("Excellent")];
-  var KEY = "mdm-rating";
+  var KEY = "vdm-rating";
 
   var pick = sheet.querySelector("[data-rate-pick]");
   var stars = pick.querySelectorAll(".rate-star");
@@ -273,9 +273,9 @@
     if (turnstileLoad) return turnstileLoad;
     turnstileLoad = new Promise(function (resolve, reject) {
       if (window.turnstile) { resolve(window.turnstile); return; }
-      window.mdmTurnstileReady = function () { resolve(window.turnstile); };
+      window.vdmTurnstileReady = function () { resolve(window.turnstile); };
       var s = document.createElement("script");
-      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=mdmTurnstileReady";
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=vdmTurnstileReady";
       s.async = true;
       s.onerror = function () { turnstileLoad = null; reject({ status: "no-check" }); };
       document.head.appendChild(s);

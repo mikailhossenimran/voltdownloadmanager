@@ -2,19 +2,19 @@
 //! (`yt-dlp -U`): we fetch a release from its GitHub page, verify its `SHA2-256SUMS` against
 //! yt-dlp's OpenPGP signing key (pinned in `keys/yt-dlp.asc`), verify the program against that
 //! list, install it next to earlier versions (`tools/yt-dlp/<version>/`), switch to it
-//! atomically, never downgrade, and keep the previous version for rollback. MDM keeps its own
+//! atomically, never downgrade, and keep the previous version for rollback. VDM keeps its own
 //! copies up to date by itself (`autoupdate`, #1544).
 
 /// The helpers on Android: bundled in the APK, run through its Python (android.rs).
 #[cfg(target_os = "android")]
 pub mod android;
-// Keeping MDM's own helpers up to date (#1544).
+// Keeping VDM's own helpers up to date (#1544).
 pub mod autoupdate;
 pub mod bgutil;
 pub mod chosen;
 pub mod cover;
 pub mod declared;
-// The Deno earlier versions of MDM installed for YouTube (#1448, #1470), until its Node.js is in
+// The Deno earlier versions of VDM installed for YouTube (#1448, #1470), until its Node.js is in
 // place (#1570).
 pub mod deno;
 pub mod ffmpeg;
@@ -25,7 +25,7 @@ pub mod github;
 pub mod jsruntime;
 pub mod manifest;
 pub mod mesa;
-// Node.js, the JavaScript runtime MDM installs when the computer has none (#1570).
+// Node.js, the JavaScript runtime VDM installs when the computer has none (#1570).
 pub mod node;
 mod openpgp;
 pub mod pages;
@@ -39,7 +39,7 @@ pub mod resolve;
 pub mod servers;
 pub mod streams;
 // System helper discovery, on every system (#452): a copy found on the PATH (a package manager's,
-// Homebrew's, pip's or an installer's), used when MDM has none of its own.
+// Homebrew's, pip's or an installer's), used when VDM has none of its own.
 mod system;
 pub mod update;
 pub mod video;
@@ -53,10 +53,10 @@ use sha2::{Digest, Sha256};
 
 /// yt-dlp's release signing key, from its repository (`public.key`).
 const YTDLP_KEY: &str = include_str!("../keys/yt-dlp.asc");
-/// Mister Download Manager's release signing key (Ed25519, fingerprint
-/// 5826D399249DE856EA087D802E293C28E8A69D74): release.yml signs each release's SHA256SUMS.txt
-/// with it (the MDM_RELEASE_KEY secret), and MDM updates itself only from a list it signed.
-const MDM_KEY: &str = include_str!("../keys/mdm-release.asc");
+/// Volt Download Manager's release signing key (Ed25519, fingerprint
+/// 9BCF08519A966D0A2463CA44B955B5CB8D346786): release.yml signs each release's SHA256SUMS.txt
+/// with it (the VDM_RELEASE_KEY secret), and VDM updates itself only from a list it signed.
+const VDM_KEY: &str = include_str!("../keys/vdm-release.asc");
 /// Where releases come from: GitHub's API, else its pages (`github`, #1337).
 const RELEASES: &str = "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest";
 /// yt-dlp's repository on GitHub.
@@ -81,43 +81,43 @@ pub enum Error {
     /// A program chosen as yt-dlp or ffmpeg (`chosen`) didn't answer as one.
     #[error("this program isn't {0}")]
     NotTheProgram(&'static str),
-    /// A program chosen as a helper is a release MDM can't drive (#236: gallery-dl before 1.20).
+    /// A program chosen as a helper is a release VDM can't drive (#236: gallery-dl before 1.20).
     #[error("{name} {version} is too old: it needs {oldest} or newer")]
     TooOld {
         name: &'static str,
         version: String,
         oldest: &'static str,
     },
-    /// MDM's engine could not download it from `host` (#816: which server, and why).
+    /// VDM's engine could not download it from `host` (#816: which server, and why).
     #[error("{host}: {error}")]
     Download {
         host: String,
-        error: mdm_engine::Error,
+        error: vdm_engine::Error,
     },
     /// The chosen network adapter is down or can't reach the server (#35).
     #[error(transparent)]
-    Adapter(#[from] mdm_engine::NetError),
-    /// Another install of the same helper is under way (here or in another copy of MDM).
+    Adapter(#[from] vdm_engine::NetError),
+    /// Another install of the same helper is under way (here or in another copy of VDM).
     #[error("{0} is being installed or updated already")]
     Busy(String),
-    /// MDM's list of the ffmpeg builds it checked let none in (`ffmpeg`).
-    #[error("MDM's list of checked ffmpeg builds: {0}")]
+    /// VDM's list of the ffmpeg builds it checked let none in (`ffmpeg`).
+    #[error("VDM's list of checked ffmpeg builds: {0}")]
     FfmpegList(ffmpeg::ListError),
     /// The same list let no build of Mesa's software renderer in (`mesa`, #476).
-    #[error("MDM's list of checked software renderers: {0}")]
+    #[error("VDM's list of checked software renderers: {0}")]
     MesaList(ffmpeg::ListError),
 }
 
 impl Error {
     /// The server a network failure was with, and its kind (#816); None for any other error.
-    pub fn network(&self) -> Option<(String, mdm_engine::fault::Fault)> {
+    pub fn network(&self) -> Option<(String, vdm_engine::fault::Fault)> {
         match self {
             Error::Http(e) => {
                 let host = e.url()?.host_str()?.to_owned();
-                Some((host, mdm_engine::fault::of_http(e)))
+                Some((host, vdm_engine::fault::of_http(e)))
             }
             Error::Download { host, error } => {
-                Some((host.clone(), mdm_engine::fault::of_engine(error)?))
+                Some((host.clone(), vdm_engine::fault::of_engine(error)?))
             }
             // ffmpeg's list of checked builds, which couldn't be fetched: that server, and why.
             Error::FfmpegList(ffmpeg::ListError::Unavailable(e))
@@ -127,14 +127,14 @@ impl Error {
     }
 }
 
-/// A client for MDM's own requests to `url`'s server (a release list, its checksums): through
+/// A client for VDM's own requests to `url`'s server (a release list, its checksums): through
 /// `net`'s proxy (Options → Proxy / Socks), DNS and network adapter, as the engine's downloads
 /// go (#816: the release list went past the proxy the download itself took).
-pub(crate) fn client(net: &mdm_engine::Options, url: &str) -> Result<reqwest::Client, Error> {
+pub(crate) fn client(net: &vdm_engine::Options, url: &str) -> Result<reqwest::Client, Error> {
     let parsed = url::Url::parse(url).map_err(|e| Error::BadRelease(e.to_string()))?;
     let host = parsed.host_str().unwrap_or_default().to_owned();
-    mdm_engine::http_client(net, &parsed).map_err(|e| match e {
-        mdm_engine::Error::Adapter(a) => Error::Adapter(a),
+    vdm_engine::http_client(net, &parsed).map_err(|e| match e {
+        vdm_engine::Error::Adapter(a) => Error::Adapter(a),
         error => Error::Download { host, error },
     })
 }
@@ -159,7 +159,7 @@ impl Installed {
 
 /// `<data dir>/tools`.
 pub fn tools_dir() -> Option<PathBuf> {
-    mdm_ipc::data_dir().map(|d| d.join("tools"))
+    vdm_ipc::data_dir().map(|d| d.join("tools"))
 }
 
 /// yt-dlp's file name for this system and processor in its releases; None where it publishes
@@ -193,17 +193,17 @@ pub fn signed_by_ytdlp(sums: &[u8], sig: &[u8]) -> bool {
     signed_by(YTDLP_KEY, sums, sig)
 }
 
-/// Whether `sums` (a release's SHA256SUMS.txt) carries a valid signature `sig` by Mister
+/// Whether `sums` (a release's SHA256SUMS.txt) carries a valid signature `sig` by Volt
 /// Download Manager's release key.
-pub fn signed_by_mdm(sums: &[u8], sig: &[u8]) -> bool {
-    if signed_by(MDM_KEY, sums, sig) {
+pub fn signed_by_vdm(sums: &[u8], sig: &[u8]) -> bool {
+    if signed_by(VDM_KEY, sums, sig) {
         return true;
     }
     // Update now's end-to-end tests (feature `test-update`, never in a release): a fake
     // release on a lab server, signed with a test key of their own.
     #[cfg(feature = "test-update")]
     if let Some(key) =
-        std::env::var_os("MDM_TEST_UPDATE_KEY").and_then(|p| std::fs::read_to_string(p).ok())
+        std::env::var_os("VDM_TEST_UPDATE_KEY").and_then(|p| std::fs::read_to_string(p).ok())
     {
         return signed_by(&key, sums, sig);
     }
@@ -244,13 +244,13 @@ pub(crate) async fn signed_list(
     Ok(String::from_utf8_lossy(&sums).into_owned())
 }
 
-/// MDM's own name, sent when it fetches its helpers and its updates.
-pub const USER_AGENT: &str = concat!("MisterDownloadManager/", env!("CARGO_PKG_VERSION"));
+/// VDM's own name, sent when it fetches its helpers and its updates.
+pub const USER_AGENT: &str = concat!("VoltDownloadManager/", env!("CARGO_PKG_VERSION"));
 
-/// How MDM downloads its helpers and its updates: through its own engine (several connections,
-/// resumable), as MDM itself, through `proxy` (Options → Proxy / Socks).
-pub fn net(proxy: mdm_engine::Proxy) -> mdm_engine::Options {
-    mdm_engine::Options {
+/// How VDM downloads its helpers and its updates: through its own engine (several connections,
+/// resumable), as VDM itself, through `proxy` (Options → Proxy / Socks).
+pub fn net(proxy: vdm_engine::Proxy) -> vdm_engine::Options {
+    vdm_engine::Options {
         user_agent: USER_AGENT.to_owned(),
         automatic_agent: false,
         proxy,
@@ -258,7 +258,7 @@ pub fn net(proxy: mdm_engine::Proxy) -> mdm_engine::Options {
     }
 }
 
-/// Download `url` into `path` with MDM's own engine (`net`: its connections, the user's proxy),
+/// Download `url` into `path` with VDM's own engine (`net`: its connections, the user's proxy),
 /// counting into `progress`, and accept it only when its SHA-256 is `expected` (the engine checks
 /// it, and so do we, on the finished file). An earlier attempt cut off is resumed from where it
 /// stopped. A file that doesn't match is removed.
@@ -266,13 +266,13 @@ pub(crate) async fn fetch_verified(
     url: &str,
     path: &Path,
     expected: [u8; 32],
-    net: &mdm_engine::Options,
+    net: &vdm_engine::Options,
     progress: Option<&update::Progress>,
 ) -> Result<(), Error> {
-    use mdm_engine::verify::{Algo, Hash, Origin};
+    use vdm_engine::verify::{Algo, Hash, Origin};
     let url = url::Url::parse(url).map_err(|e| Error::BadRelease(e.to_string()))?;
     let host = url.host_str().unwrap_or_default().to_owned();
-    let opts = mdm_engine::Options {
+    let opts = vdm_engine::Options {
         // The release's signed checksum list's: a file that doesn't match fails.
         checksum: Some(Hash {
             algo: Algo::Sha256,
@@ -281,7 +281,7 @@ pub(crate) async fn fetch_verified(
         }),
         ..net.clone()
     };
-    let got = mdm_engine::fetch(url, path, opts, |done, total| {
+    let got = vdm_engine::fetch(url, path, opts, |done, total| {
         if let Some(p) = progress {
             use std::sync::atomic::Ordering::Relaxed;
             p.got.store(done, Relaxed);
@@ -289,15 +289,15 @@ pub(crate) async fn fetch_verified(
         }
     })
     .await;
-    let state = mdm_engine::state::state_path(path);
+    let state = vdm_engine::state::state_path(path);
     let forget = || {
         let _ = std::fs::remove_file(path);
-        let _ = std::fs::remove_file(mdm_engine::naming::part_path(path));
+        let _ = std::fs::remove_file(vdm_engine::naming::part_path(path));
         let _ = std::fs::remove_file(&state);
     };
     match got {
         Ok(_) if sha256_of(path)? == expected => Ok(()),
-        Ok(_) | Err(mdm_engine::Error::ChecksumMismatch(_)) => {
+        Ok(_) | Err(vdm_engine::Error::ChecksumMismatch(_)) => {
             forget();
             Err(Error::BadChecksum)
         }
@@ -331,7 +331,7 @@ pub fn sum_for(sums: &str, name: &str) -> Option<[u8; 32]> {
     })
 }
 
-/// The yt-dlp to use: the person's own (`chosen`), else MDM's install in `dir`
+/// The yt-dlp to use: the person's own (`chosen`), else VDM's install in `dir`
 /// (`dir/yt-dlp/current.json`), if any and still there; else the system's.
 pub fn installed(dir: &Path) -> Option<Installed> {
     let own = chosen::chosen(dir, chosen::Helper::YtDlp).or_else(|| own_ytdlp(dir));
@@ -362,13 +362,13 @@ pub fn refreshable(dir: &Path) -> bool {
 }
 
 /// Install the latest yt-dlp release into `dir` unless the installed one is as new, the program
-/// downloaded with MDM's engine (`net`), counted into `progress`. Returns what is installed
-/// afterwards. A system copy doesn't count as installed here: this is the way to get MDM's own
-/// instead (Helpers), and MDM's own then wins ([`installed`]). A version newer than the one in use
+/// downloaded with VDM's engine (`net`), counted into `progress`. Returns what is installed
+/// afterwards. A system copy doesn't count as installed here: this is the way to get VDM's own
+/// instead (Helpers), and VDM's own then wins ([`installed`]). A version newer than the one in use
 /// while a run uses it waits for that run to end (`autoupdate`).
 pub async fn install_latest(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &vdm_engine::Options,
     progress: Option<&update::Progress>,
 ) -> Result<Installed, Error> {
     // The person's own copy: theirs to update (#51).
@@ -384,7 +384,7 @@ pub async fn install_latest(
 /// the runs using yt-dlp end.
 pub(crate) async fn install_with(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &vdm_engine::Options,
     progress: Option<&update::Progress>,
     floor: Option<&str>,
 ) -> Result<autoupdate::Got, Error> {
@@ -413,7 +413,7 @@ pub(crate) struct Source<'a> {
 /// [`install_with`] from `source`.
 pub(crate) async fn install_from(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &vdm_engine::Options,
     progress: Option<&update::Progress>,
     floor: Option<&str>,
     source: &Source<'_>,
@@ -441,7 +441,7 @@ pub(crate) async fn install_from(
     if let Some(current) = own_ytdlp(dir)
         && !newer(&release.tag, &current.version)
         // The same release again only as the folder build, in place of the one-file one that
-        // earlier versions of MDM installed on Windows (#1053).
+        // earlier versions of VDM installed on Windows (#1053).
         && !(folder::BUILD && folder::one_file_build(&current.exe))
     {
         return Ok(none()); // never the same again, never older
@@ -625,16 +625,16 @@ mod tests {
     }
 
     #[test]
-    fn mdm_releases_are_checked_against_mdms_own_key() {
-        let sums = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt");
-        let sig = include_bytes!("../tests/fixtures/mdm-SHA256SUMS.txt.sig");
-        assert!(signed_by_mdm(sums, sig));
+    fn vdm_releases_are_checked_against_mdms_own_key() {
+        let sums = include_bytes!("../tests/fixtures/vdm-SHA256SUMS.txt");
+        let sig = include_bytes!("../tests/fixtures/vdm-SHA256SUMS.txt.sig");
+        assert!(signed_by_vdm(sums, sig));
         let mut forged = sums.to_vec();
         forged[0] = if forged[0] == b'0' { b'1' } else { b'0' };
-        assert!(!signed_by_mdm(&forged, sig));
+        assert!(!signed_by_vdm(&forged, sig));
         // Each key signs for itself only.
         assert!(!signed_by_ytdlp(sums, sig));
-        assert!(!signed_by_mdm(SUMS, SIG));
+        assert!(!signed_by_vdm(SUMS, SIG));
     }
 
     #[test]
@@ -656,7 +656,7 @@ mod tests {
         assert!(sum_for(&sums, "yt-dlp.ex").is_none());
     }
 
-    /// Each system and processor MDM is published for takes yt-dlp's own build for it, and the
+    /// Each system and processor VDM is published for takes yt-dlp's own build for it, and the
     /// release's signed list has a checksum for each (a real release's list).
     #[test]
     fn ytdlp_has_a_build_for_each_processor() {

@@ -1,5 +1,5 @@
 // A virtual display for the macOS runner's pictures: GitHub's runners have one 1024x768 screen
-// at one pixel a point, too small and too coarse for MDM's showcase. This adds a display of
+// at one pixel a point, too small and too coarse for VDM's showcase. This adds a display of
 // <width>x<height> points drawn at two pixels a point (HiDPI, as a Retina Mac draws), makes it the
 // main display (the menu bar and new windows go there) and mirrors the runner's own screen to it,
 // so everything shows on it alone. The display lasts while this program runs: it prints
@@ -7,7 +7,7 @@
 //
 // CGVirtualDisplay is CoreGraphics' own class (what the system's screen sharing and display apps
 // use) but not in its public headers: its interface is declared here. A lab tool only; nothing of
-// MDM uses it.
+// VDM uses it.
 //
 //   clang -fobjc-arc -framework Foundation -framework CoreGraphics -o vdisplay vdisplay.m
 //   vdisplay <width> <height> &

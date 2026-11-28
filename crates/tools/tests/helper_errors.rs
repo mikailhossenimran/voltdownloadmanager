@@ -2,8 +2,8 @@
 //! (`Error::network`), and every request of it, the release list's first, goes through the proxy
 //! Options sets (here one that isn't there: nothing leaves this computer).
 
-use mdm_engine::Proxy;
-use mdm_engine::fault::Fault;
+use vdm_engine::Proxy;
+use vdm_engine::fault::Fault;
 use std::net::{TcpListener, TcpStream};
 
 /// What keeps the missing proxy's port refusing until the test ends.
@@ -21,13 +21,13 @@ type Held = (TcpListener, TcpStream, TcpStream);
 /// of a connection made here: in use, so nothing can bind it or pick it as a source port, and
 /// connected elsewhere, so a connection to it matches no socket at all and every system refuses
 /// it (a reset).
-fn through_a_missing_proxy() -> (Held, mdm_engine::Options) {
+fn through_a_missing_proxy() -> (Held, vdm_engine::Options) {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let near = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
     let (far, _) = listener.accept().unwrap();
     let port = near.local_addr().unwrap().port();
     let held = (listener, near, far);
-    let net = mdm_tools::net(Proxy::Manual {
+    let net = vdm_tools::net(Proxy::Manual {
         url: format!("http://127.0.0.1:{port}"),
         login: None,
         http: true,
@@ -40,7 +40,7 @@ fn through_a_missing_proxy() -> (Held, mdm_engine::Options) {
 async fn ytdlp_names_the_server_and_the_failure() {
     let dir = tempfile::tempdir().unwrap();
     let (_held, net) = through_a_missing_proxy();
-    let e = mdm_tools::install_latest(dir.path(), &net, None)
+    let e = vdm_tools::install_latest(dir.path(), &net, None)
         .await
         .expect_err("no proxy there");
     assert_eq!(
@@ -56,24 +56,24 @@ async fn ytdlp_names_the_server_and_the_failure() {
 async fn gallery_dl_names_the_server_and_the_failure() {
     let dir = tempfile::tempdir().unwrap();
     let (_held, net) = through_a_missing_proxy();
-    let e = mdm_tools::gallery::install_latest(dir.path(), &net, None)
+    let e = vdm_tools::gallery::install_latest(dir.path(), &net, None)
         .await
         .expect_err("no proxy there");
     assert_eq!(e.network().map(|n| n.1), Some(Fault::Refused), "{e}");
 }
 
-/// ffmpeg is installed by MDM on 64-bit Windows only (elsewhere the system's is used, or one
-/// chosen in Helpers: BtbN builds none for 32-bit Windows). Its first request is for MDM's list
+/// ffmpeg is installed by VDM on 64-bit Windows only (elsewhere the system's is used, or one
+/// chosen in Helpers: BtbN builds none for 32-bit Windows). Its first request is for VDM's list
 /// of checked builds, on github.com.
 #[cfg(all(windows, any(target_arch = "x86_64", target_arch = "aarch64")))]
 #[tokio::test]
 async fn ffmpeg_names_the_server_and_the_failure() {
     let dir = tempfile::tempdir().unwrap();
     let (_held, net) = through_a_missing_proxy();
-    let e = mdm_tools::ffmpeg::install_latest(dir.path(), &net, None)
+    let e = vdm_tools::ffmpeg::install_latest(dir.path(), &net, None)
         .await
         .expect_err("no proxy there");
-    assert!(matches!(e, mdm_tools::Error::FfmpegList(_)), "{e}");
+    assert!(matches!(e, vdm_tools::Error::FfmpegList(_)), "{e}");
     assert_eq!(
         e.network(),
         Some(("github.com".to_owned(), Fault::Refused)),
@@ -81,15 +81,15 @@ async fn ffmpeg_names_the_server_and_the_failure() {
     );
 }
 
-/// 32-bit Windows: no ffmpeg of MDM's (BtbN builds none), said at once, without asking a server.
+/// 32-bit Windows: no ffmpeg of VDM's (BtbN builds none), said at once, without asking a server.
 #[cfg(all(windows, target_arch = "x86"))]
 #[tokio::test]
 async fn ffmpeg_on_32_bit_windows_says_it_has_none() {
     let dir = tempfile::tempdir().unwrap();
     let (_held, net) = through_a_missing_proxy();
-    let e = mdm_tools::ffmpeg::install_latest(dir.path(), &net, None)
+    let e = vdm_tools::ffmpeg::install_latest(dir.path(), &net, None)
         .await
         .expect_err("no build");
-    assert!(matches!(e, mdm_tools::Error::Missing(_)), "{e}");
-    assert!(!mdm_tools::ffmpeg::available());
+    assert!(matches!(e, vdm_tools::Error::Missing(_)), "{e}");
+    assert!(!vdm_tools::ffmpeg::available());
 }

@@ -1,5 +1,5 @@
-// The live figures on misterdownloadmanager.com's home page (website/main.js, the tallies under
-// "Made possible by these amazing humans"): how many times MDM's files were downloaded from
+// The live figures on vdm.mikaillab.com's home page (website/main.js, the tallies under
+// "Made possible by these amazing humans"): how many times VDM's files were downloaded from
 // GitHub, and how many people use the browser add-on. Read-only, nothing stored in D1.
 //
 //   GET /api/stats -> {downloads, chrome, firefox, checked}
@@ -30,12 +30,12 @@ const BROWSER_S = 300;
 const TIMEOUT_MS = 8000;
 const MAX_PAGES = 10;
 
-export const REPO = "anefzaoui/misterdownloadmanager";
-export const CWS_ID = "ejoleppdfgjdndddcjoehopknmlglojp";
+export const REPO = "mikailhossenimran/voltdownloadmanager";
+export const CWS_ID = "nohbbkcmjcipcgehinijiolbcpjopjnc";
 const RELEASES = `https://api.github.com/repos/${REPO}/releases?per_page=100&page=`;
-const AMO_API = "https://addons.mozilla.org/api/v5/addons/addon/mister-download-manager/";
-const CWS_PAGE = `https://chromewebstore.google.com/detail/mister-download-manager/${CWS_ID}?hl=en`;
-const UA = "misterdownloadmanager-stats";
+const AMO_API = "https://addons.mozilla.org/api/v5/addons/addon/volt-download-manager/";
+const CWS_PAGE = `https://chromewebstore.google.com/detail/volt-download-manager/${CWS_ID}?hl=en`;
+const UA = "voltdownloadmanager-stats";
 const SOURCES = ["downloads", "chrome", "firefox"];
 
 // This isolate's copy of the figures (the Cache API's is per location and outlives it).

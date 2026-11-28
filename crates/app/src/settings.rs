@@ -1,7 +1,7 @@
 //! App settings, saved with the download list (store.rs). Defaults are IDM 6.42's
 //! (notes/ui-spec/options-dialog.md, scheduler-and-misc.md).
 
-use mdm_ipc::capture::host_matches;
+use vdm_ipc::capture::host_matches;
 use serde::{Deserialize, Serialize};
 
 /// View → Window system's choice (Linux, #624), as saved in the settings.
@@ -157,12 +157,12 @@ pub fn parse_system_proxy(server: &str) -> Option<SystemProxy> {
 pub struct DebridAccount {
     /// Stable, for the order and for errors that name the account.
     pub id: u64,
-    pub service: mdm_debrid::ServiceKind,
+    pub service: vdm_debrid::ServiceKind,
     pub enabled: bool,
     /// The account's name at the service, and its state as last read ("premium, 143 days").
     pub user: String,
     pub state: String,
-    /// The credential's JSON (`mdm_debrid::Credential`); on disk its keychain reference, or sealed
+    /// The credential's JSON (`vdm_debrid::Credential`); on disk its keychain reference, or sealed
     /// (`sealed`, secrets.rs). Never shown, logged or sent anywhere but the service.
     #[serde(with = "sealed")]
     pub secret: String,
@@ -193,11 +193,11 @@ impl std::fmt::Debug for DebridAccount {
 }
 
 impl DebridAccount {
-    /// For `mdm_debrid`: None when its secret can't be read (signed out, or sealed for another
+    /// For `vdm_debrid`: None when its secret can't be read (signed out, or sealed for another
     /// Windows account).
-    pub fn account(&self) -> Option<mdm_debrid::Account> {
+    pub fn account(&self) -> Option<vdm_debrid::Account> {
         let credential = serde_json::from_str(&self.secret).ok()?;
-        Some(mdm_debrid::Account {
+        Some(vdm_debrid::Account {
             id: self.id,
             service: self.service,
             credential,
@@ -227,11 +227,11 @@ pub struct Settings {
     /// Show the "Download complete" dialog (Options → Downloads).
     pub show_complete: bool,
     /// Download complete snoozed until then (unix seconds; its window's Snooze menu, #741):
-    /// `show_complete` stays as it is. A snooze until MDM restarts is not saved.
+    /// `show_complete` stays as it is. A snooze until VDM restarts is not saved.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub complete_snoozed_until: Option<i64>,
     /// Options → Downloads: "Don't show pop-ups while a full-screen app or presentation is
-    /// running" (#1773, hold.rs): Download complete and MDM's other windows that come up by
+    /// running" (#1773, hold.rs): Download complete and VDM's other windows that come up by
     /// themselves wait while a full-screen game, app or video, a presentation or the locked
     /// screen is on, and show when the user is back. On by default, for lists saved before it
     /// too.
@@ -265,18 +265,18 @@ pub struct Settings {
     /// View → Dark Mode support (IDM 6.37): follow Windows' dark app mode; off = always light.
     pub dark_mode_support: bool,
     /// View → Always dark (#60): dark whatever the system says (a desktop that reports no
-    /// preference, or a dark MDM on a light desktop).
+    /// preference, or a dark VDM on a light desktop).
     pub always_dark: bool,
     /// The look (#45): a built-in theme's id ("classic", the default) or a theme file's name in
     /// the data folder's `themes` folder (crate::themefile).
     pub theme: String,
     /// View → Draw with (#89): OpenGL or Direct3D (Windows only), used from the next start.
-    /// None: MDM's default (`renderer::DEFAULT`), which may change.
+    /// None: VDM's default (`renderer::DEFAULT`), which may change.
     pub renderer: Option<crate::renderer::Api>,
     /// View → Window system (Linux, in a Wayland session that also runs XWayland, #624): X11
-    /// (XWayland) or Wayland, used from the next start, however MDM is started (its menu entry,
-    /// the browser's helper, the session's autostart). None: MDM decides at each start
-    /// (`unix::window_system`). `MDM_WAYLAND=1` or `0` overrides it for one start.
+    /// (XWayland) or Wayland, used from the next start, however VDM is started (its menu entry,
+    /// the browser's helper, the session's autostart). None: VDM decides at each start
+    /// (`unix::window_system`). `VDM_WAYLAND=1` or `0` overrides it for one start.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub window_system: Option<WindowSystemPick>,
     /// View → Interface size (#262), percent: one of `crate::scale::STEPS` (100 to 200). Every
@@ -325,21 +325,21 @@ pub struct Settings {
     pub clipboard_autostart: bool,
     /// General: Minimize hides the main window, and a download's progress window, to the
     /// notification area, as closing the main window does (#63). On by default (the
-    /// maintainer's choice), for existing lists too. Only where a tray shows MDM's icon.
+    /// maintainer's choice), for existing lists too. Only where a tray shows VDM's icon.
     pub minimize_to_tray: bool,
-    /// General: closing the main window keeps MDM running, hidden in the notification area (else
+    /// General: closing the main window keeps VDM running, hidden in the notification area (else
     /// closing quits). On by default, for existing lists too, in every copy. Only where a tray
-    /// shows MDM's icon.
+    /// shows VDM's icon.
     pub close_to_tray: bool,
     /// General: "Show downloads when the notification area icon is clicked" (#1365): a click on
     /// the icon shows the downloads panel (traypanel.rs), a double click the window; unticked,
     /// the click shows the window again or hides it there, as before. Ticked for a new list; a
     /// list saved before it reads unticked (the field's own default), so nobody's click changes
-    /// under them. Only where a tray shows MDM's icon.
+    /// under them. Only where a tray shows VDM's icon.
     #[serde(default)]
     pub tray_panel: bool,
     /// General: a private (incognito) window's downloads are written to the saved list like any
-    /// other, so they survive MDM closing or restarting (their cookies stay in memory, as every
+    /// other, so they survive VDM closing or restarting (their cookies stay in memory, as every
     /// download's do); unticked, they live in memory only, as the browser keeps them. On by
     /// default (#1581: a finished download that left the list a day later looked lost). Saved
     /// as `keep_private_list`: the lists before #1581 saved `keep_private_downloads: false`,
@@ -365,7 +365,7 @@ pub struct Settings {
     pub excluded_sites: String,
     pub excluded_addresses: Vec<String>,
     /// General → Download panels: the download button over videos in the browsers, and the
-    /// sites it stays off (space separated; the native host reads both, mdm_ipc::capture).
+    /// sites it stays off (space separated; the native host reads both, vdm_ipc::capture).
     pub video_panel: bool,
     pub video_panel_sites: String,
     /// General → Download panels → Button size (#1278): Compact shows the button as its round
@@ -376,7 +376,7 @@ pub struct Settings {
     /// Automatic, the round form in a feed and over a small player, the words over a big one.
     pub video_panel_full: bool,
     /// General → Download panels → Button size (#1923), percent: one of
-    /// `mdm_ipc::capture::VIDEO_PANEL_SCALES` (80, 100 or 120). The host reads it too.
+    /// `vdm_ipc::capture::VIDEO_PANEL_SCALES` (80, 100 or 120). The host reads it too.
     pub video_panel_scale: u16,
     /// General: also take the listed types the browser would open itself (a PDF in its viewer,
     /// an MP3 in its player); holding Alt while clicking leaves one to the browser.
@@ -418,13 +418,13 @@ pub struct Settings {
     /// 3 complete → show the complete dialog, else resume.
     pub duplicate_action: u8,
     /// "User-Agent for manually added downloads": the user's, or empty for the automatic one
-    /// (the default browser's, #668: `mdm_engine::agent::automatic`). Saved before #668 as
+    /// (the default browser's, #668: `vdm_engine::agent::automatic`). Saved before #668 as
     /// Internet Explorer 11's, the default then: read as empty (`own_user_agent`), which an older
-    /// MDM reads as its default again.
+    /// VDM reads as its default again.
     #[serde(deserialize_with = "automatic_agent")]
     pub user_agent: String,
     /// Connection: per-server connection limits (server, number), in their order: the first
-    /// that names a download's server gives its number (`mdm_ipc::siterules::for_url`). A site
+    /// that names a download's server gives its number (`vdm_ipc::siterules::for_url`). A site
     /// rule's number of connections is the exception under its pattern.
     pub conn_exceptions: Vec<(String, u32)>,
     /// Connection → Site rules (#1778): a User-Agent, the browser-like connection, request
@@ -432,7 +432,7 @@ pub struct Settings {
     /// giving it. Their numbers of connections are in `conn_exceptions`, which older versions
     /// read. A rule's proxy password is kept as the other secrets are (`sealed_rules`).
     #[serde(with = "sealed_rules")]
-    pub site_rules: Vec<mdm_ipc::siterules::SiteRule>,
+    pub site_rules: Vec<vdm_ipc::siterules::SiteRule>,
     /// Proxy / Socks: 0 none, 1 system, 2 automatic script, 3 manual.
     pub proxy_from_browser: bool,
     pub proxy_mode: u8,
@@ -463,7 +463,7 @@ pub struct Settings {
     pub proxy_remote_dns: bool,
     /// Connection → DNS (#36): 0 the system's, 1 plain DNS, 2 DNS over TLS, 3 DNS over HTTPS.
     pub dns_mode: u8,
-    /// A service of `mdm_engine::dns::PRESETS` by id, or "custom".
+    /// A service of `vdm_engine::dns::PRESETS` by id, or "custom".
     pub dns_provider: String,
     /// Custom: the servers (plain, TLS) or the DoH server's addresses (optional), as typed.
     pub dns_servers: String,
@@ -491,7 +491,7 @@ pub struct Settings {
     /// pinned to `(host, port, sha256)`. Written even when empty: Options' OK applies only
     /// the keys it changed (`merge_changes`), so a list emptied there must still be a key.
     #[serde(default)]
-    pub allowed_certs: Vec<mdm_engine::AllowedCert>,
+    pub allowed_certs: Vec<vdm_engine::AllowedCert>,
     /// Options → Accounts (#44): debrid service accounts, in the order they are asked.
     pub debrid_accounts: Vec<DebridAccount>,
     /// "Download supported file-host links through these accounts".
@@ -503,7 +503,7 @@ pub struct Settings {
     /// Sounds: download complete, download failed, queue started, queue stopped/finished.
     pub sounds: [(bool, String); 4],
     /// The local automation API (beyond IDM): status queries over the command channel. Off by
-    /// default; `misterdownloadmanager-cli api on` turns it on.
+    /// default; `voltdownloadmanager-cli api on` turns it on.
     pub automation_api: bool,
     /// Options → Remote (#141, beyond IDM): paired phones and computers on the local network
     /// add and control downloads (crates/remote). Off by default.
@@ -511,16 +511,16 @@ pub struct Settings {
     /// Its port.
     pub remote_port: u16,
     /// Where it listens: "" every local network address, `127.0.0.1` this computer only, or
-    /// one address (`mdm_remote::addrs::chosen`).
+    /// one address (`vdm_remote::addrs::chosen`).
     pub remote_listen: String,
     /// Torrents keep sharing after they finish (D-018: off; a finished torrent stops, like any
     /// download).
     pub torrent_keep_sharing: bool,
-    /// Torrent settings' "Open magnet links and .torrent files with Mister Download Manager":
-    /// the system opens them with MDM (D-018: opt-in, current user), and the browser hands a
+    /// Torrent settings' "Open magnet links and .torrent files with Volt Download Manager":
+    /// the system opens them with VDM (D-018: opt-in, current user), and the browser hands a
     /// .torrent download over (#1058: off, it stays with the browser for the user's own torrent
     /// client). None: never decided, settled once at the first start (`settle_torrent_handler`)
-    /// and saved. Saved as `torrent_handler`, which mdm_ipc::capture::CaptureRules reads (None
+    /// and saved. Saved as `torrent_handler`, which vdm_ipc::capture::CaptureRules reads (None
     /// there: taken, as before): every list before #1058 saved `torrent_associations: false`,
     /// unticked and never looked at alike.
     #[serde(rename = "torrent_handler")]
@@ -549,7 +549,7 @@ pub struct Settings {
     /// by default. Torrents added while it is on get the list's trackers as last fetched (never
     /// a private one, BEP 27); the list is fetched again once a day (`torrents::PublicTrackers`).
     pub torrent_public_trackers: bool,
-    /// That list's address (empty: `mdm_torrent::public_trackers::DEFAULT_LIST`).
+    /// That list's address (empty: `vdm_torrent::public_trackers::DEFAULT_LIST`).
     pub torrent_public_trackers_url: String,
     /// Stop the torrent engine when no torrent runs (it stops listening; new settings apply).
     pub torrent_stop_idle: bool,
@@ -579,7 +579,7 @@ pub struct Settings {
     pub drop_target_pos: Option<(i32, i32)>,
     /// Download video from a page: the subtitles last chosen (#68), offered again for the
     /// next video when it has that language (none at first).
-    pub video_subs: mdm_tools::video::Subs,
+    pub video_subs: vdm_tools::video::Subs,
     /// Download video from a page → Embed chapters (#827): a video's chapters go into its file
     /// (with ffmpeg). On; a settings file from before has none: on.
     pub video_chapters: bool,
@@ -600,7 +600,7 @@ pub struct Settings {
     pub video_cookies: String,
     pub video_cookies_profile: String,
     /// Options → Sites Logins → Use my yt-dlp config file: yt-dlp also reads its own config
-    /// file, and MDM's arguments still win over it. Off; a settings file from before has none:
+    /// file, and VDM's arguments still win over it. Off; a settings file from before has none:
     /// off.
     pub ytdlp_config: bool,
     /// Options → Archives (#37): extract an archive when its download completes (a Link grabber
@@ -612,7 +612,7 @@ pub struct Settings {
     /// files come out, so only they need room (large downloads on a nearly full disk). Off.
     pub extract_in_place: bool,
     /// Options → Archives → Use another program... (#1525): the 7-Zip command line program
-    /// chosen for 7z and RAR archives (PeaZip's own, a portable copy); empty: the one MDM
+    /// chosen for 7z and RAR archives (PeaZip's own, a portable copy); empty: the one VDM
     /// finds (`extractq::seven_zip_for`).
     pub seven_zip_path: String,
     /// Into a folder named after the archive: 0 when it holds several things at its top (smart),
@@ -632,7 +632,7 @@ pub struct Settings {
     pub grabber_hide_pages: bool,
     /// Link grabber (#1774): how many levels of subfolders an FTP folder or a web server's
     /// listing ("Index of") given to it is read into, 0 for the folder's own files only (at most
-    /// `mdm_engine::folder::MAX_DEPTH`). 3.
+    /// `vdm_engine::folder::MAX_DEPTH`). 3.
     pub grabber_depth: u8,
     /// ... only its files of these types, written as Options → File types writes them (`ISO ZIP
     /// R0*`); every type when empty. Empty.
@@ -644,9 +644,9 @@ pub struct Settings {
     pub cnl_sites: Vec<(String, bool)>,
 }
 
-/// Options → File types defaults (IDM 6.42), shared with the browser host (mdm_ipc::capture).
-pub use mdm_ipc::capture::{DEFAULT_AUTO_TYPES, DEFAULT_EXCLUDED_SITES};
-/// The browsers IDM 6.42 lists, plus Firefox's forks MDM tells apart (#41; capture::browser_named),
+/// Options → File types defaults (IDM 6.42), shared with the browser host (vdm_ipc::capture).
+pub use vdm_ipc::capture::{DEFAULT_AUTO_TYPES, DEFAULT_EXCLUDED_SITES};
+/// The browsers IDM 6.42 lists, plus Firefox's forks VDM tells apart (#41; capture::browser_named),
 /// all captured on.
 pub const BROWSERS: [&str; 12] = [
     "Apple Safari",          // not translated: a product name
@@ -789,7 +789,7 @@ impl Default for Settings {
             sounds: Default::default(),
             automation_api: false,
             remote_on: false,
-            remote_port: mdm_remote::PORT,
+            remote_port: vdm_remote::PORT,
             remote_listen: String::new(),
             torrent_keep_sharing: false,
             torrent_associations: None,
@@ -888,7 +888,7 @@ impl Settings {
             "proxy".into(),
             &|| {
                 format!(
-                    "Mister Download Manager: {} {}:{}",
+                    "Volt Download Manager: {} {}:{}",
                     // i18n: the proxy's password in the system's keychain (Credential Manager, the keyring): its name there, followed by the proxy's address
                     crate::i18n::t("proxy server"),
                     self.proxy_host,
@@ -901,7 +901,7 @@ impl Settings {
             "archives/passwords".into(),
             &|| {
                 format!(
-                    "Mister Download Manager: {}",
+                    "Volt Download Manager: {}",
                     // i18n: the list of archive passwords in the system's keychain (Credential Manager, the keyring): its name there
                     crate::i18n::t("archive passwords")
                 )
@@ -911,7 +911,7 @@ impl Settings {
         for (a, d) in self.debrid_accounts.iter().zip(&mut disk.debrid_accounts) {
             d.secret = kept(
                 format!("debrid/{}", a.id),
-                &|| format!("Mister Download Manager: {} ({})", a.service.name(), a.user),
+                &|| format!("Volt Download Manager: {} ({})", a.service.name(), a.user),
                 &a.secret,
             );
         }
@@ -927,7 +927,7 @@ impl Settings {
                 ),
                 &|| {
                     format!(
-                        "Mister Download Manager: {} {} ({})",
+                        "Volt Download Manager: {} {} ({})",
                         crate::i18n::t("proxy server"),
                         rule.proxy.as_deref().unwrap_or_default(),
                         rule.site.trim()
@@ -945,7 +945,7 @@ impl Settings {
 {user}"
                     ))
                 ),
-                &|| format!("Mister Download Manager: {site} ({user})"),
+                &|| format!("Volt Download Manager: {site} ({user})"),
                 pw,
             );
         }
@@ -976,12 +976,12 @@ impl Settings {
         u64::from(self.test_archives_gb.max(1)) << 30
     }
 
-    /// Options → Archives' folder choice, for mdm-extract.
-    pub fn extract_into(&self) -> mdm_extract::Subfolder {
+    /// Options → Archives' folder choice, for vdm-extract.
+    pub fn extract_into(&self) -> vdm_extract::Subfolder {
         match self.extract_subfolder {
-            1 => mdm_extract::Subfolder::Always,
-            2 => mdm_extract::Subfolder::Never,
-            _ => mdm_extract::Subfolder::Smart,
+            1 => vdm_extract::Subfolder::Always,
+            2 => vdm_extract::Subfolder::Never,
+            _ => vdm_extract::Subfolder::Smart,
         }
     }
 }
@@ -1020,11 +1020,11 @@ pub fn remember(list: &mut Vec<String>, value: &str) {
     list.truncate(HISTORY);
 }
 
-/// A saved "User-Agent for manually added downloads": MDM's former default (Internet Explorer
+/// A saved "User-Agent for manually added downloads": VDM's former default (Internet Explorer
 /// 11's, before #668) or nothing is the automatic one (empty).
 fn automatic_agent<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
     let saved = String::deserialize(d)?;
-    Ok(if saved.trim() == mdm_engine::agent::IE11_USER_AGENT {
+    Ok(if saved.trim() == vdm_engine::agent::IE11_USER_AGENT {
         String::new()
     } else {
         saved
@@ -1036,7 +1036,7 @@ impl Settings {
     /// default browser's, #668).
     pub fn own_user_agent(&self) -> Option<&str> {
         let ua = self.user_agent.trim();
-        (!ua.is_empty() && ua != mdm_engine::agent::IE11_USER_AGENT).then_some(ua)
+        (!ua.is_empty() && ua != vdm_engine::agent::IE11_USER_AGENT).then_some(ua)
     }
 
     /// `live` with the settings a dialog changed (`from` → `to`) put in, field by field: what
@@ -1140,7 +1140,7 @@ impl Settings {
     /// The public tracker list's address (#1776): the one given, else the default list.
     pub fn public_trackers_list(&self) -> &str {
         match self.torrent_public_trackers_url.trim() {
-            "" => mdm_torrent::public_trackers::DEFAULT_LIST,
+            "" => vdm_torrent::public_trackers::DEFAULT_LIST,
             url => url,
         }
     }
@@ -1148,7 +1148,7 @@ impl Settings {
     /// The torrent engine as Torrent settings say (#40), its data in `state_dir`. None when they
     /// say to use the proxy and Proxy / Socks has no SOCKS5 one: torrents then don't start, never
     /// going around the proxy unasked.
-    pub fn torrent_config(&self, state_dir: std::path::PathBuf) -> Option<mdm_torrent::Config> {
+    pub fn torrent_config(&self, state_dir: std::path::PathBuf) -> Option<vdm_torrent::Config> {
         let proxy = match (self.torrent_proxy, self.socks5_proxy()) {
             (true, None) => return None,
             (true, proxy) => proxy,
@@ -1156,7 +1156,7 @@ impl Settings {
         };
         let blocklist = (!self.torrent_blocklist.trim().is_empty())
             .then(|| state_dir.join(crate::torrents::BLOCKLIST_FILE));
-        Some(mdm_torrent::Config {
+        Some(vdm_torrent::Config {
             listen: self.torrent_incoming,
             upnp: self.torrent_upnp,
             port: (self.torrent_port != 0).then_some(self.torrent_port),
@@ -1167,14 +1167,14 @@ impl Settings {
             blocklist,
             // The chosen network adapter (#35, #143); the session takes it again when it starts.
             bind: crate::torrents::route_bind(&own_route()).ok().flatten(),
-            ..mdm_torrent::Config::new(state_dir)
+            ..vdm_torrent::Config::new(state_dir)
         })
     }
 
     /// Options → Proxy / Socks for the engine. An automatic configuration script (PAC) is run
     /// once it has been fetched (pacfetch.rs); until then, the system's settings.
-    pub fn proxy(&self) -> mdm_engine::Proxy {
-        use mdm_engine::Proxy;
+    pub fn proxy(&self) -> vdm_engine::Proxy {
+        use vdm_engine::Proxy;
         // The system's settings, with its automatic configuration script when one is on and
         // has been fetched (#1448: a proxy program's PAC mode, `pacfetch::watch_system`).
         let system = || {
@@ -1208,7 +1208,7 @@ impl Settings {
     }
 
     /// Whether [`Self::proxy`] is the system's settings ("Use system settings", or the
-    /// browser's proxy with no proxy of MDM's own): the system's script is then watched for.
+    /// browser's proxy with no proxy of VDM's own): the system's script is then watched for.
     pub fn follows_system(&self) -> bool {
         match self.proxy_mode {
             1 => true,
@@ -1222,8 +1222,8 @@ impl Settings {
     /// one for it (a VPN or proxy extension, or its settings) and "Use proxy/socks from a
     /// browser's request" is on; else [`Self::proxy`]. A proxy the extension logs in to is
     /// refused (`browser_proxy_refused`), never replaced by a direct connection.
-    pub fn proxy_for(&self, context: &mdm_ipc::Command) -> mdm_engine::Proxy {
-        use mdm_engine::Proxy;
+    pub fn proxy_for(&self, context: &vdm_ipc::Command) -> vdm_engine::Proxy {
+        use vdm_engine::Proxy;
         if self.proxy_from_browser {
             if let Some(url) = &context.proxy {
                 return Proxy::Manual {
@@ -1243,18 +1243,18 @@ impl Settings {
     }
 
     /// Why a download from the browser can't start (#42): its proxy asks for a login that the
-    /// VPN or proxy extension gives, which MDM can't have. Going around it would show the
+    /// VPN or proxy extension gives, which VDM can't have. Going around it would show the
     /// user's own address, so the download stops and says so.
     /// A site rule's proxy for the download's address (#1960) is the user's choice for that site:
     /// nothing is refused then.
     pub fn browser_proxy_refused(
         &self,
         url: &url::Url,
-        context: &mdm_ipc::Command,
+        context: &vdm_ipc::Command,
     ) -> Option<String> {
         let rule_says = self.site_settings(url).proxy.is_some();
         (self.proxy_from_browser && context.proxy_login && !rule_says).then(|| {
-            // i18n: an error: the browser's VPN or proxy extension logs in to its proxy itself, and MDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
+            // i18n: an error: the browser's VPN or proxy extension logs in to its proxy itself, and VDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
             crate::i18n::t(
                 "the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks",
             )
@@ -1264,7 +1264,7 @@ impl Settings {
 
     /// Options → Connection → DNS for the engine. A setting that can't work (no server typed,
     /// an address that isn't one) gives the system's DNS; Options won't take one with OK.
-    pub fn dns(&self) -> mdm_engine::DnsChoice {
+    pub fn dns(&self) -> vdm_engine::DnsChoice {
         dns_choice(
             self.dns_mode,
             &self.dns_provider,
@@ -1281,9 +1281,9 @@ impl Settings {
     /// allowed.
     pub fn connection_limit(&self) -> u32 {
         if self.many_connections {
-            mdm_engine::download::MAX_CONNECTIONS_UNLOCKED
+            vdm_engine::download::MAX_CONNECTIONS_UNLOCKED
         } else {
-            mdm_engine::download::MAX_CONNECTIONS
+            vdm_engine::download::MAX_CONNECTIONS
         }
     }
 
@@ -1299,17 +1299,17 @@ impl Settings {
     }
 
     /// What the site rules and the exceptions give a download from `url` (#1778).
-    pub fn site_settings(&self, url: &url::Url) -> mdm_ipc::siterules::Applied {
-        mdm_ipc::siterules::for_url(&self.site_rules, &self.conn_exceptions, url)
+    pub fn site_settings(&self, url: &url::Url) -> vdm_ipc::siterules::Applied {
+        vdm_ipc::siterules::for_url(&self.site_rules, &self.conn_exceptions, url)
     }
 
     /// The proxy for a download from `url` that came with `context`, before its own (its
     /// Properties → Connection..., `requestedit::apply_own`): the first site rule that names it
     /// and sets a proxy (#1960), else Options' ([`Self::proxy_for`]: the browser's, or Proxy /
     /// Socks). Options' network adapter holds it all the same (`Options::route`).
-    pub fn download_proxy(&self, url: &url::Url, context: &mdm_ipc::Command) -> mdm_engine::Proxy {
+    pub fn download_proxy(&self, url: &url::Url, context: &vdm_ipc::Command) -> vdm_engine::Proxy {
         match self.site_settings(url).proxy {
-            Some(rule) => mdm_tools::proc::rule_proxy(&rule),
+            Some(rule) => vdm_tools::proc::rule_proxy(&rule),
             None => self.proxy_for(context),
         }
     }
@@ -1342,9 +1342,9 @@ impl Settings {
     }
 
     /// Should a copied link named `name` be offered? Fewer types than a browser hands over
-    /// (`mdm_ipc::capture::clipboard_type`).
+    /// (`vdm_ipc::capture::clipboard_type`).
     pub fn clipboard_type(&self, name: &str) -> bool {
-        mdm_ipc::capture::clipboard_type(&self.auto_types, name)
+        vdm_ipc::capture::clipboard_type(&self.auto_types, name)
     }
 
     /// Set (or forget, with `None`) the category's own folder.
@@ -1415,8 +1415,8 @@ impl Settings {
 }
 
 /// DNS mode numbers (`Settings::dns_mode`) as the engine's.
-pub fn dns_mode(n: u8) -> Option<mdm_engine::dns::Mode> {
-    use mdm_engine::dns::Mode;
+pub fn dns_mode(n: u8) -> Option<vdm_engine::dns::Mode> {
+    use vdm_engine::dns::Mode;
     match n {
         1 => Some(Mode::Plain),
         2 => Some(Mode::Tls),
@@ -1434,10 +1434,10 @@ pub fn dns_choice(
     doh_url: &str,
     nextdns_id: &str,
     fallback: bool,
-) -> Result<mdm_engine::DnsChoice, String> {
-    use mdm_engine::dns::{Dns, Mode, Preset, parse_servers, valid_nextdns_profile};
+) -> Result<vdm_engine::DnsChoice, String> {
+    use vdm_engine::dns::{Dns, Mode, Preset, parse_servers, valid_nextdns_profile};
     let Some(m) = dns_mode(mode) else {
-        return Ok(mdm_engine::DnsChoice::default());
+        return Ok(vdm_engine::DnsChoice::default());
     };
     let how = match m {
         // i18n: a way of asking a DNS, in its name in messages: "Cloudflare (plain DNS)"
@@ -1516,24 +1516,24 @@ pub fn dns_choice(
             }
         }
     };
-    Ok(mdm_engine::DnsChoice {
+    Ok(vdm_engine::DnsChoice {
         dns,
         fallback,
         label,
     })
 }
 
-/// The proxy MDM's own downloads go through (its helpers, its updates, a crash report's
+/// The proxy VDM's own downloads go through (its helpers, its updates, a crash report's
 /// symbols): Options → Proxy / Socks, kept in step by the app ([`share_proxy`]); Windows' own
 /// settings in a process without them (the crash monitor).
-static OWN_PROXY: std::sync::RwLock<Option<mdm_engine::Proxy>> = std::sync::RwLock::new(None);
+static OWN_PROXY: std::sync::RwLock<Option<vdm_engine::Proxy>> = std::sync::RwLock::new(None);
 /// The same for Options → Connection → DNS ([`share_dns`]).
-static OWN_DNS: std::sync::RwLock<Option<mdm_engine::DnsChoice>> = std::sync::RwLock::new(None);
+static OWN_DNS: std::sync::RwLock<Option<vdm_engine::DnsChoice>> = std::sync::RwLock::new(None);
 
 /// Keep [`own_net`] on the settings' proxy (cheap when it didn't change).
-pub fn share_proxy(proxy: mdm_engine::Proxy) {
+pub fn share_proxy(proxy: vdm_engine::Proxy) {
     // yt-dlp and gallery-dl go through it too (#363).
-    mdm_tools::proc::set_proxy(proxy.clone());
+    vdm_tools::proc::set_proxy(proxy.clone());
     if OWN_PROXY.read().unwrap().as_ref() != Some(&proxy) {
         *OWN_PROXY.write().unwrap() = Some(proxy);
     }
@@ -1542,30 +1542,30 @@ pub fn share_proxy(proxy: mdm_engine::Proxy) {
 /// Keep [`own_net`] on the settings' DNS (cheap when it didn't change), and the helpers' relay
 /// (#35: the servers of video pages and galleries are looked up with it while an adapter is
 /// chosen).
-pub fn share_dns(dns: mdm_engine::DnsChoice) {
+pub fn share_dns(dns: vdm_engine::DnsChoice) {
     if OWN_DNS.read().unwrap().as_ref() != Some(&dns) {
         *OWN_DNS.write().unwrap() = Some(dns.clone());
     }
-    mdm_tools::proc::set_dns(dns);
+    vdm_tools::proc::set_dns(dns);
 }
 
-static OWN_ROUTE: std::sync::RwLock<mdm_engine::Route> =
-    std::sync::RwLock::new(mdm_engine::Route::Any);
+static OWN_ROUTE: std::sync::RwLock<vdm_engine::Route> =
+    std::sync::RwLock::new(vdm_engine::Route::Any);
 
 /// Keep [`own_net`], yt-dlp and the media-server checks on the chosen network adapter as it is
 /// now (#35; the adapter watch in `netwatch`).
-pub fn share_route(route: mdm_engine::Route) {
+pub fn share_route(route: vdm_engine::Route) {
     if *OWN_ROUTE.read().unwrap() != route {
         *OWN_ROUTE.write().unwrap() = route.clone();
     }
-    mdm_tools::proc::set_route(route);
+    vdm_tools::proc::set_route(route);
 }
 
 impl Settings {
     /// Options → Sites Logins → Cookies for video sites, as yt-dlp is given it (None: off, or
     /// a browser yt-dlp doesn't read).
-    pub fn video_cookies(&self) -> Option<mdm_tools::proc::BrowserCookies> {
-        mdm_tools::proc::BrowserCookies::new(&self.video_cookies, &self.video_cookies_profile)
+    pub fn video_cookies(&self) -> Option<vdm_tools::proc::BrowserCookies> {
+        vdm_tools::proc::BrowserCookies::new(&self.video_cookies, &self.video_cookies_profile)
     }
 }
 
@@ -1573,11 +1573,11 @@ impl Settings {
 /// and on Use my yt-dlp config file, every video started on Embed chapters (#827) and every
 /// sound on its cover (#1962), and the sound language chosen in Options (#1961).
 pub fn share_video_settings(s: &Settings) {
-    mdm_tools::proc::set_browser_cookies(s.video_cookies());
-    mdm_tools::proc::set_user_config(s.ytdlp_config);
-    mdm_tools::video::set_chapters(s.video_chapters);
-    mdm_tools::video::set_split_chapters(s.video_split_chapters);
-    mdm_tools::video::set_cover(s.video_cover);
+    vdm_tools::proc::set_browser_cookies(s.video_cookies());
+    vdm_tools::proc::set_user_config(s.ytdlp_config);
+    vdm_tools::video::set_chapters(s.video_chapters);
+    vdm_tools::video::set_split_chapters(s.video_split_chapters);
+    vdm_tools::video::set_cover(s.video_cover);
     // Shared at every frame: written only when it changed.
     if *SOUND_LANGUAGE.read().unwrap_or_else(|e| e.into_inner()) != s.video_sound_language {
         *SOUND_LANGUAGE.write().unwrap_or_else(|e| e.into_inner()) = s.video_sound_language.clone();
@@ -1591,11 +1591,11 @@ static SOUND_LANGUAGE: std::sync::RwLock<String> = std::sync::RwLock::new(String
 /// language's code, or none for each video's original.
 pub fn sound_language() -> Option<String> {
     let l = SOUND_LANGUAGE.read().unwrap_or_else(|e| e.into_inner());
-    mdm_tools::resolve::language_code(&l)
+    vdm_tools::resolve::language_code(&l)
 }
 
-/// The network adapter MDM's connections go through now (#35).
-pub fn own_route() -> mdm_engine::Route {
+/// The network adapter VDM's connections go through now (#35).
+pub fn own_route() -> vdm_engine::Route {
     OWN_ROUTE.read().unwrap().clone()
 }
 
@@ -1604,12 +1604,12 @@ pub fn own_route() -> mdm_engine::Route {
 /// starts (the defaults when there are none yet: the system's proxy). An automatic configuration
 /// script, Options' or the system's for "Use system settings", is fetched first: the app has it
 /// fetched by the time it downloads, and a command downloads at once.
-pub fn cli_net() -> mdm_cli::Net {
+pub fn cli_net() -> vdm_cli::Net {
     let s = crate::store::settings_only().unwrap_or_default();
     // The script is fetched through the chosen adapter, as the app fetches it.
-    share_route(mdm_engine::net::route_for(
+    share_route(vdm_engine::net::route_for(
         &s.net_adapter,
-        &mdm_engine::net::adapters(),
+        &vdm_engine::net::adapters(),
     ));
     if s.proxy_mode == 2 {
         crate::pacfetch::fetch_now(&s.proxy_script);
@@ -1621,18 +1621,18 @@ pub fn cli_net() -> mdm_cli::Net {
 
 impl Settings {
     /// [`cli_net`] from these settings, the scripts already fetched.
-    pub fn cli_net(&self) -> mdm_cli::Net {
-        mdm_cli::Net {
+    pub fn cli_net(&self) -> vdm_cli::Net {
+        vdm_cli::Net {
             proxy: self.proxy(),
             dns: self.dns(),
             adapter: self.net_adapter.trim().to_owned(),
             torrent_proxy: match (self.torrent_proxy, self.socks5_proxy()) {
-                (false, _) => mdm_cli::TorrentProxy::Off,
-                (true, Some(p)) => mdm_cli::TorrentProxy::Through(p),
-                (true, None) => mdm_cli::TorrentProxy::Missing,
+                (false, _) => vdm_cli::TorrentProxy::Off,
+                (true, Some(p)) => vdm_cli::TorrentProxy::Through(p),
+                (true, None) => vdm_cli::TorrentProxy::Missing,
             },
             // As the app's session takes them (`torrent_config`).
-            torrent_net: mdm_cli::TorrentNet {
+            torrent_net: vdm_cli::TorrentNet {
                 dht: self.torrent_dht,
                 lsd: self.torrent_lsd,
                 upnp: self.torrent_upnp,
@@ -1644,12 +1644,12 @@ impl Settings {
                 .torrent_public_trackers
                 .then(crate::torrents::state_dir)
                 .flatten()
-                .map(|dir| mdm_cli::PublicTrackers {
+                .map(|dir| vdm_cli::PublicTrackers {
                     url: self.public_trackers_list().to_owned(),
                     dir,
                 }),
             // Site rules and exceptions (#1778): the command line asks a site as the app does.
-            sites: mdm_cli::SiteRules {
+            sites: vdm_cli::SiteRules {
                 rules: self.site_rules.clone(),
                 exceptions: self.conn_exceptions.clone(),
             },
@@ -1665,7 +1665,7 @@ impl Settings {
         host: String,
         port: u16,
         sha256: String,
-        problem: mdm_engine::CertProblem,
+        problem: vdm_engine::CertProblem,
     ) {
         if !problem.can_allow() {
             return;
@@ -1675,7 +1675,7 @@ impl Settings {
         self.allowed_certs.retain(|c| {
             !(c.port == port && c.host.eq_ignore_ascii_case(&host) && c.problem == problem)
         });
-        self.allowed_certs.push(mdm_engine::AllowedCert {
+        self.allowed_certs.push(vdm_engine::AllowedCert {
             host,
             port,
             sha256,
@@ -1684,18 +1684,18 @@ impl Settings {
     }
 }
 
-/// How MDM downloads its own files: its engine, as itself, through the user's proxy, DNS and
+/// How VDM downloads its own files: its engine, as itself, through the user's proxy, DNS and
 /// network adapter.
-pub fn own_net() -> mdm_engine::Options {
+pub fn own_net() -> vdm_engine::Options {
     let proxy = OWN_PROXY
         .read()
         .unwrap()
         .clone()
-        .unwrap_or(mdm_engine::Proxy::System);
-    mdm_engine::Options {
+        .unwrap_or(vdm_engine::Proxy::System);
+    vdm_engine::Options {
         dns: OWN_DNS.read().unwrap().clone().unwrap_or_default(),
         route: own_route(),
-        ..mdm_tools::net(proxy)
+        ..vdm_tools::net(proxy)
     }
 }
 
@@ -1709,7 +1709,7 @@ mod tests {
     fn the_public_tracker_list_is_off_until_turned_on() {
         use super::Settings;
         use crate::torrentdlg::Net;
-        use mdm_torrent::public_trackers::DEFAULT_LIST;
+        use vdm_torrent::public_trackers::DEFAULT_LIST;
         let old: Settings = serde_json::from_value(serde_json::json!({})).unwrap();
         let mut s = Settings::default();
         for s in [&old, &s] {
@@ -1762,12 +1762,12 @@ mod tests {
     }
 
     /// #668: the User-Agent for links added by hand is the default browser's unless one is set.
-    /// Saved before, MDM's former default (Internet Explorer 11's) or nothing reads as automatic;
-    /// automatic is saved empty, which an older MDM reads as its own default again.
+    /// Saved before, VDM's former default (Internet Explorer 11's) or nothing reads as automatic;
+    /// automatic is saved empty, which an older VDM reads as its own default again.
     #[test]
     fn the_user_agent_is_automatic_unless_one_is_set() {
         use super::Settings;
-        let ie11 = mdm_engine::agent::IE11_USER_AGENT;
+        let ie11 = vdm_engine::agent::IE11_USER_AGENT;
         assert_eq!(Settings::default().user_agent, "");
         assert_eq!(Settings::default().own_user_agent(), None);
         for saved in [
@@ -1855,7 +1855,7 @@ mod tests {
     #[test]
     fn one_folder_sends_every_category_to_generals() {
         use crate::model::Category;
-        let root = std::env::temp_dir().join("mdm-1973");
+        let root = std::env::temp_dir().join("vdm-1973");
         let downloads = root.join("Downloads");
         let downloads = downloads.as_path();
         let old: super::Settings = serde_json::from_value(serde_json::json!({
@@ -1965,7 +1965,7 @@ mod tests {
 
     /// #1278: the video button's size is Automatic unless Full or Compact was chosen, kept across
     /// a save, and read by the native host under the same names
-    /// (mdm_ipc::capture::CaptureRules).
+    /// (vdm_ipc::capture::CaptureRules).
     #[test]
     fn the_video_buttons_size_is_saved_and_read_by_the_host() {
         use super::Settings;
@@ -1993,7 +1993,7 @@ mod tests {
         let saved = serde_json::to_value(&full).unwrap();
         let again: Settings = serde_json::from_value(saved.clone()).unwrap();
         assert!(again.video_panel_full);
-        let rules: mdm_ipc::capture::CaptureRules = serde_json::from_value(saved).unwrap();
+        let rules: vdm_ipc::capture::CaptureRules = serde_json::from_value(saved).unwrap();
         assert!(rules.video_panel_full && !rules.video_panel_compact);
         let s = Settings {
             video_panel_compact: true,
@@ -2002,9 +2002,9 @@ mod tests {
         let saved = serde_json::to_value(&s).unwrap();
         let again: Settings = serde_json::from_value(saved.clone()).unwrap();
         assert!(again.video_panel_compact);
-        let rules: mdm_ipc::capture::CaptureRules = serde_json::from_value(saved).unwrap();
+        let rules: vdm_ipc::capture::CaptureRules = serde_json::from_value(saved).unwrap();
         assert!(rules.video_panel_compact);
-        let rules: mdm_ipc::capture::CaptureRules =
+        let rules: vdm_ipc::capture::CaptureRules =
             serde_json::from_value(serde_json::to_value(Settings::default()).unwrap()).unwrap();
         assert!(!rules.video_panel_compact);
         assert_eq!(auto.video_panel_scale, 100, "100% scale by default");
@@ -2021,11 +2021,11 @@ mod tests {
             let saved = serde_json::to_value(&scaled).unwrap();
             let again: Settings = serde_json::from_value(saved.clone()).unwrap();
             assert_eq!(again.video_panel_scale, scale);
-            let rules: mdm_ipc::capture::CaptureRules = serde_json::from_value(saved).unwrap();
+            let rules: vdm_ipc::capture::CaptureRules = serde_json::from_value(saved).unwrap();
             assert_eq!(rules.video_panel_scale, scale);
         }
-        assert_eq!(mdm_ipc::capture::clean_video_panel_scale(0), 100);
-        assert_eq!(mdm_ipc::capture::clean_video_panel_scale(999), 100);
+        assert_eq!(vdm_ipc::capture::clean_video_panel_scale(0), 100);
+        assert_eq!(vdm_ipc::capture::clean_video_panel_scale(999), 100);
     }
 
     #[test]
@@ -2091,12 +2091,12 @@ mod tests {
         );
     }
 
-    /// #1058: the browser integration (the native host, mdm_ipc::capture::CaptureRules) reads
+    /// #1058: the browser integration (the native host, vdm_ipc::capture::CaptureRules) reads
     /// the capture settings from the saved list by the app's own names: Torrent settings' switch
     /// too, as settled; not decided yet, it takes torrents, as before.
     #[test]
     fn the_host_reads_the_capture_settings_as_saved() {
-        use mdm_ipc::capture::CaptureRules;
+        use vdm_ipc::capture::CaptureRules;
         let read = |s: &Settings| -> CaptureRules {
             serde_json::from_value(serde_json::to_value(s).unwrap()).unwrap()
         };
@@ -2124,7 +2124,7 @@ mod tests {
     /// such key) reads as before, and the choice is kept across a save.
     #[test]
     fn no_proxy_chosen_is_told_apart_from_the_default() {
-        use mdm_engine::Proxy;
+        use vdm_engine::Proxy;
         let read = |json: serde_json::Value| serde_json::from_value::<Settings>(json).unwrap();
         // The untouched default: the browser box ticked, so the system's settings, as before.
         assert_eq!(Settings::default().proxy(), Proxy::System);
@@ -2197,7 +2197,7 @@ mod tests {
             let changed = s.settle_torrent_handler(installer, || registered);
             (s.torrent_associations, changed)
         };
-        // Never decided: MDM opens .torrent files now (the installer's task, an earlier tick,
+        // Never decided: VDM opens .torrent files now (the installer's task, an earlier tick,
         // an all-users association) → on; it doesn't → off.
         assert_eq!(settle(undecided(), None, true), (Some(true), true));
         assert_eq!(settle(undecided(), None, false), (Some(false), true));
@@ -2350,7 +2350,7 @@ mod tests {
     #[test]
     fn listed_file_types() {
         let s = Settings::default();
-        let listed = |name| mdm_ipc::capture::type_listed(&s.auto_types, name);
+        let listed = |name| vdm_ipc::capture::type_listed(&s.auto_types, name);
         assert!(listed("setup.EXE") && listed("a.r01") && listed("x.zip"));
         assert!(!listed("page.html") && !listed("noext"));
     }
@@ -2380,18 +2380,18 @@ mod tests {
         assert_eq!(net.proxy, s.proxy());
         assert_eq!(net.dns, s.dns());
         assert_eq!(net.adapter, "wg0");
-        assert_eq!(net.torrent_proxy, mdm_cli::TorrentProxy::Off);
+        assert_eq!(net.torrent_proxy, vdm_cli::TorrentProxy::Off);
         s.torrent_proxy = true;
         assert_eq!(
             s.cli_net().torrent_proxy,
-            mdm_cli::TorrentProxy::Through("socks5://127.0.0.1:1080".into())
+            vdm_cli::TorrentProxy::Through("socks5://127.0.0.1:1080".into())
         );
         s.proxy_host = "http://127.0.0.1".into();
-        assert_eq!(s.cli_net().torrent_proxy, mdm_cli::TorrentProxy::Missing);
+        assert_eq!(s.cli_net().torrent_proxy, vdm_cli::TorrentProxy::Missing);
         // No settings yet: the system's proxy, as the app has it.
         assert_eq!(
             Settings::default().cli_net().proxy,
-            mdm_engine::Proxy::System
+            vdm_engine::Proxy::System
         );
     }
 
@@ -2412,7 +2412,7 @@ mod tests {
         };
         assert!(s.proxy_remote_dns, "on by default");
         let manual = |s: &Settings| match s.proxy() {
-            mdm_engine::Proxy::Manual {
+            vdm_engine::Proxy::Manual {
                 url,
                 login,
                 http,
@@ -2472,7 +2472,7 @@ mod tests {
         assert_eq!(back.proxy_kind, ProxyKind::Socks4);
         // No address: no manual proxy, the browser's or none.
         s.proxy_host = " ".into();
-        assert_eq!(s.proxy(), mdm_engine::Proxy::None);
+        assert_eq!(s.proxy(), vdm_engine::Proxy::None);
     }
 
     /// #1558: Get System reads Windows' `ProxyServer`: one proxy for everything, per-scheme
@@ -2525,7 +2525,7 @@ mod tests {
         let url = |u: &str| url::Url::parse(u).unwrap();
         let s = Settings {
             conn_exceptions: vec![("*.example.test".into(), 4), ("dl.example.test".into(), 2)],
-            site_rules: vec![mdm_ipc::siterules::SiteRule {
+            site_rules: vec![vdm_ipc::siterules::SiteRule {
                 site: "*.example.test".into(),
                 user_agent: "Rule/1".into(),
                 browser_like: true,
@@ -2552,8 +2552,8 @@ mod tests {
     /// Options' for every other site.
     #[test]
     fn a_site_rules_proxy_comes_before_options() {
-        use mdm_engine::Proxy;
-        use mdm_ipc::siterules::SiteRule;
+        use vdm_engine::Proxy;
+        use vdm_ipc::siterules::SiteRule;
         let url = |u: &str| url::Url::parse(u).unwrap();
         let s = Settings {
             proxy_mode: 3,
@@ -2583,7 +2583,7 @@ mod tests {
             ],
             ..Settings::default()
         };
-        let none = mdm_ipc::Command::default();
+        let none = vdm_ipc::Command::default();
         let options = s.proxy();
         assert!(matches!(options, Proxy::Manual { .. }));
         assert_eq!(
@@ -2611,7 +2611,7 @@ mod tests {
         );
         // The browser's proxy (a VPN extension's) is Options' choice: a rule's comes first, and
         // one that needs the extension's login isn't refused for a site the rule sends elsewhere.
-        let browser = mdm_ipc::Command {
+        let browser = vdm_ipc::Command {
             proxy: Some("http://127.0.0.1:9999".into()),
             proxy_login: true,
             ..Default::default()
@@ -2660,11 +2660,11 @@ mod tests {
         assert_eq!(old.connections_for(&url("https://fast.org/a")), 32);
         // IDM's default: no proxy, but "use the browser's proxy" ticked — the browser's is
         // Windows' (none set there: direct).
-        assert_eq!(s.proxy(), mdm_engine::Proxy::System);
+        assert_eq!(s.proxy(), vdm_engine::Proxy::System);
         // #1448: the system's settings are followed, its automatic configuration script too.
         assert!(s.follows_system());
         s.proxy_from_browser = false;
-        assert_eq!(s.proxy(), mdm_engine::Proxy::None);
+        assert_eq!(s.proxy(), vdm_engine::Proxy::None);
         assert!(!s.follows_system());
         s.proxy_mode = 1;
         assert!(s.follows_system());
@@ -2676,7 +2676,7 @@ mod tests {
         s.proxy_https = true;
         assert!(matches!(
             s.proxy(),
-            mdm_engine::Proxy::Manual { ref url, https: true, http: false, .. }
+            vdm_engine::Proxy::Manual { ref url, https: true, http: false, .. }
                 if url == "http://10.0.0.1:3128"
         ));
         assert!(!s.follows_system());
@@ -2687,7 +2687,7 @@ mod tests {
 /// once it holds them (`Settings::for_disk`), else sealed as `sealed` seals them. A rule from
 /// before has none; a password that can't be opened reads as none.
 mod sealed_rules {
-    use mdm_ipc::siterules::SiteRule;
+    use vdm_ipc::siterules::SiteRule;
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
     use super::sealed::{open, seal};
@@ -2751,7 +2751,7 @@ mod sealed_logins {
 /// system's keychain once it holds it: the settings then keep its reference (secrets.rs,
 /// `keychain:…`, written by [`Settings::for_disk`]). Until then, and where no keychain is used:
 /// Windows seals it with DPAPI, for this account on this computer; Linux and macOS keep it as it
-/// is, in the data folder only its owner may read (mdm_ipc::private_dir). A secret that can't be
+/// is, in the data folder only its owner may read (vdm_ipc::private_dir). A secret that can't be
 /// opened (the file copied to another account) reads as none: sign in again.
 pub(crate) mod sealed {
     use serde::{Deserialize, Deserializer, Serializer};
@@ -2870,7 +2870,7 @@ pub(crate) mod sealed {
         /// back; a rule without one writes none.
         #[test]
         fn a_site_rules_proxy_password_is_sealed_on_disk() {
-            use mdm_ipc::siterules::SiteRule;
+            use vdm_ipc::siterules::SiteRule;
             let s = crate::settings::Settings {
                 site_rules: vec![
                     SiteRule {
@@ -2921,7 +2921,7 @@ pub(crate) mod sealed {
         }
 
         #[test]
-        fn the_close_button_keeps_mdm_running_unless_told_otherwise() {
+        fn the_close_button_keeps_vdm_running_unless_told_otherwise() {
             let s: crate::settings::Settings =
                 serde_json::from_value(serde_json::json!({})).unwrap();
             assert!(
@@ -2935,7 +2935,7 @@ pub(crate) mod sealed {
 
         #[test]
         fn allowed_certs_are_saved_per_site_port_and_fingerprint() {
-            use mdm_engine::CertProblem;
+            use vdm_engine::CertProblem;
             let mut s = crate::settings::Settings::default();
             s.allow_cert(
                 "NAS.Local".into(),
@@ -2983,7 +2983,7 @@ pub(crate) mod sealed {
         #[test]
         fn removing_the_last_allowed_cert_in_options_sticks() {
             use crate::settings::Settings;
-            use mdm_engine::CertProblem;
+            use vdm_engine::CertProblem;
             let mut live = Settings::default();
             live.allow_cert(
                 "nas.local".into(),

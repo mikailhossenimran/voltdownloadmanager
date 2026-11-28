@@ -27,6 +27,10 @@ NEW_SITE = "vdm.mikaillab.com"
 
 # Ordered: longest / most specific first. (pattern, replacement, is_regex)
 RULES: list[tuple[str, str, bool]] = [
+    # Chrome extension: VDM's own key (private half outside the repo) and the id it gives
+    ("MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7cH/G9UJ3dVEuG290lFBuVoSaGysWGwchytUKOb3EQAgRyV8AOF7HkzfHZnEtppceD+7E8DrEhn8n5SsC5oEOzSJEo3fd3bL8NtKOaJhso5FfIA4jsp5xBQl1mghJQqQcZuJe5H2atrf64dIJHN1FUEFXrY/vOmOdG7AYntdUmOd6eUJwA+jCvPdQCwOd3IeJ0gJl6exg2xAZeCgB/Ps0mqrApspnuLwpEllaiApMbQOrYh3SeYpI2cfJnHaYWYrSNl7i8Wu8mtNA1nKyKnQxZlOktU4mDtvtSRWdfSCm7rApzKByGbBLqbX+DB3dqxaWFnSb43Aa+hscVvlRhSuLwIDAQAB",
+     "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5nXelHq8S+zh9zfJj6xfMsQyrMrBXaC9AQ/JmqdVx8SLpg4wkleOVg05W1C/h+S0qDWGWv88n+u06/MrxwcUh5Ng22BtX7sfUOeHU2oC/7rg63Q57pblEjxWWDZpdZn6546P/0b2nZqh78F+PSLohukYmboHNiyBhUPDWKNMXtnX7lwIUaTFog8cV6o+f0MJihEtwwdcpVlNbG3Lq5Ljrk2o5JyoGDqpi9/lPwV9gsrkQux2gJNjfOMYPIT4OZ0oQpvY4U6yykEvRxvC8ukU0cTj7pO++WrGo0k1w2ggqLeaREU7qiHLZ3wNzfcsis+aGhyTsuICEFVnVb9x5FfMdwIDAQAB", False),
+    ("ejoleppdfgjdndddcjoehopknmlglojp", "nohbbkcmjcipcgehinijiolbcpjopjnc", False),
     # Release signing key fingerprint (the key itself: crates/tools/keys/vdm-release.asc)
     ("5826D399249DE856EA087D802E293C28E8A69D74", "9BCF08519A966D0A2463CA44B955B5CB8D346786", False),
     ("MDM_RELEASE_KEY", "VDM_RELEASE_KEY", False),

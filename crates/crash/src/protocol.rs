@@ -67,7 +67,7 @@ pub struct Freeze {
     pub main: bool,
     pub seconds: u64,
     /// How much the window thread ran while the frame went on (None: not measured, by an older
-    /// MDM). It tells a loop from a wait from a computer too busy to run MDM.
+    /// VDM). It tells a loop from a wait from a computer too busy to run VDM.
     #[serde(default)]
     pub busy: Option<Busy>,
     /// What the frame was doing when the watchdog saw it stop ("the tray icon"; empty: not
@@ -89,12 +89,12 @@ pub struct Busy {
     #[serde(default)]
     pub faults: Option<u64>,
     /// Page-ins in it: pages of the whole process read from disk, its code or its memory (macOS;
-    /// None elsewhere, or by an older MDM). Many mean the window waited for the disk (#1515).
+    /// None elsewhere, or by an older VDM). Many mean the window waited for the disk (#1515).
     #[serde(default)]
     pub pageins: Option<u64>,
 }
 
-/// What MDM had open and running (counts only: no addresses or file names).
+/// What VDM had open and running (counts only: no addresses or file names).
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
 pub struct AppState {
     pub downloads: usize,

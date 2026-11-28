@@ -3,7 +3,7 @@
 //!
 //! GitHub's API answers 60 requests an hour for each internet address without an account. On a
 //! network many people share (a mobile carrier's or an internet provider's shared address, a
-//! campus, an office), others use them up, and the API refuses MDM: "403 rate limit exceeded".
+//! campus, an office), others use them up, and the API refuses VDM: "403 rate limit exceeded".
 //! github.com's own pages aren't limited that way: `<repo>/releases/latest` redirects to the
 //! latest release's page (`<repo>/releases/tag/<tag>`), and each of its files is at
 //! `<repo>/releases/download/<tag>/<name>`. The API is asked first (it lists the files, with
@@ -96,7 +96,7 @@ pub fn file_at(raw: &str, repo: &str, tag: &str, path: &str) -> String {
 }
 
 /// The latest release's tag of `repo` on GitHub's pages at `web`: where `releases/latest`
-/// redirects. `client` follows no redirect ([`mdm_engine::hop_client`], or a client built with
+/// redirects. `client` follows no redirect ([`vdm_engine::hop_client`], or a client built with
 /// `redirect::Policy::none()`): each hop is read here, up to [`HOPS`], on `web`'s server only, so
 /// the release's page itself is never downloaded. A client that follows them works too (the tag is
 /// then read from where it ended).
@@ -189,7 +189,7 @@ struct ApiAsset {
 /// there shows when it is downloaded). When the pages fail too, the API's refusal is the error
 /// (the pages' failure is logged).
 pub(crate) async fn latest_release(
-    net: &mdm_engine::Options,
+    net: &vdm_engine::Options,
     api: &str,
     web: &str,
     repo: &str,
@@ -220,8 +220,8 @@ pub(crate) async fn latest_release(
     tracing::info!("{repo}: looking for its latest release on {page} instead (#1337)");
     let found = async {
         let url = url::Url::parse(&page).map_err(|e| Error::BadRelease(e.to_string()))?;
-        let hops = mdm_engine::hop_client(net, &url).map_err(|error| match error {
-            mdm_engine::Error::Adapter(a) => Error::Adapter(a),
+        let hops = vdm_engine::hop_client(net, &url).map_err(|error| match error {
+            vdm_engine::Error::Adapter(a) => Error::Adapter(a),
             error => Error::Download {
                 host: url.host_str().unwrap_or_default().to_owned(),
                 error,
@@ -285,7 +285,7 @@ mod tests {
     fn the_tag_is_read_from_the_release_page_address() {
         // As github.com redirects today (checked 2026-11-17).
         assert_eq!(
-            tag_from("https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.5.2"),
+            tag_from("https://github.com/mikailhossenimran/voltdownloadmanager/releases/tag/v0.5.2"),
             Some("v0.5.2".into())
         );
         assert_eq!(
@@ -334,11 +334,11 @@ mod tests {
         assert_eq!(
             download_url(
                 WEB,
-                "anefzaoui/misterdownloadmanager",
+                "mikailhossenimran/voltdownloadmanager",
                 "v0.6.0",
-                "MisterDownloadManager-0.6.0-setup-arm64.exe"
+                "VoltDownloadManager-0.6.0-setup-arm64.exe"
             ),
-            "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-setup-arm64.exe"
+            "https://github.com/mikailhossenimran/voltdownloadmanager/releases/download/v0.6.0/VoltDownloadManager-0.6.0-setup-arm64.exe"
         );
         assert_eq!(
             download_url(
@@ -367,18 +367,18 @@ mod tests {
         }
     }
 
-    const MDM: &str = "anefzaoui/misterdownloadmanager";
-    const ZIP: &str = "MisterDownloadManager-9.9.9-x64.zip";
-    const SETUP: &str = "MisterDownloadManager-9.9.9-setup.exe";
+    const VDM: &str = "mikailhossenimran/voltdownloadmanager";
+    const ZIP: &str = "VoltDownloadManager-9.9.9-x64.zip";
+    const SETUP: &str = "VoltDownloadManager-9.9.9-setup.exe";
 
     /// A release on the fake GitHub: its repository, its tag, its files as (name, fixture).
     type FakeRelease<'a> = (&'a str, &'a str, &'a [(&'a str, &'a str)]);
 
-    /// A lab server whose fake GitHub (`mdm_labserver`'s `github`) has `releases`; its API
+    /// A lab server whose fake GitHub (`vdm_labserver`'s `github`) has `releases`; its API
     /// refuses every request for its rate limit.
     async fn fake_github(
         releases: &[FakeRelease<'_>],
-    ) -> (mdm_labserver::LabServer, tempfile::TempDir) {
+    ) -> (vdm_labserver::LabServer, tempfile::TempDir) {
         let fixtures = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
         let dir = tempfile::tempdir().unwrap();
         for (repo, tag, files) in releases {
@@ -389,7 +389,7 @@ mod tests {
                 std::fs::copy(fixtures.join(fixture), root.join(tag).join(name)).unwrap();
             }
         }
-        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+        let lab = vdm_labserver::LabServer::start(vdm_labserver::Config {
             files: Some(dir.path().to_owned()),
             ..Default::default()
         })
@@ -400,38 +400,38 @@ mod tests {
 
     /// #1337 end to end: GitHub's API refuses for its rate limit, so the latest release is found
     /// on the pages (the tag `releases/latest` redirects to), and its file is downloaded and
-    /// checked as Update now checks it, against the release's list signed by MDM's key; a file
+    /// checked as Update now checks it, against the release's list signed by VDM's key; a file
     /// that isn't the one the list names is still refused. yt-dlp's real signed list is fetched
     /// the same way and passes yt-dlp's key.
     #[tokio::test]
     async fn a_rate_limited_api_gives_way_to_the_release_pages() {
-        let mdm_files: &[(&str, &str)] = &[
-            ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
-            ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
+        let vdm_files: &[(&str, &str)] = &[
+            ("SHA256SUMS.txt", "vdm-SHA256SUMS.txt"),
+            ("SHA256SUMS.txt.sig", "vdm-SHA256SUMS.txt.sig"),
             (ZIP, ZIP),
             // Not what the signed list says it is.
-            (SETUP, "mdm-SHA256SUMS.txt"),
+            (SETUP, "vdm-SHA256SUMS.txt"),
         ];
         let ytdlp_files: &[(&str, &str)] = &[
             ("SHA2-256SUMS", "SHA2-256SUMS"),
             ("SHA2-256SUMS.sig", "SHA2-256SUMS.sig"),
         ];
         let (lab, _dir) = fake_github(&[
-            (MDM, "v9.9.9", mdm_files),
+            (VDM, "v9.9.9", vdm_files),
             ("yt-dlp/yt-dlp", "2026.10.26", ytdlp_files),
         ])
         .await;
-        let net = crate::net(mdm_engine::Proxy::None);
-        let api = lab.url(&format!("/gh/api/repos/{MDM}/releases/latest"));
+        let net = crate::net(vdm_engine::Proxy::None);
+        let api = lab.url(&format!("/gh/api/repos/{VDM}/releases/latest"));
         let web = lab.url("/gh/web");
         let names = ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", ZIP, SETUP];
-        let found = latest_release(&net, &api, &web, MDM, &names).await.unwrap();
+        let found = latest_release(&net, &api, &web, VDM, &names).await.unwrap();
         assert_eq!(found.tag, "v9.9.9");
         assert_eq!(
             found.files[2],
             (
                 ZIP.to_owned(),
-                format!("{web}/{MDM}/releases/download/v9.9.9/{ZIP}")
+                format!("{web}/{VDM}/releases/download/v9.9.9/{ZIP}")
             )
         );
         // The API first, then the release's page by its redirect, never the page itself.
@@ -439,8 +439,8 @@ mod tests {
         assert_eq!(
             paths,
             [
-                format!("/gh/api/repos/{MDM}/releases/latest"),
-                format!("/gh/web/{MDM}/releases/latest"),
+                format!("/gh/api/repos/{VDM}/releases/latest"),
+                format!("/gh/web/{VDM}/releases/latest"),
             ]
         );
         // Downloaded and checked as Update now does: the signed list, then the file.
@@ -485,7 +485,7 @@ mod tests {
             &client,
             &url("SHA2-256SUMS"),
             &url("SHA2-256SUMS.sig"),
-            crate::signed_by_mdm,
+            crate::signed_by_vdm,
         )
         .await;
         assert!(matches!(other, Err(Error::BadSignature)), "{other:?}");
@@ -497,7 +497,7 @@ mod tests {
     #[tokio::test]
     async fn when_the_pages_fail_too_the_rate_limit_is_the_error() {
         let (lab, _dir) = fake_github(&[]).await;
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(vdm_engine::Proxy::None);
         let api = lab.url("/gh/api/repos/x/y/releases/latest");
         let err = latest_release(&net, &api, &lab.url("/gh/web"), "x/y", &["a"])
             .await
@@ -506,7 +506,7 @@ mod tests {
             err.network(),
             Some((
                 "127.0.0.1".to_owned(),
-                mdm_engine::fault::Fault::Status(403)
+                vdm_engine::fault::Fault::Status(403)
             )),
             "{err:?}"
         );
@@ -522,13 +522,13 @@ mod tests {
             r#"{"tag_name":"v1.0.0","assets":[{"name":"a.zip","browser_download_url":"https://example.invalid/a.zip","digest":"sha256:00ff"},{"name":"b.zip","browser_download_url":"https://example.invalid/b.zip"}]}"#,
         )
         .unwrap();
-        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+        let lab = vdm_labserver::LabServer::start(vdm_labserver::Config {
             files: Some(dir.path().to_owned()),
             ..Default::default()
         })
         .await
         .unwrap();
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(vdm_engine::Proxy::None);
         let web = lab.url("/gh/web");
         let found = latest_release(&net, &lab.url("/files/latest.json"), &web, "x/y", &["b"])
             .await

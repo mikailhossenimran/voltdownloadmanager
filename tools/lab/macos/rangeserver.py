@@ -1,4 +1,4 @@
-"""A folder served over HTTP with byte ranges, for checking a built MDM where no lab server was built
+"""A folder served over HTTP with byte ranges, for checking a built VDM where no lab server was built
 (dmg-check.sh tests the release's .dmg on a runner that builds nothing). Python's standard library
 only; 127.0.0.1 only.
 

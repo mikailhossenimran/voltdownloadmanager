@@ -1,5 +1,5 @@
 //! The browser extension's offer: at each start, until a browser's extension has reached the
-//! app (the native host notes it: mdm_ipc::extension::seen), a window lists the browsers
+//! app (the native host notes it: vdm_ipc::extension::seen), a window lists the browsers
 //! installed and opens the extension's page in the one picked (addons.mozilla.org for Firefox
 //! and its family, the Chrome Web Store for Chrome, Edge, Brave, Opera and Vivaldi), with the
 //! tutorial that adds it by hand as the fallback. Chrome may ask by itself too: registering the
@@ -11,7 +11,7 @@
 //!
 //! Where it stands (the browsers' folders, the extension's notes) is read beside the window,
 //! never on its thread (#1218): a browser's folder can take seconds to answer (a sleeping disk,
-//! a network home folder, macOS asking the person whether MDM may read another app's data), and
+//! a network home folder, macOS asking the person whether VDM may read another app's data), and
 //! the window shows what it read last meanwhile.
 
 use std::path::PathBuf;
@@ -36,8 +36,8 @@ const SAFARI: &str = "Apple Safari";
 pub fn worth_asking(settings: &crate::settings::Settings) -> bool {
     !settings.extension_never_ask
         && settings.advanced_integration
-        && mdm_ipc::portable_dir().is_none()
-        && !mdm_ipc::extension::seen()
+        && vdm_ipc::portable_dir().is_none()
+        && !vdm_ipc::extension::seen()
 }
 
 pub struct Extension {
@@ -73,11 +73,11 @@ const FIRST_WAIT: Duration = Duration::from_millis(100);
 struct Status {
     /// A browser's extension has reached the app.
     connected: bool,
-    /// The browsers whose extension has (Options' names, mdm_ipc::extension::seen_browsers).
+    /// The browsers whose extension has (Options' names, vdm_ipc::extension::seen_browsers).
     seen: Vec<String>,
     /// The browsers can find the app (the native host is registered).
     registered: bool,
-    /// macOS kept MDM out of a browser's folder, when reading it or setting it up.
+    /// macOS kept VDM out of a browser's folder, when reading it or setting it up.
     refused: Option<Refused>,
 }
 
@@ -88,7 +88,7 @@ impl Status {
         let registration = registration();
         let registered = registration == Registration::Ready;
         Status {
-            connected: mdm_ipc::extension::seen(),
+            connected: vdm_ipc::extension::seen(),
             seen: seen_names(),
             registered,
             refused: if registered {
@@ -116,7 +116,7 @@ fn is_seen(seen: &[String], row: &str) -> bool {
 /// A row for a browser of Firefox's family (Firefox, Zen, LibreWolf …): it gets the add-on's
 /// page on addons.mozilla.org, not the Chrome Web Store.
 fn is_gecko(row: &str) -> bool {
-    mdm_ipc::browsers::named(row).is_some_and(|b| b.family == mdm_ipc::browsers::Family::Gecko)
+    vdm_ipc::browsers::named(row).is_some_and(|b| b.family == vdm_ipc::browsers::Family::Gecko)
 }
 
 impl Extension {
@@ -164,7 +164,7 @@ impl Extension {
 
         // The table's order (Chrome first, its button the accent one), others after.
         browsers.sort_by_key(|(n, _)| {
-            mdm_ipc::browsers::BROWSERS
+            vdm_ipc::browsers::BROWSERS
                 .iter()
                 .position(|b| b.name == n.as_str())
                 .unwrap_or(usize::MAX)
@@ -233,7 +233,7 @@ impl Extension {
             ctx,
             "extension",
             // i18n: title of the window that offers the browser extension
-            "Add Mister Download Manager to your browser",
+            "Add Volt Download Manager to your browser",
             [W, h + extra],
             false,
             winui::BG(),
@@ -284,7 +284,7 @@ impl Extension {
         // tutorial, which adds it by hand.
         by_hand(ui, &p, o.x + 18.0, o.y + y + 17.0);
         // As wide as their labels in this language (#192), Don't ask again only while no
-        // extension has reached MDM.
+        // extension has reached VDM.
         let row: Vec<(&str, f32)> = if connected {
             vec![("Close", 90.0)]
         } else {
@@ -348,7 +348,7 @@ impl Extension {
 
     /// A row per browser with the button that adds the extension to it, from English `top`, and
     /// where it stands under them, `w` wide from English origin `o`: this window's, or the first
-    /// start's setup (setup.rs). Whether a browser's extension has reached MDM, and how many lines
+    /// start's setup (setup.rs). Whether a browser's extension has reached VDM, and how many lines
     /// the paragraph of where it stands took (three are planned).
     fn content(
         &mut self,
@@ -376,11 +376,11 @@ impl Extension {
         // One row per browser: its name, and the button that opens the extension's page in it:
         // Firefox's on addons.mozilla.org, the Chrome Web Store's for the others (the tutorial
         // while STORE_ID is a placeholder, as in a build of its own).
-        let store = mdm_ipc::extension::store_page();
+        let store = vdm_ipc::extension::store_page();
         for (k, (name, program)) in self.browsers.iter().enumerate() {
             let y = top + k as f32 * ROW;
             let page = if is_gecko(name) {
-                Some(mdm_ipc::extension::FIREFOX_PAGE.to_owned())
+                Some(vdm_ipc::extension::FIREFOX_PAGE.to_owned())
             } else {
                 store.clone()
             };
@@ -390,7 +390,7 @@ impl Extension {
             } else {
                 name.as_str()
             };
-            // Its logo before its name, beside the name's line (a globe for one MDM has no logo
+            // Its logo before its name, beside the name's line (a globe for one VDM has no logo
             // for, and for "Your browser").
             winui::browser_icon(
                 ui,
@@ -429,7 +429,7 @@ impl Extension {
                 winui::buttons_to_right(&p, w - 18.0, 8.0, &[(label, 150.0)], 220.0)[0];
             // This browser's extension is there already: said, before its button.
             if is_seen(&seen, name) {
-                // i18n: in the browser extension's window, beside a browser whose extension reached MDM
+                // i18n: in the browser extension's window, beside a browser whose extension reached VDM
                 let conn = crate::i18n::t("Connected");
                 // A drawn check before it (#2008), the same on every system.
                 let conn_rc = winui::marked_text_right(
@@ -485,7 +485,7 @@ impl Extension {
             } else if add.clicked() {
                 // No store page: the tutorial on the website, in the interface language.
                 let url = page.clone().unwrap_or_else(|| {
-                    crate::help::page_url(mdm_ipc::extension::GUIDE_DOC, crate::i18n::code())
+                    crate::help::page_url(vdm_ipc::extension::GUIDE_DOC, crate::i18n::code())
                 });
                 let url = url.as_str();
                 match program {
@@ -510,11 +510,11 @@ impl Extension {
             // As wide as its label in this language (#192); the paragraph ends 10 px before it.
             let (fix_x, fix_w) =
                 winui::buttons_to_right(&p, w - 18.0, 8.0, &[("Set it up", 110.0)], 180.0)[0];
-            // macOS kept MDM out of a browser's folder (#1218, #1173): what to allow, and where.
+            // macOS kept VDM out of a browser's folder (#1218, #1173): what to allow, and where.
             let why = match &refused {
                 Some(refused) => format!("{} {}", refused_line(refused), refused_how()),
                 None => crate::i18n::t(
-                    "Browser integration isn't set up on this computer, so no browser can reach Mister Download Manager yet.",
+                    "Browser integration isn't set up on this computer, so no browser can reach Volt Download Manager yet.",
                 )
                 .to_owned(),
             };
@@ -532,7 +532,7 @@ impl Extension {
             let fix = winui::button(
                 ui,
                 r(o, fix_x, y - 4.0, fix_w, 25.0),
-                // i18n: button in the browser extension's window: register MDM's helper with the browsers
+                // i18n: button in the browser extension's window: register VDM's helper with the browsers
                 "Set it up",
                 ButtonKind::Accent,
                 false,
@@ -545,7 +545,7 @@ impl Extension {
         let (line, color) = if !registered {
             (String::new(), muted)
         } else if !known {
-            // i18n: in the browser extension's window, while it reads whether the browsers can reach MDM (a moment, usually)
+            // i18n: in the browser extension's window, while it reads whether the browsers can reach VDM (a moment, usually)
             (crate::i18n::t("Checking...").to_owned(), muted)
         } else if connected {
             (
@@ -597,7 +597,7 @@ const PAGE_TOP: f32 = 12.0;
 /// The fallback, when a store can't be used (a managed browser, a store turned off): the link to
 /// the tutorial that adds it by hand, at English `x` and `baseline`.
 fn by_hand(ui: &Ui, p: &egui::Painter, x: f32, baseline: f32) {
-    if mdm_ipc::extension::store_page().is_some()
+    if vdm_ipc::extension::store_page().is_some()
         && winui::link(
             ui,
             p,
@@ -608,7 +608,7 @@ fn by_hand(ui: &Ui, p: &egui::Painter, x: f32, baseline: f32) {
             "by-hand",
         )
     {
-        crate::help::open_page(mdm_ipc::extension::GUIDE_DOC);
+        crate::help::open_page(vdm_ipc::extension::GUIDE_DOC);
     }
 }
 
@@ -756,12 +756,12 @@ const STEPS: [&str; 8] = [
     // i18n: step 7 of turning on the Safari extension; the quoted tab name is what Safari's settings show in this language: use Apple's own word for it, or keep the English name when unsure
     "Switch to the \"Extensions\" tab (the puzzle piece).",
     // i18n: step 8 of turning on the Safari extension
-    "Turn on \"Mister Download Manager\" and allow it on all websites.",
+    "Turn on \"Volt Download Manager\" and allow it on all websites.",
 ];
 
 /// The browsers whose extension reached the app, by Options' names.
 fn seen_names() -> Vec<String> {
-    mdm_ipc::extension::seen_browsers()
+    vdm_ipc::extension::seen_browsers()
         .into_iter()
         .map(|(b, _)| b)
         .collect()
@@ -774,7 +774,7 @@ pub enum Registration {
     Ready,
     /// A browser's folder (or the registry) has no manifest.
     Missing,
-    /// No browser MDM knows was found to register with (Linux and macOS find them by their
+    /// No browser VDM knows was found to register with (Linux and macOS find them by their
     /// folders; Windows registers for every browser at once).
     #[cfg_attr(windows, allow(dead_code))]
     NoBrowser,
@@ -788,10 +788,10 @@ pub enum Registration {
     /// WOW6432Node), which the browsers read before the 64-bit one, leads nowhere or elsewhere
     /// than it (what it leads to): the right entry is never read.
     #[cfg_attr(unix, allow(dead_code))]
-    InTheWay(String, mdm_ipc::browsers::Holder),
-    /// macOS refused to let MDM read this browser folder ("Operation not permitted", #1218):
+    InTheWay(String, vdm_ipc::browsers::Holder),
+    /// macOS refused to let VDM read this browser folder ("Operation not permitted", #1218):
     /// its protection of other apps' data. Other systems never say it (their folders don't
-    /// refuse that way); an off-screen test copy can, for its screenshots (MDM_TEST_REFUSED).
+    /// refuse that way); an off-screen test copy can, for its screenshots (VDM_TEST_REFUSED).
     Refused(PathBuf),
 }
 
@@ -799,21 +799,21 @@ pub enum Registration {
 /// browsers look, and the helper they name. It reads the browsers' folders, which can take
 /// seconds (#1218): never on the window's thread ([`Status::read`], [`Tester`]).
 ///
-/// Off-screen test copies only: MDM_TEST_SLOW_REGISTRATION=<seconds> makes it take that long
-/// first (a folder that doesn't answer), MDM_TEST_REFUSED=<folder> says macOS refused that one.
+/// Off-screen test copies only: VDM_TEST_SLOW_REGISTRATION=<seconds> makes it take that long
+/// first (a folder that doesn't answer), VDM_TEST_REFUSED=<folder> says macOS refused that one.
 pub fn registration() -> Registration {
     if crate::offscreen() {
-        if let Some(secs) = std::env::var("MDM_TEST_SLOW_REGISTRATION")
+        if let Some(secs) = std::env::var("VDM_TEST_SLOW_REGISTRATION")
             .ok()
             .and_then(|s| s.trim().parse::<f64>().ok())
             .filter(|s| s.is_finite() && *s > 0.0)
         {
             tracing::info!(
-                "browser integration: a slow read ({secs} s, MDM_TEST_SLOW_REGISTRATION)"
+                "browser integration: a slow read ({secs} s, VDM_TEST_SLOW_REGISTRATION)"
             );
             std::thread::sleep(Duration::from_secs_f64(secs.min(600.0)));
         }
-        if let Some(folder) = std::env::var_os("MDM_TEST_REFUSED").filter(|f| !f.is_empty()) {
+        if let Some(folder) = std::env::var_os("VDM_TEST_REFUSED").filter(|f| !f.is_empty()) {
             return Registration::Refused(PathBuf::from(folder));
         }
     }
@@ -823,8 +823,8 @@ pub fn registration() -> Registration {
     return crate::unix::host_registration();
 }
 
-/// macOS kept MDM out of a browser's folder ("Operation not permitted", EPERM, #1218, #1173):
-/// which browser's (its name in the app; empty when the folder is no browser's MDM knows by
+/// macOS kept VDM out of a browser's folder ("Operation not permitted", EPERM, #1218, #1173):
+/// which browser's (its name in the app; empty when the folder is no browser's VDM knows by
 /// name), and the folder.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Refused {
@@ -844,13 +844,13 @@ impl Refused {
     }
 }
 
-/// The browser whose folder `path` is in (under `Library/Application Support/`, as MDM's table
+/// The browser whose folder `path` is in (under `Library/Application Support/`, as VDM's table
 /// names its data and host folders on macOS: `Google/Chrome/NativeMessagingHosts` is Chrome's,
 /// `Mozilla/...` Firefox's), None for another folder.
 fn browser_of_folder(path: &str) -> Option<&'static str> {
     const SUPPORT: &str = "Library/Application Support/";
     let under = &path[path.rfind(SUPPORT)? + SUPPORT.len()..];
-    mdm_ipc::browsers::BROWSERS
+    vdm_ipc::browsers::BROWSERS
         .iter()
         .find(|b| {
             b.mac_data.iter().chain(b.mac_hosts.iter()).any(|d| {
@@ -863,7 +863,7 @@ fn browser_of_folder(path: &str) -> Option<&'static str> {
 }
 
 /// Whether the native host's error `error` (its `--register`, or the window's own) says macOS
-/// kept MDM out of a browser's folder: "<folder>: Operation not permitted (os error 1)", the
+/// kept VDM out of a browser's folder: "<folder>: Operation not permitted (os error 1)", the
 /// folder under `Library/Application Support/`. Only on macOS (`macos`): elsewhere EPERM means
 /// other things, and the error is shown as it is.
 fn refused_in(error: &str, macos: bool) -> Option<Refused> {
@@ -875,7 +875,7 @@ fn refused_in(error: &str, macos: bool) -> Option<Refused> {
     let at = error.find(EPERM)?;
     let before = &error[..at];
     let head = &before[..before.rfind("/Library/Application Support/")?];
-    // The folder starts after the words before it ("misterdownloadmanager-nmhost: /Users/…"),
+    // The folder starts after the words before it ("voltdownloadmanager-nmhost: /Users/…"),
     // or the error before it ("…; /Users/…").
     let start = [head.rfind(": "), head.rfind("; ")]
         .into_iter()
@@ -885,7 +885,7 @@ fn refused_in(error: &str, macos: bool) -> Option<Refused> {
     Some(Refused::at(std::path::Path::new(before[start..].trim())))
 }
 
-/// macOS keeping MDM out of a browser's folder now: the folder it refused to read, else the last
+/// macOS keeping VDM out of a browser's folder now: the folder it refused to read, else the last
 /// Set it up's error, if it says so.
 fn refused_now(registration: &Registration) -> Option<Refused> {
     match registration {
@@ -894,15 +894,15 @@ fn refused_now(registration: &Registration) -> Option<Refused> {
     }
 }
 
-/// What macOS refusing a folder means, in a line: "macOS keeps MDM out of Google Chrome's folder".
+/// What macOS refusing a folder means, in a line: "macOS keeps VDM out of Google Chrome's folder".
 fn refused_line(refused: &Refused) -> String {
     if refused.browser.is_empty() {
-        // i18n: a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write a browser's folder (where the browser finds MDM's helper)
-        crate::i18n::t("macOS keeps Mister Download Manager out of a browser's folder.").to_owned()
+        // i18n: a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let VDM read or write a browser's folder (where the browser finds VDM's helper)
+        crate::i18n::t("macOS keeps Volt Download Manager out of a browser's folder.").to_owned()
     } else {
         crate::i18n::fmt(
-            // i18n: a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write {browser}'s folder (where the browser finds MDM's helper); {browser} is a browser's name
-            crate::i18n::t("macOS keeps Mister Download Manager out of {browser}'s folder."),
+            // i18n: a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let VDM read or write {browser}'s folder (where the browser finds VDM's helper); {browser} is a browser's name
+            crate::i18n::t("macOS keeps Volt Download Manager out of {browser}'s folder."),
             &[("browser", &refused.browser)],
         )
     }
@@ -913,9 +913,9 @@ fn refused_line(refused: &Refused) -> String {
 /// apps", Apple's Platform Support guide; the prompt macOS shows is "… would like to access data
 /// from other apps").
 fn refused_how() -> &'static str {
-    // i18n: under "macOS keeps Mister Download Manager out of …'s folder" (Test browser integration, the browser extension's window): how to allow it. The quoted words and System Settings → Privacy & Security → Full Disk Access are macOS's own: use Apple's words in this language, or keep the English ones when unsure
+    // i18n: under "macOS keeps Volt Download Manager out of …'s folder" (Test browser integration, the browser extension's window): how to allow it. The quoted words and System Settings → Privacy & Security → Full Disk Access are macOS's own: use Apple's words in this language, or keep the English ones when unsure
     crate::i18n::t(
-        "If macOS asks whether it may access data from other apps, allow it. Or turn on Mister Download Manager in System Settings → Privacy & Security → Full Disk Access. Then press Set it up.",
+        "If macOS asks whether it may access data from other apps, allow it. Or turn on Volt Download Manager in System Settings → Privacy & Security → Full Disk Access. Then press Set it up.",
     )
 }
 
@@ -988,7 +988,7 @@ pub fn temporary_copy() -> bool {
         let program = image
             .map(PathBuf::from)
             .or_else(|| std::env::current_exe().ok());
-        program.is_some_and(|p| mdm_ipc::browsers::in_temporary_folder(&p))
+        program.is_some_and(|p| vdm_ipc::browsers::in_temporary_folder(&p))
     })
 }
 
@@ -999,10 +999,10 @@ pub fn temporary_copy() -> bool {
 /// none yet.
 pub fn repair_at_start() {
     // An off-screen test copy repairs nothing, unless a test registry stands in for the real
-    // one (#1688, `mdm_ipc::browsers::test_registry`: Windows only).
+    // one (#1688, `vdm_ipc::browsers::test_registry`: Windows only).
     let test_copy =
-        crate::offscreen() && !(cfg!(windows) && mdm_ipc::browsers::test_registry().is_some());
-    if mdm_ipc::portable_dir().is_some() || test_copy {
+        crate::offscreen() && !(cfg!(windows) && vdm_ipc::browsers::test_registry().is_some());
+    if vdm_ipc::portable_dir().is_some() || test_copy {
         return;
     }
     if temporary_copy() {
@@ -1048,7 +1048,7 @@ pub fn set_up(ctx: &egui::Context) {
                     .map_err(|e| e.to_string())
                     .and_then(|exe| {
                         run_host(
-                            &exe.with_file_name("misterdownloadmanager-nmhost.exe"),
+                            &exe.with_file_name("voltdownloadmanager-nmhost.exe"),
                             "--register",
                             SET_UP_LIMIT,
                         )
@@ -1140,7 +1140,7 @@ pub fn checks(advanced: bool) -> Vec<Check> {
             Some("options"),
         ),
         check(
-            mdm_ipc::portable_dir().is_none(),
+            vdm_ipc::portable_dir().is_none(),
             // i18n: a check of Test browser integration: a portable copy can't be connected
             "This is the installed copy, not a portable one",
             Some("not-installed"),
@@ -1149,7 +1149,7 @@ pub fn checks(advanced: bool) -> Vec<Check> {
     if temporary_copy() {
         out.push(check(
             false,
-            // i18n: a check of Test browser integration: MDM was started from inside a zip (or from the temporary folder), which is deleted after it quits, so it can't be connected to the browsers
+            // i18n: a check of Test browser integration: VDM was started from inside a zip (or from the temporary folder), which is deleted after it quits, so it can't be connected to the browsers
             "This copy runs from a temporary folder that will be deleted",
             Some("not-installed"),
         ));
@@ -1158,21 +1158,21 @@ pub fn checks(advanced: bool) -> Vec<Check> {
     out.push(match &registration {
         Registration::Ready | Registration::Missing => check(
             registration == Registration::Ready,
-            // i18n: a check of Test browser integration: the browsers find MDM's helper program
-            "The browsers can find Mister Download Manager",
+            // i18n: a check of Test browser integration: the browsers find VDM's helper program
+            "The browsers can find Volt Download Manager",
             Some("not-installed"),
         ),
         Registration::NoBrowser => check(
             false,
-            // i18n: a check of Test browser integration (Linux, macOS): MDM found no browser it can connect to (one installed as a Flatpak isn't found)
-            "No browser MDM can connect to was found",
+            // i18n: a check of Test browser integration (Linux, macOS): VDM found no browser it can connect to (one installed as a Flatpak isn't found)
+            "No browser VDM can connect to was found",
             Some("not-installed"),
         ),
         Registration::HelperMissing(path) => {
             tracing::warn!("browser integration: {} is missing", path.display());
             check(
                 false,
-                // i18n: a check of Test browser integration: the browsers are set up, but the small helper program they start (misterdownloadmanager-nmhost) is gone
+                // i18n: a check of Test browser integration: the browsers are set up, but the small helper program they start (voltdownloadmanager-nmhost) is gone
                 "The helper program the browsers start is missing",
                 Some("not-installed"),
             )
@@ -1182,7 +1182,7 @@ pub fn checks(advanced: bool) -> Vec<Check> {
             let folder = manifest.parent().unwrap_or(manifest);
             Check {
                 ok: false,
-                // i18n: a check of Test browser integration: the browsers are pointed at a copy of MDM that was deleted (often one started from inside a zip); that copy's folder shows on the line under it
+                // i18n: a check of Test browser integration: the browsers are pointed at a copy of VDM that was deleted (often one started from inside a zip); that copy's folder shows on the line under it
                 text: crate::i18n::t("The browsers are set up for a copy that is gone:").to_owned(),
                 why: Some("not-installed"),
                 detail: Some(folder.display().to_string()),
@@ -1191,19 +1191,19 @@ pub fn checks(advanced: bool) -> Vec<Check> {
             }
         }
         Registration::InTheWay(entry, read) => {
-            use mdm_ipc::browsers::Holder;
+            use vdm_ipc::browsers::Holder;
             let (Holder::Alive(leads) | Holder::ManifestGone(leads) | Holder::ProgramGone(leads)) =
                 read;
             Check {
                 ok: false,
-                // i18n: a check of Test browser integration (Windows), one short line: an older registry entry for MDM's helper is in the way of the right one; the entry and where it leads show on the line under it
+                // i18n: a check of Test browser integration (Windows), one short line: an older registry entry for VDM's helper is in the way of the right one; the entry and where it leads show on the line under it
                 text: crate::i18n::t("An older registry entry is in the way:").to_owned(),
                 why: Some("not-installed"),
                 detail: Some(format!("{entry} → {}", leads.display())),
                 how: Some(
-                    // i18n: under "An older registry entry is in the way" (Test browser integration, Windows): the entry is in the part of the registry 32-bit programs use, which the browsers read before the right entry; it leads to another copy of MDM or to one that was deleted; then what the Set it up button does about it
+                    // i18n: under "An older registry entry is in the way" (Test browser integration, Windows): the entry is in the part of the registry 32-bit programs use, which the browsers read before the right entry; it leads to another copy of VDM or to one that was deleted; then what the Set it up button does about it
                     crate::i18n::t(
-                        "The browsers read it before the right one, and it leads to another copy of Mister Download Manager or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.",
+                        "The browsers read it before the right one, and it leads to another copy of Volt Download Manager or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.",
                     )
                     .to_owned(),
                 ),
@@ -1244,17 +1244,17 @@ pub fn checks(advanced: bool) -> Vec<Check> {
             browser: None,
         });
     }
-    let seen = mdm_ipc::extension::seen_browsers();
+    let seen = vdm_ipc::extension::seen_browsers();
     if seen.is_empty() {
         out.push(check(
             false,
-            // i18n: a check of Test browser integration: no browser's extension has reached MDM
+            // i18n: a check of Test browser integration: no browser's extension has reached VDM
             "No browser's extension has connected yet",
             None,
         ));
     }
     for (browser, version) in seen {
-        // Its logo before the line (a globe for one that gave no name, or one MDM has no logo
+        // Its logo before the line (a globe for one that gave no name, or one VDM has no logo
         // for).
         let logo = Some(browser.clone());
         let name = if browser.is_empty() {
@@ -1323,7 +1323,7 @@ mod tests {
         assert!(is_seen(&[SAFARI.to_owned()], SAFARI));
         assert_eq!(SAFARI, "Apple Safari");
         assert!(
-            mdm_ipc::capture::browser_of(
+            vdm_ipc::capture::browser_of(
                 "Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15"
             ) == SAFARI
         );
@@ -1450,9 +1450,9 @@ mod tests {
     fn a_folder_macos_refused_is_named_with_its_browser() {
         let chrome = "/Users/a b/Library/Application Support/Google/Chrome/NativeMessagingHosts";
         let error = format!(
-            "/Applications/Mister Download Manager.app/Contents/MacOS/misterdownloadmanager-nmhost \
-             --repair: exit status: 1: registered com.misterdownloadmanager.host in /Users/a b/\
-             Library/Application Support/Vivaldi/NativeMessagingHosts misterdownloadmanager-nmhost: \
+            "/Applications/Volt Download Manager.app/Contents/MacOS/voltdownloadmanager-nmhost \
+             --repair: exit status: 1: registered com.voltdownloadmanager.host in /Users/a b/\
+             Library/Application Support/Vivaldi/NativeMessagingHosts voltdownloadmanager-nmhost: \
              {chrome}: Operation not permitted (os error 1)"
         );
         let refused = refused_in(&error, true).unwrap();
@@ -1488,7 +1488,7 @@ mod tests {
         );
     }
 
-    /// The browser of a folder, by MDM's table: each of Chrome's channels has a folder of its
+    /// The browser of a folder, by VDM's table: each of Chrome's channels has a folder of its
     /// own, all Chrome's; Brave's hosts folder is Chrome's; another folder is none.
     #[test]
     fn folders_name_their_browser() {
@@ -1520,11 +1520,11 @@ mod tests {
         println!("{line}\n{unknown}\n{}", refused_how());
         assert_eq!(
             line,
-            "macOS keeps Mister Download Manager out of Google Chrome's folder."
+            "macOS keeps Volt Download Manager out of Google Chrome's folder."
         );
         assert_eq!(
             unknown,
-            "macOS keeps Mister Download Manager out of a browser's folder."
+            "macOS keeps Volt Download Manager out of a browser's folder."
         );
         assert!(refused_how().contains("Privacy & Security → Full Disk Access"));
         let check = refused_check(&chrome);

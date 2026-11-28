@@ -4,9 +4,9 @@
     "name": "__MSG_name__",
     "version": "0.1.0",
     "description": "__MSG_description__",
-    "homepage_url": "https://misterdownloadmanager.com/",
+    "homepage_url": "https://vdm.mikaillab.com/",
     "minimum_chrome_version": "116",
-    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7cH/G9UJ3dVEuG290lFBuVoSaGysWGwchytUKOb3EQAgRyV8AOF7HkzfHZnEtppceD+7E8DrEhn8n5SsC5oEOzSJEo3fd3bL8NtKOaJhso5FfIA4jsp5xBQl1mghJQqQcZuJe5H2atrf64dIJHN1FUEFXrY/vOmOdG7AYntdUmOd6eUJwA+jCvPdQCwOd3IeJ0gJl6exg2xAZeCgB/Ps0mqrApspnuLwpEllaiApMbQOrYh3SeYpI2cfJnHaYWYrSNl7i8Wu8mtNA1nKyKnQxZlOktU4mDtvtSRWdfSCm7rApzKByGbBLqbX+DB3dqxaWFnSb43Aa+hscVvlRhSuLwIDAQAB",
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5nXelHq8S+zh9zfJj6xfMsQyrMrBXaC9AQ/JmqdVx8SLpg4wkleOVg05W1C/h+S0qDWGWv88n+u06/MrxwcUh5Ng22BtX7sfUOeHU2oC/7rg63Q57pblEjxWWDZpdZn6546P/0b2nZqh78F+PSLohukYmboHNiyBhUPDWKNMXtnX7lwIUaTFog8cV6o+f0MJihEtwwdcpVlNbG3Lq5Ljrk2o5JyoGDqpi9/lPwV9gsrkQux2gJNjfOMYPIT4OZ0oQpvY4U6yykEvRxvC8ukU0cTj7pO++WrGo0k1w2ggqLeaREU7qiHLZ3wNzfcsis+aGhyTsuICEFVnVb9x5FfMdwIDAQAB",
     "permissions": [
         "downloads",
         "contextMenus",

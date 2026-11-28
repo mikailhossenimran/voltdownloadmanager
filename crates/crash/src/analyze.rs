@@ -22,7 +22,7 @@ pub struct Frame {
     pub function: Option<String>,
     pub file: Option<String>,
     pub line: Option<u32>,
-    /// The module's file name ("misterdownloadmanager.exe", "ntdll.dll").
+    /// The module's file name ("voltdownloadmanager.exe", "ntdll.dll").
     pub module: Option<String>,
     /// The address within the module (what maps it back to the symbols later).
     pub offset: u64,
@@ -198,7 +198,7 @@ fn from_state(state: &minidump_processor::ProcessState) -> Analysis {
 }
 
 /// The reason of a dump asked for: crash-handler's simulated exception (Windows' user code
-/// 0x0cca11ed, macOS' simulated exception) or the signal MDM simulates on Linux (SIGUSR2).
+/// 0x0cca11ed, macOS' simulated exception) or the signal VDM simulates on Linux (SIGUSR2).
 fn is_requested(reason: &str) -> bool {
     let r = reason.to_ascii_lowercase();
     r.contains("0x0cca11ed")
@@ -291,11 +291,11 @@ mod tests {
     fn a_module_without_its_name_finds_its_symbols_by_id() {
         let store = tempfile::tempdir().unwrap();
         let id = "DE257B5D861C3C3788B9A77E9E4B137A0";
-        let dir = store.path().join("misterdownloadmanager").join(id);
+        let dir = store.path().join("voltdownloadmanager").join(id);
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(
-            dir.join("misterdownloadmanager.sym"),
-            format!("MODULE Mac arm64 {id} misterdownloadmanager\nFUNC 24220 6c 0 torrent_tick\n"),
+            dir.join("voltdownloadmanager.sym"),
+            format!("MODULE Mac arm64 {id} voltdownloadmanager\nFUNC 24220 6c 0 torrent_tick\n"),
         )
         .unwrap();
         let module = breakpad_symbols::SimpleModule::new("<Unknown>", id.parse().unwrap());
@@ -316,7 +316,7 @@ mod tests {
 
     #[test]
     fn file_names_from_either_kind_of_path() {
-        assert_eq!(super::file_name(r"C:\Program Files\MDM\mdm.exe"), "mdm.exe");
+        assert_eq!(super::file_name(r"C:\Program Files\VDM\vdm.exe"), "vdm.exe");
         assert_eq!(super::file_name("/usr/lib/libc.so.6"), "libc.so.6");
         assert_eq!(super::file_name("plain"), "plain");
     }

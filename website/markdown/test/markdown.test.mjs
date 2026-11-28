@@ -6,10 +6,10 @@ import fs from "node:fs";
 import { handle, markdownPath, quality, wantsMarkdown, estimateTokens } from "../src/markdown.js";
 import worker from "../src/worker.js";
 
-const SITE = "https://misterdownloadmanager.com";
+const SITE = "https://vdm.mikaillab.com";
 const PAGES = {
   "/": "<html>home</html>",
-  "/index.md": "# Mister Download Manager\n\nThe home page.\n",
+  "/index.md": "# Volt Download Manager\n\nThe home page.\n",
   "/download.html": "<html>download</html>",
   "/download.md": "# Download\n",
   "/help/": "<html>help</html>",

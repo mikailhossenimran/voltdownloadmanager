@@ -19,9 +19,9 @@ fn main() {
     if windows && std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
         println!("cargo:rustc-link-arg-bins=/SUBSYSTEM:WINDOWS,5.02");
         // OpenGL's DLL is loaded at its first use, not as the program starts (#476): where there
-        // is no graphics card, MDM can load Mesa's software OpenGL (llvmpipe) from its data
+        // is no graphics card, VDM can load Mesa's software OpenGL (llvmpipe) from its data
         // folder first, and every OpenGL call goes to it (win32.rs `load_mesa`). Loaded at
-        // start, Windows' own would be the one in use, whatever MDM loaded after.
+        // start, Windows' own would be the one in use, whatever VDM loaded after.
         println!("cargo:rustc-link-arg-bins=/DELAYLOAD:opengl32.dll");
         println!("cargo:rustc-link-arg-bins=delayimp.lib");
     }
@@ -29,15 +29,15 @@ fn main() {
     // Linux or macOS); winresource builds on Windows only.
     #[cfg(windows)]
     if windows {
-        println!("cargo:rerun-if-changed=assets/icons/app/mdm.ico");
+        println!("cargo:rerun-if-changed=assets/icons/app/vdm.ico");
         let mut res = winresource::WindowsResource::new();
-        res.set_icon("assets/icons/app/mdm.ico")
-            .set("ProductName", "Mister Download Manager")
-            .set("FileDescription", "Mister Download Manager")
-            .set("CompanyName", "Ahmed Nefzaoui")
+        res.set_icon("assets/icons/app/vdm.ico")
+            .set("ProductName", "Volt Download Manager")
+            .set("FileDescription", "Volt Download Manager")
+            .set("CompanyName", "MikaiL")
             .set(
                 "LegalCopyright",
-                "Copyright (C) 2026 Ahmed Nefzaoui. GPL-3.0-or-later.",
+                "Copyright (C) 2026 Ahmed Nefzaoui and contributors; modifications (C) 2026 MikaiL. GPL-3.0-or-later.",
             );
         if let Err(e) = res.compile() {
             // A missing resource compiler must not break the build; the window still sets
@@ -140,7 +140,7 @@ fn languages(root: &std::path::Path) {
     std::fs::write(out, format!("&[\n{}\n]\n", rows.join("\n"))).unwrap();
 }
 
-/// The commit this is built from (`MDM_COMMIT`, "unknown" outside a git checkout), for Help →
+/// The commit this is built from (`VDM_COMMIT`, "unknown" outside a git checkout), for Help →
 /// About and problem reports.
 fn commit() {
     println!("cargo:rerun-if-changed=../../.git/HEAD");
@@ -153,5 +153,5 @@ fn commit() {
         .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_owned())
         .filter(|h| !h.is_empty())
         .unwrap_or_else(|| "unknown".into());
-    println!("cargo:rustc-env=MDM_COMMIT={hash}");
+    println!("cargo:rustc-env=VDM_COMMIT={hash}");
 }

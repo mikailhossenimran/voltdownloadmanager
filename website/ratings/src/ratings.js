@@ -1,4 +1,4 @@
-// Mister Download Manager's own star ratings (misterdownloadmanager.com): what the Worker
+// Volt Download Manager's own star ratings (vdm.mikaillab.com): what the Worker
 // (worker.js) does, over a D1 database. ../README.md says how it is set up and deployed.
 //
 //   GET    /api/ratings                        -> {average, count, distribution, mine}

@@ -1,18 +1,18 @@
-"""MDM's list of the ffmpeg builds it installs (crates/tools/src/ffmpeg.rs), and of Mesa's
+"""VDM's list of the ffmpeg builds it installs (crates/tools/src/ffmpeg.rs), and of Mesa's
 software renderer it offers where no graphics card draws (crates/tools/src/mesa.rs, #476).
 
-MDM downloads ffmpeg from BtbN's builds (github.com/BtbN/FFmpeg-Builds) but installs one only
-when its SHA-256 is in this list, signed with MDM's release key. Nothing BtbN's release says is
+VDM downloads ffmpeg from BtbN's builds (github.com/BtbN/FFmpeg-Builds) but installs one only
+when its SHA-256 is in this list, signed with VDM's release key. Nothing BtbN's release says is
 trusted on its own: the list is made from builds downloaded and hashed here. Mesa's llvmpipe the
 same way, from pal1000's builds (github.com/pal1000/mesa-dist-win, MIT): the archive's SHA-256
-and size, and the SHA-256 of each file MDM takes from it.
+and size, and the SHA-256 of each file VDM takes from it.
 
     python tools/release/ffmpeg_list.py make autobuild-2026-10-31-12-59
     python tools/release/ffmpeg_list.py mesa 26.3.1
-    python tools/release/ffmpeg_list.py sign        # the maintainer, with MDM's release key
+    python tools/release/ffmpeg_list.py sign        # the maintainer, with VDM's release key
     python tools/release/ffmpeg_list.py verify
 
-make TAG   Downloads, for each processor MDM installs ffmpeg on, the LGPL shared build of the
+make TAG   Downloads, for each processor VDM installs ffmpeg on, the LGPL shared build of the
            newest stable line in BtbN's release TAG, hashes it, checks that hash against the
            release's checksums.sha256 and GitHub's own digest (any difference stops here), and
            writes tools/release/ffmpeg-builds.txt with a new sequence number (the time, UTC,
@@ -25,22 +25,22 @@ mesa TAG   Downloads pal1000's release TAG (a Mesa version, 26.3.1), its MSVC ar
            (mesa3d-TAG-release-msvc.7z), checks it against GitHub's own digest of it (any
            difference, or no digest, stops here), takes its x64 OpenGL files out with 7-Zip
            (7z on PATH, or 7-Zip's own folder), hashes them, and writes the list's Mesa line with
-           a new sequence number (its ffmpeg lines kept). MDM offers what this line names: a
-           new Mesa is a new list, nothing in MDM itself.
-sign       Signs the list with gpg as MDM's release key (--local-user, its fingerprint by
+           a new sequence number (its ffmpeg lines kept). VDM offers what this line names: a
+           new Mesa is a new list, nothing in VDM itself.
+sign       Signs the list with gpg as VDM's release key (--local-user, its fingerprint by
            default), from the keyring of whoever runs it, into ffmpeg-builds.txt.sig; then
            verify. This script never reads a key file.
-verify     Checks the signature against the public key MDM pins (crates/tools/keys/
-           mdm-release.asc, in a keyring of its own made for the check) and that the list reads.
+verify     Checks the signature against the public key VDM pins (crates/tools/keys/
+           vdm-release.asc, in a keyring of its own made for the check) and that the list reads.
 
 release.yml signs and publishes the committed list with each release (ffmpeg-builds.txt and its
-.sig beside SHA256SUMS.txt), where MDM fetches it from its latest release. To move ffmpeg on
+.sig beside SHA256SUMS.txt), where VDM fetches it from its latest release. To move ffmpeg on
 between releases: make, review, commit the list (a pull request), then sign and upload both to
 the latest release:
 
     gh release upload <latest tag> tools/release/ffmpeg-builds.txt tools/release/ffmpeg-builds.txt.sig --clobber
 
-MDM refuses a list whose sequence number is lower than the newest it has seen, so the committed
+VDM refuses a list whose sequence number is lower than the newest it has seen, so the committed
 list must be the newest one before the next release.
 """
 
@@ -59,25 +59,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LIST = ROOT / "tools" / "release" / "ffmpeg-builds.txt"
-PINNED = ROOT / "crates" / "tools" / "keys" / "mdm-release.asc"
-# MDM's release key (crates/tools/src/lib.rs, release.yml).
-FINGERPRINT = "5826D399249DE856EA087D802E293C28E8A69D74"
+PINNED = ROOT / "crates" / "tools" / "keys" / "vdm-release.asc"
+# VDM's release key (crates/tools/src/lib.rs, release.yml).
+FINGERPRINT = "9BCF08519A966D0A2463CA44B955B5CB8D346786"
 REPO = "BtbN/FFmpeg-Builds"
-FORMAT = "mdm-ffmpeg-builds 1"
+FORMAT = "vdm-ffmpeg-builds 1"
 # (system, processor) as Rust names them, and BtbN's name for that build.
 BUILDS = [("windows", "x86_64", "win64"), ("windows", "aarch64", "winarm64")]
-AGENT = "mdm-ffmpeg-list"
+AGENT = "vdm-ffmpeg-list"
 MESA_REPO = "pal1000/mesa-dist-win"
-# (system, processor) as Rust names them, and the files MDM takes from pal1000's archive for it,
-# opengl32.dll first (the one MDM loads; the other sits beside it). pal1000 builds no ARM64, and
+# (system, processor) as Rust names them, and the files VDM takes from pal1000's archive for it,
+# opengl32.dll first (the one VDM loads; the other sits beside it). pal1000 builds no ARM64, and
 # its 32-bit archive has no llvmpipe OpenGL files.
 MESA_BUILDS = [("windows", "x86_64", ["x64/opengl32.dll", "x64/libgallium_wgl.dll"])]
 HEADER = (
-    "# The ffmpeg builds Mister Download Manager installs: BtbN's LGPL shared builds, each\n"
-    "# downloaded and hashed by tools/release/ffmpeg_list.py. MDM installs one only when this\n"
-    "# list carries MDM's release key's signature (ffmpeg-builds.txt.sig) and the zip's\n"
+    "# The ffmpeg builds Volt Download Manager installs: BtbN's LGPL shared builds, each\n"
+    "# downloaded and hashed by tools/release/ffmpeg_list.py. VDM installs one only when this\n"
+    "# list carries VDM's release key's signature (ffmpeg-builds.txt.sig) and the zip's\n"
     "# SHA-256 is the one below, and never takes a list older than one it has seen.\n"
-    "# The `mesa` lines: Mesa's software renderer (llvmpipe), which MDM offers where no graphics\n"
+    "# The `mesa` lines: Mesa's software renderer (llvmpipe), which VDM offers where no graphics\n"
     "# card draws, checked the same way, archive and files (ffmpeg_list.py mesa).\n"
 )
 
@@ -155,7 +155,7 @@ def make(args):
     if (day + datetime.timedelta(days=1)).month == day.month:
         print(
             f"warning: {tag} isn't a month's last build; BtbN removes daily builds after about "
-            "two weeks, and MDM can't install ffmpeg from this list after that",
+            "two weeks, and VDM can't install ffmpeg from this list after that",
             file=sys.stderr,
         )
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")

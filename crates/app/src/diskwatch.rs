@@ -5,15 +5,15 @@
 //!
 //! This keeps it so, from the window's first frame on (what the start reads before is the
 //! start's):
-//! - Debug builds, and any build with `MDM_DISK_WATCH=1`: every file call the program makes is
+//! - Debug builds, and any build with `VDM_DISK_WATCH=1`: every file call the program makes is
 //!   seen here ([`call`]), and one made on the window's thread is logged once per file, with
 //!   the calls that led to it. Windows sees them through the program's own import table
 //!   (`win32::watch_disk`). Linux and macOS have no such table to watch (their programs call the
 //!   C library, whose calls can't be watched from inside without a debugger): there `strace -f`
 //!   on the test machine shows the window thread's calls (the verify skill says how).
-//! - Off-screen test copies, `MDM_TEST_SLOW_DISK=<ms>`: every file call, on any thread, waits
+//! - Off-screen test copies, `VDM_TEST_SLOW_DISK=<ms>`: every file call, on any thread, waits
 //!   that long first, as such an antivirus makes it wait. The window must go on drawing.
-//! - Off-screen test copies, `MDM_TEST_FRAME_STATS=1`: every 10 s the log says how long the
+//! - Off-screen test copies, `VDM_TEST_FRAME_STATS=1`: every 10 s the log says how long the
 //!   window's frames took (each frame's logic and UI, timed as the freeze watchdog times them).
 
 // Linux and macOS: no watch hands calls in ([`call`] and what it uses are Windows' alone).
@@ -35,27 +35,27 @@ thread_local! {
 static ARMED: AtomicBool = AtomicBool::new(false);
 /// The window thread's file calls are logged ([`start`]).
 static LOGGED: AtomicBool = AtomicBool::new(false);
-/// How long each file call waits first (ms; `MDM_TEST_SLOW_DISK`), 0: not at all.
+/// How long each file call waits first (ms; `VDM_TEST_SLOW_DISK`), 0: not at all.
 static SLOW: AtomicU64 = AtomicU64::new(0);
 /// The files already logged (each once).
 static SEEN: Mutex<Vec<String>> = Mutex::new(Vec::new());
 /// How many file calls the window thread made since it was armed (the tests' and the log's count).
 static ON_WINDOW: AtomicU64 = AtomicU64::new(0);
 
-/// Whether the watch runs in this process: debug builds, `MDM_DISK_WATCH=1`, or a test copy's
+/// Whether the watch runs in this process: debug builds, `VDM_DISK_WATCH=1`, or a test copy's
 /// slow disk.
 fn wanted() -> bool {
     cfg!(debug_assertions)
-        || std::env::var_os("MDM_DISK_WATCH").is_some_and(|v| v == "1")
+        || std::env::var_os("VDM_DISK_WATCH").is_some_and(|v| v == "1")
         || slow_ms() > 0
 }
 
-/// `MDM_TEST_SLOW_DISK`, in an off-screen test copy only.
+/// `VDM_TEST_SLOW_DISK`, in an off-screen test copy only.
 fn slow_ms() -> u64 {
     if !crate::offscreen() {
         return 0;
     }
-    std::env::var("MDM_TEST_SLOW_DISK")
+    std::env::var("VDM_TEST_SLOW_DISK")
         .ok()
         .and_then(|v| v.trim().parse().ok())
         .unwrap_or(0)
@@ -137,14 +137,14 @@ pub fn call(what: &str, path: &dyn Fn() -> String) {
     let _ = INSIDE.try_with(|i| i.set(false));
 }
 
-/// A backtrace's lines that are MDM's own (its crates' frames and their places), at most 24: the
+/// A backtrace's lines that are VDM's own (its crates' frames and their places), at most 24: the
 /// calls that led to a file call, without the system's and the watch's own.
 fn our_frames(trace: &str) -> String {
     let lines: Vec<&str> = trace.lines().collect();
     let mut out = Vec::new();
     for (n, line) in lines.iter().enumerate() {
         let t = line.trim_start();
-        let ours = ["misterdownloadmanager::", "mdm_"]
+        let ours = ["voltdownloadmanager::", "vdm_"]
             .iter()
             .any(|p| t.split_once(": ").is_some_and(|(_, f)| f.starts_with(p)));
         if !ours || t.contains("diskwatch::") || t.contains("win32::watch") {
@@ -161,7 +161,7 @@ fn our_frames(trace: &str) -> String {
         }
     }
     if out.is_empty() {
-        "  (no frames of MDM's: a debug build names them)".to_owned()
+        "  (no frames of VDM's: a debug build names them)".to_owned()
     } else {
         out.iter()
             .map(|l| format!("  {l}"))
@@ -186,11 +186,11 @@ static FRAMES: Mutex<Option<Frames>> = Mutex::new(None);
 const STATS_EVERY: Duration = Duration::from_secs(10);
 
 /// A frame's logic or UI took `ms` (crash.rs, as each ends). Off-screen test copies with
-/// `MDM_TEST_FRAME_STATS=1` log a summary every [`STATS_EVERY`].
+/// `VDM_TEST_FRAME_STATS=1` log a summary every [`STATS_EVERY`].
 pub fn stretch(ms: u64) {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     if !*ON.get_or_init(|| {
-        crate::offscreen() && std::env::var_os("MDM_TEST_FRAME_STATS").is_some_and(|v| v == "1")
+        crate::offscreen() && std::env::var_os("VDM_TEST_FRAME_STATS").is_some_and(|v| v == "1")
     }) {
         return;
     }
@@ -229,15 +229,15 @@ pub fn stretch(ms: u64) {
 mod tests {
     use super::*;
 
-    /// The calls that led to a file call are MDM's own frames, with their places, and not the
+    /// The calls that led to a file call are VDM's own frames, with their places, and not the
     /// watch's or the system's.
     #[test]
     fn a_backtrace_keeps_mdms_own_frames() {
-        let trace = "   0: std::backtrace::Backtrace::force_capture\n             at /rustc/std/src/backtrace.rs:312\n   1: misterdownloadmanager::diskwatch::call\n             at .\\crates\\app\\src\\diskwatch.rs:120\n   2: misterdownloadmanager::win32::watch::create_file\n   3: std::sys::fs::windows::File::open_native\n   4: misterdownloadmanager::theme::read_font\n             at .\\crates\\app\\src\\theme.rs:724\n   5: mdm_engine::x\n   6: kernel32!BaseThreadInitThunk\n";
+        let trace = "   0: std::backtrace::Backtrace::force_capture\n             at /rustc/std/src/backtrace.rs:312\n   1: voltdownloadmanager::diskwatch::call\n             at .\\crates\\app\\src\\diskwatch.rs:120\n   2: voltdownloadmanager::win32::watch::create_file\n   3: std::sys::fs::windows::File::open_native\n   4: voltdownloadmanager::theme::read_font\n             at .\\crates\\app\\src\\theme.rs:724\n   5: vdm_engine::x\n   6: kernel32!BaseThreadInitThunk\n";
         let ours = our_frames(trace);
         assert!(ours.contains("theme::read_font"), "{ours}");
         assert!(ours.contains("theme.rs:724"), "{ours}");
-        assert!(ours.contains("mdm_engine::x"), "{ours}");
+        assert!(ours.contains("vdm_engine::x"), "{ours}");
         assert!(
             !ours.contains("diskwatch") && !ours.contains("open_native"),
             "{ours}"

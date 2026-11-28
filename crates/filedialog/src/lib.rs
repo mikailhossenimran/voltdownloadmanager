@@ -1,6 +1,6 @@
-//! The system's file and folder dialogs, which `mdm-app` uses under the name `rfd` (its
+//! The system's file and folder dialogs, which `vdm-app` uses under the name `rfd` (its
 //! Cargo.toml): [rfd](https://crates.io/crates/rfd) itself on Windows, Linux and macOS. rfd has
-//! no Android dialogs, so there a stand-in with the methods MDM calls answers every pick as
+//! no Android dialogs, so there a stand-in with the methods VDM calls answers every pick as
 //! cancelled, until the Android app gives them the system's own pickers (the Storage Access
 //! Framework).
 
@@ -14,7 +14,7 @@ pub use android::FileDialog;
 mod android {
     use std::path::{Path, PathBuf};
 
-    /// rfd's `FileDialog`, with the methods MDM calls; every pick is cancelled.
+    /// rfd's `FileDialog`, with the methods VDM calls; every pick is cancelled.
     #[derive(Clone, Debug, Default)]
     pub struct FileDialog;
 

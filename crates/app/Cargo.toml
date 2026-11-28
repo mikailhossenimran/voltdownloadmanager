@@ -1,6 +1,6 @@
 [package]
-name = "mdm-app"
-description = "Mister Download Manager, desktop app (egui)"
+name = "vdm-app"
+description = "Volt Download Manager, desktop app (egui)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,22 +9,22 @@ authors.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "misterdownloadmanager"
+name = "voltdownloadmanager"
 path = "src/main.rs"
 
 [features]
 default = ["browser-connection"]
-# The engine's browser-like connection (#668), for sites that refuse MDM's own as a program's.
+# The engine's browser-like connection (#668), for sites that refuse VDM's own as a program's.
 # Built from BoringSSL's C sources: tools/dev/check-cross.ps1, which can't cross-compile those,
 # checks the workspace without it.
-browser-connection = ["mdm-engine/browser-connection"]
-# Update now's end-to-end tests only, never in a release (see mdm-tools): a test key for a fake
-# release (MDM_TEST_UPDATE_KEY), `/show update-now` (Update now in the window `/show updates`
-# opens), and MDM_TEST_UPDATE_HOLD (seconds the update waits before it's put in place, to see and
+browser-connection = ["vdm-engine/browser-connection"]
+# Update now's end-to-end tests only, never in a release (see vdm-tools): a test key for a fake
+# release (VDM_TEST_UPDATE_KEY), `/show update-now` (Update now in the window `/show updates`
+# opens), and VDM_TEST_UPDATE_HOLD (seconds the update waits before it's put in place, to see and
 # close the window meanwhile). tools/lab/update runs them.
-test-update = ["mdm-tools/test-update"]
+test-update = ["vdm-tools/test-update"]
 # The Android platform calls (src/android.rs) on this system too, for their tests:
-# `cargo test -p mdm-app --features android-core --lib android`.
+# `cargo test -p vdm-app --features android-core --lib android`.
 android-core = []
 
 [dependencies]
@@ -39,16 +39,16 @@ egui_extras.workspace = true
 skrifa.workspace = true
 image.workspace = true
 craft-i18n.workspace = true
-# misterdownloadmanager-cli's commands: its launcher runs this program for them (main.rs).
-mdm-cli.workspace = true
-mdm-engine.workspace = true
-mdm-extract.workspace = true
-mdm-geo.workspace = true
-mdm-ipc.workspace = true
+# voltdownloadmanager-cli's commands: its launcher runs this program for them (main.rs).
+vdm-cli.workspace = true
+vdm-engine.workspace = true
+vdm-extract.workspace = true
+vdm-geo.workspace = true
+vdm-ipc.workspace = true
 # The remote control (#141): a paired phone adds and controls downloads over the local network.
-mdm-remote.workspace = true
-mdm-tools.workspace = true
-mdm-torrent.workspace = true
+vdm-remote.workspace = true
+vdm-tools.workspace = true
+vdm-torrent.workspace = true
 open.workspace = true
 reqwest.workspace = true
 serde.workspace = true
@@ -58,17 +58,17 @@ tokio.workspace = true
 url.workspace = true
 percent-encoding.workspace = true
 # rfd on desktops; on Android a stand-in whose dialogs answer "cancelled" (crates/filedialog).
-rfd = { package = "mdm-filedialog", path = "../filedialog" }
+rfd = { package = "vdm-filedialog", path = "../filedialog" }
 # Options → Remote → Pair a device's QR code of the address (#141; Nayuki's, no dependencies).
 qrcodegen = "1.8.0"
 # Line breaks between characters keep a letter and its marks together (Thai, Khmer, Indic).
 unicode-segmentation = "1.13.3"
-# The text MDM hands to the system: isolates made into marks by each letter's direction (#919).
+# The text VDM hands to the system: isolates made into marks by each letter's direction (#919).
 unicode-bidi = "0.3.18"
 # Crash and freeze reports: the monitor, minidumps, symbolicated stacks, release logs.
-mdm-cnl.workspace = true
-mdm-crash.workspace = true
-mdm-debrid.workspace = true
+vdm-cnl.workspace = true
+vdm-crash.workspace = true
+vdm-debrid.workspace = true
 tracing.workspace = true
 # Unpacks the translation catalogs (i18n.rs, packed by build.rs); already in the tree through
 # reqwest's brotli support.
@@ -108,7 +108,7 @@ windows-future = { version = "0.3.2", default-features = false, features = ["std
 # The notification-area icon and its menu (tray.rs); Android has none (tray/none.rs).
 [target.'cfg(not(any(target_os = "linux", target_os = "android")))'.dependencies]
 tray-icon = "0.26.1"
-# Windows and macOS: the system's font for a script MDM's font lists don't name (theme.rs,
+# Windows and macOS: the system's font for a script VDM's font lists don't name (theme.rs,
 # #1125). Linux asks fontconfig for any script already (`fc-match :charset=`).
 egui_system_font_provider.workspace = true
 
@@ -129,7 +129,7 @@ zbus = { version = "5.19.0", default-features = false, features = ["async-io", "
 # The settings daemon's theme name (XSETTINGS) when the portal can't say dark or light (unix.rs,
 # #156); already in the tree through winit. Its pure-Rust connection; RandR supplies monitor bounds for menu placement.
 x11rb = { version = "0.14.0", default-features = false, features = ["randr"] }
-# Whether a Wayland screen is scaled, for the windows' system MDM chooses (unix.rs x11_fit,
+# Whether a Wayland screen is scaled, for the windows' system VDM chooses (unix.rs x11_fit,
 # #624); already in the tree through winit.
 wayland-client = "0.31.15"
 # The Xlib display winit opened, for Xlib to return from a lost connection (unix.rs
@@ -145,8 +145,8 @@ objc2 = "0.6.5"
 # .torrent files and magnet links Finder hands over as Apple events (unix.rs open_events, #698).
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString", "NSGeometry", "objc2-core-foundation", "NSAppleEventDescriptor", "NSAppleEventManager", "NSNotification", "NSURL", "NSArray"] }
 # The share sheet for a downloaded file from the browser popup's list (unix.rs share_file, #1496):
-# the sharing service picker, from a window of MDM's own at the pointer. The downloads' progress
-# on MDM's Dock icon (unix.rs dock_progress, #1777): the Dock tile, the icon and a bar on it.
+# the sharing service picker, from a window of VDM's own at the pointer. The downloads' progress
+# on VDM's Dock icon (unix.rs dock_progress, #1777): the Dock tile, the icon and a bar on it.
 objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSWorkspace", "NSImage", "NSImageRep", "NSBitmapImageRep", "NSGraphicsContext", "NSGraphics", "objc2-core-foundation", "NSSharingService", "NSWindow", "NSView", "NSResponder", "NSEvent", "NSColor", "NSApplication", "NSDockTile", "NSControl", "NSImageView", "NSProgressIndicator"] }
 # View → Draw with → Metal (#206, renderer.rs): eframe's wgpu renderer with wgpu's Metal backend
 # only; OpenGL stays eframe's glow, and the default. egui-wgpu's fix for windows that jitter while
@@ -175,7 +175,7 @@ tempfile.workspace = true
 # secrets.rs's test that no secret reaches the log.
 tracing-subscriber.workspace = true
 # The command line's tests (tests/cli_*.rs) download from it.
-mdm-labserver.workspace = true
+vdm-labserver.workspace = true
 
 [lints]
 workspace = true

@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use egui::{Color32, Pos2, Rect, Stroke, Ui, pos2, vec2};
-use mdm_torrent::{Lookup, LookupStatus, Meta, Source};
+use vdm_torrent::{Lookup, LookupStatus, Meta, Source};
 
 use crate::dialogs::{Outcome, window};
 use crate::model::{Category, category_folder};
@@ -89,7 +89,7 @@ pub struct TorrentDialog {
     asking_files: crate::dialogs::FilesGate<()>,
     scanned: Arc<Mutex<DestinationScan>>,
     /// A .torrent on the web (#39, Add URL or the browser): the request it is fetched with
-    /// (the browser's cookies). One typed in the box goes as MDM's own downloads do.
+    /// (the browser's cookies). One typed in the box goes as VDM's own downloads do.
     remote: Option<crate::torrents::Remote>,
     /// Rename row (`Rename`: main name + extension).
     rename: crate::torrent_rename::TorrentRenamePlugin,
@@ -347,15 +347,15 @@ impl TorrentDialog {
                         return;
                     }
                 },
-                // At most mdm_torrent::MAX_TORRENT_FILE (#40): a bigger file isn't a torrent.
+                // At most vdm_torrent::MAX_TORRENT_FILE (#40): a bigger file isn't a torrent.
                 (None, None) => match tokio::task::spawn_blocking(move || {
-                    mdm_torrent::read_file(std::path::Path::new(&path))
+                    vdm_torrent::read_file(std::path::Path::new(&path))
                 })
                 .await
                 {
                     Ok(Ok(bytes)) => Source::File(bytes),
                     Ok(Err(e)) if e.kind() == std::io::ErrorKind::InvalidData => {
-                        let e = crate::errors::torrent(&mdm_torrent::TorrentError::NotATorrent);
+                        let e = crate::errors::torrent(&vdm_torrent::TorrentError::NotATorrent);
                         *out.lock().unwrap() = Some(Err(e));
                         ctx.request_repaint();
                         return;
@@ -1119,7 +1119,7 @@ impl TorrentDialog {
 }
 
 /// Torrent settings (ours, D-018): sharing after a torrent finishes, whether Windows opens
-/// magnet links and .torrent files with MDM (both off by default), and the torrent engine's
+/// magnet links and .torrent files with VDM (both off by default), and the torrent engine's
 /// network (#40: what it does on the network is the person's to choose).
 pub struct TorrentSettings {
     share: bool,
@@ -1204,7 +1204,7 @@ impl Net {
         s.torrent_public_trackers = self.public_trackers;
         // The default list is saved as none given: a later release's default then applies.
         let list = self.public_list.trim();
-        s.torrent_public_trackers_url = if list == mdm_torrent::public_trackers::DEFAULT_LIST {
+        s.torrent_public_trackers_url = if list == vdm_torrent::public_trackers::DEFAULT_LIST {
             String::new()
         } else {
             list.to_owned()
@@ -1326,7 +1326,7 @@ impl TorrentSettings {
                     ui,
                     pos2(o.x + 14.0, o.y + 108.0),
                     &mut self.assoc,
-                    "Open magnet links and .torrent files with Mister Download Manager",
+                    "Open magnet links and .torrent files with Volt Download Manager",
                     true,
                 );
                 winui::fit(
@@ -1335,13 +1335,13 @@ impl TorrentSettings {
                     o.x + 32.0,
                     o.y + 136.0,
                     // What the switch does is the system's: Windows asks per account, macOS and
-                    // Linux register MDM as the handler.
+                    // Linux register VDM as the handler.
                     if cfg!(windows) {
                         crate::i18n::t(
                             "For your Windows account only. Another app chosen in \"Open with\" stays first.",
                         )
                     } else {
-                        // i18n: Torrent settings, under the switch that makes MDM open magnet links and .torrent files (macOS, Linux)
+                        // i18n: Torrent settings, under the switch that makes VDM open magnet links and .torrent files (macOS, Linux)
                         crate::i18n::t(
                             "For your account only. Another app set as the default stays first.",
                         )
@@ -1416,7 +1416,7 @@ impl TorrentSettings {
                 } else {
                     utp.on_hover_text(crate::i18n::t(
                         // i18n: Torrent settings: the hover text of "Connect over uTP too (UDP)"
-                        "Many peers take only uTP. Without it, MDM can't reach them.",
+                        "Many peers take only uTP. Without it, VDM can't reach them.",
                     ));
                 }
                 winui::checkbox(
@@ -1631,7 +1631,7 @@ impl TorrentSettings {
 }
 
 /// Right-click → Torrent → Add trackers… (#39): tracker addresses, one a line, for download `id`.
-/// OK gives them once each is one MDM may contact (`mdm_torrent::trackers::allowed`).
+/// OK gives them once each is one VDM may contact (`vdm_torrent::trackers::allowed`).
 pub struct AddTrackers {
     pub id: u64,
     name: String,
@@ -1668,9 +1668,9 @@ impl AddTrackers {
             }
             // The rule every torrent's trackers follow (#40), told here rather than dropped
             // out of sight.
-            if !mdm_torrent::trackers::allowed(line, false) {
+            if !vdm_torrent::trackers::allowed(line, false) {
                 return Err(crate::i18n::fmt(
-                    // i18n: Add trackers: MDM never contacts a tracker on this computer or the local network
+                    // i18n: Add trackers: VDM never contacts a tracker on this computer or the local network
                     crate::i18n::t(
                         "A tracker on this computer or the local network is never contacted: {line}",
                     ),
@@ -1908,7 +1908,7 @@ fn visible_rows(tree: &[Node], open: &[bool], show_root: bool) -> Vec<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mdm_torrent::FileEntry;
+    use vdm_torrent::FileEntry;
 
     /// #92: a magnet's wait says what is happening and where the peers came from; after
     /// `HINT_AFTER` without an answer, what may be wrong.
@@ -2051,7 +2051,7 @@ mod tests {
         let mut dialog = TorrentDialog::new(
             Some(String::new()),
             None,
-            Host::new(crate::torrents::state_dir().map(mdm_torrent::Config::new)),
+            Host::new(crate::torrents::state_dir().map(vdm_torrent::Config::new)),
             HashSet::new(),
             std::env::temp_dir(),
             Vec::new(),
@@ -2196,7 +2196,7 @@ mod tests {
     #[test]
     fn categories_without_their_own_folder_follow_general() {
         // Absolute on every system (a path like "/Volumes/…" is drive-relative on Windows).
-        let root = std::env::temp_dir().join("mdm-554");
+        let root = std::env::temp_dir().join("vdm-554");
         let at = |p: &str| root.join(p).display().to_string();
         let dl = root.join("Users/test/Downloads");
         assert_eq!(
