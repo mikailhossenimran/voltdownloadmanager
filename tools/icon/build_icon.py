@@ -55,7 +55,20 @@ def main() -> None:
     )
     for size in (16, 32, 48, 128):
         icons[size].save(EXT / f"icon-{size}.png")
-    print("wrote", ", ".join(str(s) for s in SIZES), "+ vdm.ico + extension icons")
+    # The "Download video" button over a page's video carries icon-48.png inline (video.js
+    # LOGO: no extension file is exposed to pages), so it is rewritten here too.
+    import base64
+    import re
+
+    video = EXT.parent / "video.js"
+    logo = base64.b64encode((EXT / "icon-48.png").read_bytes()).decode()
+    raw = video.read_bytes().decode("utf-8")
+    raw, n = re.subn(r'(const LOGO = "data:image/png;base64,)[A-Za-z0-9+/=]+(")',
+                     lambda m: m.group(1) + logo + m.group(2), raw)
+    if n != 1:
+        raise SystemExit("video.js: LOGO not found")
+    video.write_bytes(raw.encode("utf-8"))
+    print("wrote", ", ".join(str(s) for s in SIZES), "+ vdm.ico + extension icons + video.js LOGO")
 
 
 if __name__ == "__main__":
