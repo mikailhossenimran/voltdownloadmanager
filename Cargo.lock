@@ -8871,7 +8871,7 @@ checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
 
 [[package]]
 name = "vdm-app"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "arboard",
  "base64 0.23.1",
@@ -8940,7 +8940,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-cli"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -8959,7 +8959,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-cnl"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "aes",
  "axum",
@@ -8972,7 +8972,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-crash"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "async-trait",
  "breakpad-symbols",
@@ -8998,7 +8998,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-debrid"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "bytes",
  "chrono",
@@ -9018,7 +9018,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-engine"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -9072,7 +9072,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-extract"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "crc32fast",
  "flate2",
@@ -9086,14 +9086,14 @@ dependencies = [
 
 [[package]]
 name = "vdm-filedialog"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "rfd",
 ]
 
 [[package]]
 name = "vdm-geo"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "lzma-rust2",
  "png 0.18.1",
@@ -9102,7 +9102,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-ipc"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "craft-atomic",
  "dirs 7.0.0",
@@ -9115,7 +9115,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-labserver"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -9146,7 +9146,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-mcp"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "rmcp",
  "schemars 1.2.3",
@@ -9160,7 +9160,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-nmhost"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "chrono",
  "serde",
@@ -9171,7 +9171,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-remote"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -9192,7 +9192,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-tools"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -9225,7 +9225,7 @@ dependencies = [
 
 [[package]]
 name = "vdm-torrent"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "anyhow",
  "flate2",
