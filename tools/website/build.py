@@ -195,7 +195,7 @@ FILES = {
     "deb_arm64": f"{RELEASE}-linux-arm64.deb",
     "rpm_arm64": f"{RELEASE}-linux-arm64.rpm",
     "tar_arm64": f"{RELEASE}-linux-arm64.tar.gz",
-    "chromium": f"{RELEASE}-extension-chromium.zip",
+    "chromium": f"{DL}/VoltDownloadManager-extension-chromium.zip",
     "sums": f"{DL}/v{VERSION}/SHA256SUMS.txt",
     "sums_sig": f"{DL}/v{VERSION}/SHA256SUMS.txt.sig",
 }
@@ -627,7 +627,6 @@ def header(section: str = "") -> str:
         <button class="icon-btn theme" type="button" aria-label="Switch between light and dark" title="Light / dark">
           <svg class="for-light-i" aria-hidden="true"><use href="#i-moon"/></svg><svg class="for-dark-i" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
-        <a class="icon-btn top-gh" href="{REPO}" aria-label="Volt Download Manager on GitHub" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
         <a class="btn btn-go top-dl" href="/download.html">Download</a>
         <details class="menu">
           <summary class="icon-btn" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
@@ -635,7 +634,6 @@ def header(section: str = "") -> str:
             {links}
             <a href="/languages.html">Languages</a>
             <a href="/contributing.html">Contribute</a>
-            <a href="{REPO}">GitHub</a>
           </nav>
         </details>
       </div>

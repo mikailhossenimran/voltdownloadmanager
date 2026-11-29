@@ -427,3 +427,5 @@ body:not([data-tab="downloads"]) .said { bottom: 12px; }
 /* VDM: the developer's name beside the version. */
 .about-right { display: inline-flex; gap: 8px; align-items: baseline; }
 .about-right .by { white-space: nowrap; }
+/* VDM: the developer under the name, always in sight. */
+.ident .by-line { font-size: 11px; line-height: 1.3; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

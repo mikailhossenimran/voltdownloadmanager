@@ -1682,3 +1682,8 @@ html[lang|="it"] .said-tr[data-same="it"], html[lang|="tr"] .said-tr[data-same="
   .pdp-mock { order: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .pdp-mock { transition: none; } }
+
+/* VDM: the browser extension's own download, as a button. */
+.ext-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0; }
+.ext-act small { font-size: 13px; opacity: .8; }
+.ext-dl { gap: 8px; }

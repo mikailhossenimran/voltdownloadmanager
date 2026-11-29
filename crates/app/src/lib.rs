@@ -133,7 +133,13 @@ pub fn window_builder() -> egui::ViewportBuilder {
 }
 
 /// The main window's title (dialogs find their owner by it).
-pub const MAIN_TITLE: &str = concat!("Volt Download Manager ", env!("CARGO_PKG_VERSION"));
+/// VDM's developer, always in sight: in the main window's title and every progress window's.
+pub const DEVELOPER: &str = "Mikail Hossain Imran";
+pub const MAIN_TITLE: &str = concat!(
+    "Volt Download Manager ",
+    env!("CARGO_PKG_VERSION"),
+    " \u{2014} by Mikail Hossain Imran"
+);
 
 /// The app icon (art/, made with ChatGPT; sizes by tools/icon/build_icon.py), for windows that
 /// show one as IDM's do: the 256 px size, which the system scales down for the title bar, the

@@ -106,6 +106,7 @@ done
 put "$DIST/ffmpeg-builds.txt" "vdm/ffmpeg-builds.txt" "text/plain; charset=utf-8" "no-cache, max-age=0"
 put "$DIST/ffmpeg-builds.txt.sig" "vdm/ffmpeg-builds.txt.sig" "application/pgp-signature" "no-cache, max-age=0"
 put "$DIST/$NAME-setup.exe" "vdm/VoltDownloadManager-setup.exe" "application/vnd.microsoft.portable-executable" "public, max-age=300"
+put "$DIST/$NAME-extension-chromium.zip" "vdm/VoltDownloadManager-extension-chromium.zip" "application/zip" "public, max-age=300"
 # 3. Last: latest.json, which switches every copy's "Update now" to this version.
 put "$DIST/latest.json" "vdm/latest.json" "application/json" "no-cache, max-age=0"
 

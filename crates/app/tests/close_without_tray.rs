@@ -15,7 +15,11 @@ use std::time::{Duration, Instant};
 
 const APP: &str = env!("CARGO_BIN_EXE_voltdownloadmanager");
 /// The main window's title (main.rs MAIN_TITLE).
-const MAIN: &str = concat!("Volt Download Manager ", env!("CARGO_PKG_VERSION"));
+const MAIN: &str = concat!(
+    "Volt Download Manager ",
+    env!("CARGO_PKG_VERSION"),
+    " \u{2014} by Mikail Hossain Imran"
+);
 
 /// The app, ended and reaped however the test leaves it (a failed assert too).
 struct Process(Child);

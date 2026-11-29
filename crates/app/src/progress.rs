@@ -34,9 +34,11 @@ type Framed = ([f32; 2], u32, Option<String>);
 /// the percentage after it).
 fn window_title(frac: Option<f64>, name: &str) -> String {
     let name = crate::i18n::isolate(name);
+    // VDM: the developer's name before the file name, so a long file name can't cut it off.
+    let by = format!("by {}", crate::DEVELOPER);
     match frac {
-        Some(f) => format!("{}% {name}", (f * 100.0).floor() as u32),
-        None => name,
+        Some(f) => format!("{}% \u{b7} {by} \u{b7} {name}", (f * 100.0).floor() as u32),
+        None => format!("{by} \u{b7} {name}"),
     }
 }
 
