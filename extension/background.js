@@ -3714,7 +3714,11 @@ async function menuClicked(info, tab) {
       const own = player ? await contextVideoPage(tab, info.frameId || 0) : null;
       const page = own || info.frameUrl || info.pageUrl;
       await mediaBack;
-      const src = await streamFor({ tab, frameId: info.frameId || 0 });
+      // VDM: never one segment of an adaptive stream as "the stream" (LinkedIn's DASH
+      // `.iso.segment`): the window would offer it at once, before the page's own look-up, and
+      // yt-dlp refuses to save it. The page then decides, as for the Download video button.
+      const found = await streamFor({ tab, frameId: info.frameId || 0 });
+      const src = found && !SEGMENT.test(found) ? found : null;
       const reply = await download("video", {
         video: true,
         explicit: true,
