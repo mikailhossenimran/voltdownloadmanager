@@ -1156,6 +1156,9 @@ const FETCHED_MIN = 1 << 20;
 // Less than this of a single file, played by the page itself: a page's sound effect (mediaKind).
 const SOUND_MIN = 64 << 10;
 const MANIFEST = /\.(m3u8|mpd)(?:[?#]|$)/i;
+// VDM: one segment of an adaptive stream, not a whole file: ".m4s", ".segment" (LinkedIn's
+// ".iso.segment"), or a DASH representation's path (`/playlist/vid/dash/`).
+const SEGMENT = /\.(m4s|segment)(?:[?#]|$)|\/playlist\/vid\/dash\//i;
 const SEGMENT_TYPE = /^(video\/mp2t|video\/iso\.segment|audio\/iso\.segment)$/;
 const SEGMENT_EXT = /\.(ts|m4s|m4f|cmfv|cmfa|cmft)$/;
 const MEDIA_EXT = /\.(mp4|m4v|webm|mkv|mov|avi|wmv|flv|3gp|ogv|mp3|m4a|aac|ogg|oga|opus|flac|wav|wma)$/;
@@ -3687,7 +3690,12 @@ async function menuClicked(info, tab) {
     // the site, answered "Unsupported URL"). Firefox names no address at all for a player fed
     // by a MediaSource (nothing was sent then).
     const player = info.mediaType === "video" || info.mediaType === "audio";
-    if ((url && /^(blob|mediastream):/i.test(url)) || (player && !url)) {
+    // VDM: a player whose address is one segment of an adaptive stream (LinkedIn's
+    // `/playlist/vid/dash/…` ending ".iso.segment", a DASH ".m4s"): not a file of its own (yt-dlp
+    // refuses its extension), so the page and its stream go to the Download video window, as for
+    // a blob: player.
+    const segment = player && url && SEGMENT.test(url);
+    if ((url && /^(blob|mediastream):/i.test(url)) || (player && !url) || segment) {
       const page = info.frameUrl || info.pageUrl;
       await mediaBack;
       const src = await streamFor({ tab, frameId: info.frameId || 0 });
