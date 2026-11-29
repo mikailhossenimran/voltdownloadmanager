@@ -5810,8 +5810,10 @@ mod taskbar_tests {
                 assert_eq!(titles.borrow().len(), progress.len());
                 for ((_, item), title) in progress.iter().zip(titles.borrow().iter()) {
                     let vid = ViewportId::from_hash_of(("progress", item.id));
+                    // VDM: the progress title carries the developer's name (progress.rs).
                     let expected = crate::i18n::os_text(&format!(
-                        "25% {}",
+                        "25% \u{b7} by {} \u{b7} {}",
+                        crate::DEVELOPER,
                         crate::i18n::isolate(&item.file_name)
                     ));
                     if pass == 0 {

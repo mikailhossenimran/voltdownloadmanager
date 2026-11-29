@@ -59,6 +59,19 @@ pub fn is_video_page(url: &Url) -> bool {
         "rumble.com" => segs
             .first()
             .is_some_and(|s| s.starts_with('v') && s.contains('-')),
+        // VDM: a LinkedIn post (its feed address, /posts/…, an embed) and the post links
+        // LinkedIn's Copy link gives (lnkd.in/p/…): yt-dlp reads its video (a post without one
+        // says so in the video window).
+        "linkedin.com" => match segs.as_slice() {
+            ["feed", "update", urn, ..] | ["embed", "feed", "update", urn, ..] => {
+                urn.starts_with("urn:li:activity:")
+                    || urn.starts_with("urn:li:ugcPost:")
+                    || urn.starts_with("urn:li:share:")
+            }
+            ["posts", _, ..] => true,
+            _ => false,
+        },
+        "lnkd.in" => matches!(segs.as_slice(), ["p", _]),
         _ => false,
     }
 }
@@ -187,6 +200,20 @@ mod tests {
         ));
         assert!(!gallery("https://www.youtube.com/watch?v=Tg6byXUo8RU"));
         assert!(!gallery("ftp://commons.wikimedia.org/wiki/Category:Birds"));
+    }
+
+    /// VDM: LinkedIn's posts and its Copy link addresses go to the video window from Add URL.
+    #[test]
+    fn linkedin_posts_are_video_pages() {
+        assert!(page("https://www.linkedin.com/feed/update/urn:li:ugcPost:7532764743150014464/"));
+        assert!(page("https://www.linkedin.com/feed/update/urn:li:activity:7532764743150014464/"));
+        assert!(page("https://www.linkedin.com/posts/someone_ai-tools-activity-7532764743150014464-AbCd"));
+        assert!(page("https://www.linkedin.com/embed/feed/update/urn:li:share:7532764743150014464"));
+        assert!(page("https://lnkd.in/p/gZqYgHRH"));
+        // The feed itself, a profile, and lnkd.in's other short links (to anything) aren't.
+        assert!(!page("https://www.linkedin.com/feed/foryou/"));
+        assert!(!page("https://www.linkedin.com/in/someone/"));
+        assert!(!page("https://lnkd.in/eXyZ123"));
     }
 
     #[test]
