@@ -41,6 +41,8 @@ RULES: list[tuple[str, str, bool]] = [
     ("AhmedNefzaoui.MisterDownloadManager", "MikaiL.VoltDownloadManager", False),
     # Website and service hosts
     ("ratings.misterdownloadmanager.com", f"ratings.{NEW_SITE}", False),
+    # The site's host written as a regex (dots escaped), in JS and Rust patterns
+    (r"misterdownloadmanager\.com", r"vdm\.mikaillab\.com", False),
     ("www.misterdownloadmanager.com", NEW_SITE, False),
     ("@misterdownloadmanager.com", "@voltdownloadmanager.mikaillab.com", False),
     ("misterdownloadmanager.com", NEW_SITE, False),
