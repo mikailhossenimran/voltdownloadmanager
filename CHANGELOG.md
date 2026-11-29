@@ -5,6 +5,14 @@ VDM shows the newest section in **Help → Check for updates**.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-11-30
+
+### Changed
+
+- Help → About shows the developer, Mikail Hossain Imran; Licenses and credits opens the
+  licence notices.
+- The browser extension's settings show the developer's name beside the version.
+
 ## [1.0.1] - 2026-11-30
 
 ### Changed
