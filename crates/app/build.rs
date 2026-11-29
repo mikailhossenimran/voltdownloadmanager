@@ -34,10 +34,10 @@ fn main() {
         res.set_icon("assets/icons/app/vdm.ico")
             .set("ProductName", "Volt Download Manager")
             .set("FileDescription", "Volt Download Manager")
-            .set("CompanyName", "MikaiL")
+            .set("CompanyName", "Mikail Hossain Imran")
             .set(
                 "LegalCopyright",
-                "Copyright (C) 2026 Ahmed Nefzaoui and contributors; modifications (C) 2026 MikaiL. GPL-3.0-or-later.",
+                "Copyright (C) 2026 Ahmed Nefzaoui and contributors; modifications (C) 2026 Mikail Hossain Imran. GPL-3.0-or-later.",
             );
         if let Err(e) = res.compile() {
             // A missing resource compiler must not break the build; the window still sets

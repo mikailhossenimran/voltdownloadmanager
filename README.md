@@ -16,7 +16,7 @@ catches downloads and videos from your browser, and handles torrents, queues and
 in the window layout download-manager users already know.
 
 > **VDM is a fork of [Volt Download Manager](https://github.com/mikailhossenimran/voltdownloadmanager)**
-> by Ahmed Nefzaoui and contributors, renamed and maintained by MikaiL under the same
+> by Ahmed Nefzaoui and contributors, renamed and maintained by Mikail Hossain Imran (MikaiL) under the same
 > GPL-3.0 licence. See [NOTICE.md](NOTICE.md) for what changed.
 
 ## What it does
@@ -120,7 +120,7 @@ More: [architecture](docs/ARCHITECTURE.md) Â· [all help pages](docs/README.md) Â
 ## Licence and credits
 
 Copyright (C) 2026 Ahmed Nefzaoui and contributors (Volt Download Manager);
-modifications copyright (C) 2026 MikaiL.
+modifications copyright (C) 2026 Mikail Hossain Imran.
 
 Volt Download Manager is free software under the
 [GNU General Public License v3.0 or later](LICENSE). It comes with ABSOLUTELY NO WARRANTY.

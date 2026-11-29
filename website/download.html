@@ -59,7 +59,7 @@
         </ul>
         <p class="fine" data-mobile-note hidden>It's a desktop app: open this page on your computer to download it.</p>
         <ul class="sender-list repo-list" role="list">
-          <li><a href="{{REPO}}/releases/tag/v{{VERSION}}"><svg aria-hidden="true"><use href="#i-tag"/></svg><span><b>All files and checksums</b><small>Version {{VERSION}} on GitHub Releases, with SHA256SUMS.txt</small></span></a></li>
+          <li><a href="{{FILE_SUMS}}"><svg aria-hidden="true"><use href="#i-tag"/></svg><span><b>Checksums</b><small>Version {{VERSION}}: SHA256SUMS.txt, signed with VDM's release key</small></span></a></li>
           <li><a href="/contributing.html#getting-set-up"><svg aria-hidden="true"><use href="#i-code"/></svg><span><b>Build it from source</b><small>cargo build, on Windows</small></span></a></li>
           <li><a href="{{REPO}}"><svg aria-hidden="true"><use href="#i-github"/></svg><span><b>The project on GitHub</b><small>Code, issues and every release</small></span></a></li>
           <li><a href="/code-signing-policy.html"><svg aria-hidden="true"><use href="#i-seal"/></svg><span><b>Code signing policy</b><small>What is signed, who approves it, and privacy</small></span></a></li>
@@ -91,8 +91,8 @@
       <p>VDM is free and open source, for everyone. There is no premium, pro, "MOD", paid or cracked version of it: nothing to buy and nothing to unlock. A copy sold or "unlocked" under its name isn't ours.</p>
       <p>The official places to get it:</p>
       <dl class="fields safe-sources">
-        <div><dt><a href="{{REPO}}/releases">GitHub Releases</a></dt><dd>Every file of every version, with its checksums</dd></div>
-        <div><dt><a href="/download.html">This website</a></dt><dd>Its download links lead to GitHub Releases</dd></div>
+        <div><dt><a href="https://dl.mikaillab.com/vdm/VoltDownloadManager-setup.exe">dl.mikaillab.com</a></dt><dd>VDM's own download server, where every file and checksum is published</dd></div>
+        <div><dt><a href="/download.html">This website</a></dt><dd>Its download links lead to dl.mikaillab.com</dd></div>
       </dl>
       <p>Copies on other download sites, cloud drives or in chat groups aren't ours either. Wherever a copy comes from, you can check it.</p>
 
@@ -109,7 +109,7 @@
       <p>A few antivirus programs, mostly machine-learning engines, flag new installers they have rarely seen. On VirusTotal, a handful of small engines flagging the setup while the big ones stay clean is usually a false positive. If the checksum matches, it is the file we published; if something still looks wrong, <a href="{{REPO}}/issues">tell us on GitHub</a>. More in <a href="/help/troubleshooting.html#antivirus">Troubleshooting</a>.</p>
 
       <h2>Older versions and source code</h2>
-      <p>Every release, with its notes and files, is on <a href="{{REPO}}/releases">GitHub Releases</a>. The source code is at <a href="{{REPO}}">github.com/mikailhossenimran/voltdownloadmanager</a> under the GNU GPL, version 3.</p>
+      <p>Every release's notes are on the <a href="/news.html">News</a> page, its files on VDM's download server (dl.mikaillab.com). The source code is at <a href="{{REPO}}">github.com/mikailhossenimran/voltdownloadmanager</a> under the GNU GPL, version 3.</p>
 
       <div class="cta-band"><p>Something not working? We'd like to know.</p><a class="btn btn-line" href="{{REPO}}/issues">Report a problem</a></div>
     </div>

@@ -4,6 +4,7 @@
 #   tools/release/release-vdm.sh            # build + package + sign, then ask before publishing
 #   tools/release/release-vdm.sh --no-build # reuse target/release/*.exe
 #
+# Publishes to Cloudflare R2 (dl.mikaillab.com/vdm), not GitHub Releases.
 # Version: [workspace.package] version in Cargo.toml; notes: its "## [X.Y.Z]" section of
 # CHANGELOG.md. Signs SHA256SUMS.txt and ffmpeg-builds.txt with VDM's release key, kept
 # OUTSIDE the repository (GNUPGHOME, default D:/My Projects/_vdm-secrets/gnupg).
@@ -55,6 +56,8 @@ make_zip() { # name portable(0/1)
 make_zip "$NAME-portable" 1
 make_zip "$NAME-x64" 0
 rm -rf "$DIST/stage"
+# The extension for Chromium browsers on its own ("Load unpacked"; the site links it).
+cp target/extension/vdm-chromium.zip "$DIST/$NAME-extension-chromium.zip"
 
 (cd "$DIST" && sha256sum "$NAME"-* | sed 's/ \*/  /' > SHA256SUMS.txt)
 gpg --batch --yes --detach-sign --local-user "$FPR" --output "$DIST/SHA256SUMS.txt.sig" "$DIST/SHA256SUMS.txt"
@@ -67,10 +70,45 @@ gpg --verify "$DIST/ffmpeg-builds.txt.sig" "$DIST/ffmpeg-builds.txt"
 awk -v v="## [$VERSION]" 'index($0,v)==1{on=1;next} on&&/^## \[/{exit} on' CHANGELOG.md > "$DIST/notes.md"
 ls -la "$DIST"
 
-read -r -p "Publish $TAG to GitHub now? [y/N] " ok
+# Published to Cloudflare R2 (bucket vdp-releases, served at https://dl.mikaillab.com), not to
+# GitHub Releases. GitHub keeps the source: the release's tag is pushed there (GPL).
+BUCKET="vdp-releases"
+BASE="https://dl.mikaillab.com/vdm"
+python -I tools/release/latest_json.py "$DIST" "$VERSION" "$BASE"
+ls -la "$DIST"
+
+read -r -p "Publish $TAG to dl.mikaillab.com now? [y/N] " ok
 [ "$ok" = "y" ] || { echo "not published; files are in $DIST"; exit 0; }
+
+# wrangler 4 via npx, logged in on this PC (`npx wrangler@4 login` once).
+put() { # local-file r2-key content-type cache-control
+  npx --yes wrangler@4 r2 object put "$BUCKET/$2" --remote --file "$1" \
+    --content-type "$3" --cache-control "$4" >/dev/null
+  echo "  uploaded $2"
+}
+type_of() {
+  case "$1" in
+    *.exe) echo "application/vnd.microsoft.portable-executable" ;;
+    *.zip) echo "application/zip" ;;
+    *.json) echo "application/json" ;;
+    *.sig) echo "application/pgp-signature" ;;
+    *) echo "text/plain; charset=utf-8" ;;
+  esac
+}
+# 1. This version's files (never change once published).
+for f in "$DIST"/*; do
+  n="$(basename "$f")"
+  case "$n" in latest.json|notes.md) continue ;; esac
+  put "$f" "vdm/$TAG/$n" "$(type_of "$n")" "public, max-age=31536000, immutable"
+done
+# 2. The signed ffmpeg list VDM reads (crates/tools/src/ffmpeg.rs LIST) and the newest setup
+#    under a fixed name, for the website and the portfolio's download buttons.
+put "$DIST/ffmpeg-builds.txt" "vdm/ffmpeg-builds.txt" "text/plain; charset=utf-8" "no-cache, max-age=0"
+put "$DIST/ffmpeg-builds.txt.sig" "vdm/ffmpeg-builds.txt.sig" "application/pgp-signature" "no-cache, max-age=0"
+put "$DIST/$NAME-setup.exe" "vdm/VoltDownloadManager-setup.exe" "application/vnd.microsoft.portable-executable" "public, max-age=300"
+# 3. Last: latest.json, which switches every copy's "Update now" to this version.
+put "$DIST/latest.json" "vdm/latest.json" "application/json" "no-cache, max-age=0"
+
 git tag -a "$TAG" -m "Volt Download Manager $VERSION" 2>/dev/null || true
 git push origin "$TAG"
-gh release create "$TAG" -R mikailhossenimran/voltdownloadmanager --title "Volt Download Manager $VERSION" --notes-file "$DIST/notes.md" \
-  "$DIST/$NAME-setup.exe" "$DIST/$NAME-portable.zip" "$DIST/$NAME-x64.zip" \
-  "$DIST/SHA256SUMS.txt" "$DIST/SHA256SUMS.txt.sig" "$DIST/ffmpeg-builds.txt" "$DIST/ffmpeg-builds.txt.sig"
+echo "published $TAG: $BASE/latest.json"

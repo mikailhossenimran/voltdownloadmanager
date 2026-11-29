@@ -95,7 +95,22 @@ def github(path: str):
         return None
 
 
-LATEST = github(f"repos/{REPO.split('github.com/')[1]}/releases/latest") or {}
+# VDM: releases live on Cloudflare R2, not GitHub Releases (tools/release/release-vdm.sh writes
+# latest.json in GitHub's release shape: tag_name, assets[].name/size/browser_download_url).
+DL = "https://dl.mikaillab.com/vdm"
+
+
+def r2_latest() -> dict:
+    try:
+        req = urllib.request.Request(f"{DL}/latest.json", headers={"User-Agent": "vdm-site-build"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r)
+    except Exception as e:  # noqa: BLE001 — the site builds without it, as offline
+        print(f"{DL}/latest.json: {e}", file=sys.stderr)
+        return {}
+
+
+LATEST = r2_latest()
 
 
 def published_version() -> str:
@@ -109,7 +124,7 @@ def published_version() -> str:
         return tag
     if os.environ.get("GITHUB_ACTIONS"):
         sys.exit(
-            "error: the latest release couldn't be read from GitHub (see above), so the site "
+            "error: the latest release couldn't be read from dl.mikaillab.com (see above), so the site "
             "isn't built: with Cargo.toml's version "
             f"({CARGO_VERSION}) its download links could point at files not published yet."
         )
@@ -158,7 +173,7 @@ def linux_file(ext: str) -> str:
 VERSION = published_version()
 SETUP_SIZE = setup_size()
 TODAY = datetime.date.today().isoformat()
-RELEASE = f"{REPO}/releases/download/v{VERSION}/VoltDownloadManager-{VERSION}"
+RELEASE = f"{DL}/v{VERSION}/VoltDownloadManager-{VERSION}"
 FILES = {
     "setup": f"{RELEASE}-setup.exe",
     "portable": f"{RELEASE}-portable.zip",
@@ -181,8 +196,8 @@ FILES = {
     "rpm_arm64": f"{RELEASE}-linux-arm64.rpm",
     "tar_arm64": f"{RELEASE}-linux-arm64.tar.gz",
     "chromium": f"{RELEASE}-extension-chromium.zip",
-    "sums": f"{REPO}/releases/download/v{VERSION}/SHA256SUMS.txt",
-    "sums_sig": f"{REPO}/releases/download/v{VERSION}/SHA256SUMS.txt.sig",
+    "sums": f"{DL}/v{VERSION}/SHA256SUMS.txt",
+    "sums_sig": f"{DL}/v{VERSION}/SHA256SUMS.txt.sig",
 }
 
 # Every page built, for the sitemap: (path, priority).
@@ -466,10 +481,6 @@ def os_menu() -> str:
     rows = [
         ("windows", "Windows installer", "setup.exe · Windows 10 and 11", FILES["setup"]),
         ("windows", "Windows portable", "portable.zip · runs from a folder or USB stick", FILES["portable"]),
-        ("macos", "macOS Apple Silicon", ".dmg · M1 and later · experimental", FILES["dmg_arm64"]),
-        ("macos", "macOS Intel", ".dmg · Macs with an Intel processor · experimental", FILES["dmg_intel"]),
-        ("linux", "Linux AppImage", "any distribution", FILES["appimage"]),
-        ("linux", "Linux .deb / .rpm", "Debian, Ubuntu · Fedora, openSUSE", "/download.html#linux"),
     ]
     items = "".join(
         f'<li><a href="{href}"><svg class="os-ico" aria-hidden="true"><use href="#os-{os_}"/></svg>'
@@ -726,7 +737,7 @@ def footer() -> str:
       </div>
       <div class="foot-bottom">
         <p>GPL-3.0 · built in the open on <a href="{REPO}">GitHub</a></p>
-        <p>© {year} MikaiL · based on <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> © Ahmed Nefzaoui and contributors</p>
+        <p>© {year} Mikail Hossain Imran · based on <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> © Ahmed Nefzaoui and contributors</p>
       </div>
       <p class="legal">Not affiliated with Tonec Inc.; Internet Download Manager and IDM are trademarks of their owner, named here only to compare.</p>
     </div>
@@ -888,7 +899,7 @@ SOFTWARE_LD = {
     "installUrl": FILES["setup"],
     "screenshot": SITE + "/assets/screens/main-light.webp",
     "image": SITE + "/assets/logo-640.png",
-    "author": {"@type": "Person", "name": "MikaiL", "url": "https://github.com/mikailhossenimran"},
+    "author": {"@type": "Person", "name": "Mikail Hossain Imran", "url": "https://github.com/mikailhossenimran"},
     "codeRepository": REPO,
     "featureList": [
         "Up to 128 connections per download with dynamic re-splitting",
@@ -1133,7 +1144,7 @@ def build_help() -> None:
             ld.append({"@context": "https://schema.org", "@type": "TechArticle", "headline": heading,
                        "description": desc, "inLanguage": "en", "dateModified": TODAY,
                        "about": {"@type": "SoftwareApplication", "name": NAME},
-                       "author": {"@type": "Person", "name": "MikaiL"}})
+                       "author": {"@type": "Person", "name": "Mikail Hossain Imran"}})
         write(path, title, desc, body, section="help", jsonld=ld, og_type="article",
               priority="0.7" if f.stem.startswith("guide-") or is_index else "0.6",
               extra=f'\n  <link rel="alternate" type="text/markdown" href="{md_path}">')
@@ -1274,7 +1285,7 @@ def build_news() -> None:
   <link href="{SITE}/news.xml" rel="self"/>
   <link href="{SITE}/news.html"/>
   <updated>{TODAY}T00:00:00Z</updated>
-  <author><name>MikaiL</name></author>
+  <author><name>Mikail Hossain Imran</name></author>
 {chr(10).join(entries)}
 </feed>
 """

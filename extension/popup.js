@@ -599,3 +599,24 @@ $("remote-pair").addEventListener("click", async () => {
 });
 
 show();
+
+// MikailLab's 9-dot app switcher: open/close, close on an outside click or Escape.
+(function initAppSwitch() {
+  const wrap = document.getElementById("appSwitch");
+  const btn = document.getElementById("appSwitchBtn");
+  const panel = document.getElementById("appSwitchPanel");
+  if (!wrap || !btn || !panel) return;
+  const close = () => {
+    panel.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    panel.setAttribute("aria-hidden", "true");
+  };
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+    panel.setAttribute("aria-hidden", String(!open));
+  });
+  document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panel.classList.contains("open")) close(); });
+})();

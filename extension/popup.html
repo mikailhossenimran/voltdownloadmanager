@@ -13,6 +13,20 @@
         <span class="name" data-i18n="name"></span>
         <span id="status" class="conn" role="status"><span class="dot" aria-hidden="true"></span><span id="status-text"></span></span>
       </div>
+      <div class="app-switch" id="appSwitch">
+        <button class="icon-btn app-switch-btn" id="appSwitchBtn" type="button" title="Our Services" aria-label="Switch between our services" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="15" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="15" cy="15" r="1.6"/></svg>
+        </button>
+        <div class="app-switch-panel" id="appSwitchPanel" role="menu" aria-hidden="true">
+          <p class="app-switch-label">Our Services</p>
+          <div class="app-switch-grid">
+            <a class="app-switch-item" href="https://blood.mikaillab.com" target="_blank" rel="noopener" title="Find and donate blood across Bangladesh" role="menuitem"><span class="app-switch-icon">🩸</span><span class="app-switch-name">Blood Community</span></a>
+            <a class="app-switch-item" href="https://mikaillab.com" target="_blank" rel="noopener" title="Mikail Hossain Imran's personal portfolio" role="menuitem"><span class="app-switch-icon">👤</span><span class="app-switch-name">Portfolio</span></a>
+            <a class="app-switch-item" href="https://mikaillab.com/applications" target="_blank" rel="noopener" title="Web apps &amp; tools built by Mikail" role="menuitem"><span class="app-switch-icon">🧩</span><span class="app-switch-name">Applications</span></a>
+            <a class="app-switch-item" href="https://clipkit.mikaillab.com" target="_blank" rel="noopener" title="ClipKit by MikaiL — download, convert &amp; edit video" role="menuitem"><span class="app-switch-icon">🎬</span><span class="app-switch-name">ClipKit</span></a>
+          </div>
+        </div>
+      </div>
       <button id="gear" class="icon-btn" type="button" data-i18n-label="popup_gear" data-icon="gear"></button>
     </header>
     <div id="problem" class="problem" hidden>

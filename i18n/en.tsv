@@ -361,9 +361,6 @@
 #. text in playlistdlg.rs
 #. title of the question asked before a playlist adds many downloads
 	Add many downloads	Add many downloads
-#. window title in extension.rs
-#. title of the window that offers the browser extension
-	Add Volt Download Manager to your browser	Add Volt Download Manager to your browser
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
 	Add new download	Add new download
@@ -401,6 +398,9 @@
 	Add torrent	Add torrent
 #. window title in the Add torrent window
 	Add trackers	Add trackers
+#. window title in extension.rs
+#. title of the window that offers the browser extension
+	Add Volt Download Manager to your browser	Add Volt Download Manager to your browser
 #. text in playlistdlg.rs
 #. asked before a playlist adds many downloads at once; {n} is how many
 #. {n} = a number (keep the braces as they are)
@@ -1211,6 +1211,9 @@
 	Description or part of the description	Description or part of the description
 #. text in a download's Properties window
 	Description:	Description:
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. {name} = the developer's name, {project} = the original project, {author} = its author: names, never translated (keep the braces)
+	Developed by {name}, based on {project} by {author}.	Developed by {name}, based on {project} by {author}.
 #. text in the Options window
 #. column title: a paired phone's or computer's name
 	Device	Device
@@ -1373,13 +1376,6 @@
 #. text in the Download video window
 #. the trailing ... means it is still going on: keep it
 	Downloading and verifying yt-dlp...	Downloading and verifying yt-dlp...
-#. text in helpers.rs
-#. Video helpers: VDM's own yt-dlp is being downloaded
-#. the trailing ... means it is still going on: keep it
-	Downloading VDM's own copy...	Downloading VDM's own copy...
-#. text in helpers.rs
-#. Helpers: VDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
-	Downloading VDM's own copy... {percent}%	Downloading VDM's own copy... {percent}%
 #. text in softgl.rs
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1394,6 +1390,13 @@
 #. text in helpers.rs
 #. Helpers: a newer version of a helper is being downloaded; {percent} = how far, a number
 	Downloading the update... {percent}%	Downloading the update... {percent}%
+#. text in helpers.rs
+#. Video helpers: VDM's own yt-dlp is being downloaded
+#. the trailing ... means it is still going on: keep it
+	Downloading VDM's own copy...	Downloading VDM's own copy...
+#. text in helpers.rs
+#. Helpers: VDM's own copy of a helper is being downloaded (where there was none, or in place of the system's); {percent} = how far, a number
+	Downloading VDM's own copy... {percent}%	Downloading VDM's own copy... {percent}%
 #. text in the download list; text in the Options window
 #. tab title: download settings
 	Downloads	Downloads
@@ -2208,9 +2211,6 @@
 	Kazakhstan	Kazakhstan
 #. text in a dialog box; text in a download's progress window; text in the Add torrent window
 	KBytes/sec	KBytes/sec
-#. text in helpers.rs
-#. Helpers: checkbox: VDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
-	Keep VDM's helpers up to date automatically	Keep VDM's helpers up to date automatically
 #. message or event log entry in the main window; text in the Options window
 #. checkbox: downloads started from a browser's private (incognito) window are saved in VDM's download list like any other, so they are still there after VDM restarts
 	Keep private-window downloads in the list	Keep private-window downloads in the list
@@ -2219,6 +2219,9 @@
 	Keep running when closing the window	Keep running when closing the window
 #. checkbox in the Add torrent window
 	Keep sharing torrents after they finish	Keep sharing torrents after they finish
+#. text in helpers.rs
+#. Helpers: checkbox: VDM checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
+	Keep VDM's helpers up to date automatically	Keep VDM's helpers up to date automatically
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Kenya	Kenya
@@ -2312,12 +2315,12 @@
 #. Site rule / a download's Connection settings: a header's name has a space or another character names can't have; {line} is the line's number
 	Line {line}: a header's name has letters, digits and dashes only	Line {line}: a header's name has letters, digits and dashes only
 #. text in requestedit.rs
+#. Site rule / a download's Connection settings: a header's value (or the User-Agent) holds a control character; {line} is the line's number
+	Line {line}: the value has a character a header can't hold	Line {line}: the value has a character a header can't hold
+#. text in requestedit.rs
 #. Site rule / a download's Connection settings: a header VDM sets itself for each request (Range, Host…) can't be typed; {line} is the line's number, {name} the header's name
 #. {name} = a file name (keep the braces as they are)
 	Line {line}: Volt Download Manager sets {name} itself	Line {line}: Volt Download Manager sets {name} itself
-#. text in requestedit.rs
-#. Site rule / a download's Connection settings: a header's value (or the User-Agent) holds a control character; {line} is the line's number
-	Line {line}: the value has a character a header can't hold	Line {line}: the value has a character a header can't hold
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: a line of request headers isn't "Name: value"; {line} is its number
 	Line {line}: write a header as Name: value	Line {line}: write a header as Name: value
@@ -2500,71 +2503,6 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Mayotte	Mayotte
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-	VDM can't be reached on the network now: Options → Remote says why.	VDM can't be reached on the network now: Options → Remote says why.
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one VDM downloads (not http, https, ftp or magnet)
-	VDM cannot download this address.	VDM cannot download this address.
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-	VDM could not add it.	VDM could not add it.
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-	VDM could not do it.	VDM could not do it.
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files VDM did not create; Yes authorizes writes, No leaves files unchanged
-	VDM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?	VDM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?
-#. text in remote.rs
-#. remote control page (on a phone): VDM can't be reached while pairing
-	VDM does not answer. Check that it is running and on the same network.	VDM does not answer. Check that it is running and on the same network.
-#. text in remote.rs
-#. remote control page (on a phone): VDM can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-	VDM does not answer. Trying again...	VDM does not answer. Trying again...
-#. text in helpers.rs
-#. Video helpers: VDM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-	VDM has no copy for this system: install it, or use another program	VDM has no copy for this system: install it, or use another program
-#. text in helpers.rs
-#. Video helpers: VDM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-	VDM has no copy for this system: install Node.js or Deno, or use another program	VDM has no copy for this system: install Node.js or Deno, or use another program
-#. text in softgl.rs
-	VDM has no data folder	VDM has no data folder
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in VDM; "Pair a device" is VDM's button
-	VDM shows no code now. Click Pair a device there first.	VDM shows no code now. Click Pair a device there first.
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds VDM accepts couldn't be read; {detail} = the technical detail, in English
-	VDM's list of checked ffmpeg builds can't be read ({detail})	VDM's list of checked ffmpeg builds can't be read ({detail})
-#. text in errors.rs
-#. error installing ffmpeg: VDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-	VDM's list of checked ffmpeg builds could not be downloaded: {error}	VDM's list of checked ffmpeg builds could not be downloaded: {error}
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds VDM accepts has none for this computer's system and processor
-	VDM's list of checked ffmpeg builds has none for this computer	VDM's list of checked ffmpeg builds has none for this computer
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds VDM accepts is older than one this copy of VDM already used (it never goes back to an older list)
-	VDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	VDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds VDM accepts doesn't carry VDM's own signature
-	VDM's list of checked ffmpeg builds isn't signed by VDM's key, so ffmpeg wasn't installed	VDM's list of checked ffmpeg builds isn't signed by VDM's key, so ffmpeg wasn't installed
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds VDM accepts couldn't be read; {detail} = the technical detail, in English
-	VDM's list of checked software renderers can't be read ({detail})	VDM's list of checked software renderers can't be read ({detail})
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws VDM's windows where there is no graphics card): VDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-	VDM's list of checked software renderers could not be downloaded: {error}	VDM's list of checked software renderers could not be downloaded: {error}
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds VDM accepts has none for this computer's system and processor
-	VDM's list of checked software renderers has none for this computer	VDM's list of checked software renderers has none for this computer
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds VDM accepts is older than one this copy of VDM already used (it never goes back to an older list)
-	VDM's list of checked software renderers is older than one already used, so nothing was installed	VDM's list of checked software renderers is older than one already used, so nothing was installed
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds VDM accepts doesn't carry VDM's own signature
-	VDM's list of checked software renderers isn't signed by VDM's key, so nothing was installed	VDM's list of checked software renderers isn't signed by VDM's key, so nothing was installed
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 	medium	medium
@@ -2605,49 +2543,6 @@
 #. text in a download's progress window
 #. legend: pieces not downloaded yet
 	Missing	Missing
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	Volt Download Manager	Volt Download Manager
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-	Volt Download Manager can't open its window: this system lacks {libraries}.	Volt Download Manager can't open its window: this system lacks {libraries}.
-#. text in crashui.rs
-#. crash report window heading: VDM crashed and is gone
-	Volt Download Manager closed unexpectedly	Volt Download Manager closed unexpectedly
-#. window title in the Options window
-	Volt Download Manager Configuration	Volt Download Manager Configuration
-#. text in crashui.rs
-	Volt Download Manager crash report	Volt Download Manager crash report
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, VDM still running
-	Volt Download Manager hit an internal error	Volt Download Manager hit an internal error
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-	Volt Download Manager is downloading	Volt Download Manager is downloading
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-	Volt Download Manager is running the queue "{queue}"	Volt Download Manager is running the queue "{queue}"
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-	Volt Download Manager shows every window in it. View → Language changes it later.	Volt Download Manager shows every window in it. View → Language changes it later.
-#. text in crashui.rs
-#. crash report window heading: VDM's window doesn't answer (frozen)
-	Volt Download Manager stopped responding	Volt Download Manager stopped responding
-#. text in crashui.rs
-	Volt Download Manager stopped responding for a while	Volt Download Manager stopped responding for a while
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-	Volt Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Volt Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. {version} = a version number (keep the braces as they are)
-	Volt Download Manager {version} is available (released {date}).	Volt Download Manager {version} is available (released {date}).
-#. text in helpers.rs
-#. Video helpers: {version} = the version of VDM's own copy
-#. {version} = a version number (keep the braces as they are)
-	Volt Download Manager's own copy, version {version}	Volt Download Manager's own copy, version {version}
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-	Volt Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Volt Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.
 #. text in the Scheduler window
 #. Monday, as short as a calendar's column head (two letters in English)
 	Mo	Mo
@@ -3159,9 +3054,6 @@
 	Open in browser	Open in browser
 #. checkbox in the Add torrent window
 	Open magnet links and .torrent files with Volt Download Manager	Open magnet links and .torrent files with Volt Download Manager
-#. text in the tray icon's menu; text in traypanel.rs
-#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
-	Open Volt Download Manager	Open Volt Download Manager
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 	Open Safari's settings (Cmd+,).	Open Safari's settings (Cmd+,).
@@ -3184,6 +3076,9 @@
 	Open the selected download's menu	Open the selected download's menu
 #. message or event log entry in the main window; text in the Add torrent window
 	Open torrent file	Open torrent file
+#. text in the tray icon's menu; text in traypanel.rs
+#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
+	Open Volt Download Manager	Open Volt Download Manager
 #. button in a dialog box
 #. the trailing ... means it opens a window: keep it
 	Open with...	Open with...
@@ -4149,8 +4044,6 @@
 	Sudan	Sudan
 #. text in the Options window; text in the Scheduler window
 	Sunday	Sunday
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	Support VDM on GitHub Sponsors	Support VDM on GitHub Sponsors
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Suriname	Suriname
@@ -4921,11 +4814,11 @@
 #. step 6 of turning on the Safari extension; the quoted switch name is what Safari's settings show in this language: use Apple's own words for it, or keep the English name when unsure
 	Turn on "Allow unsigned extensions".	Turn on "Allow unsigned extensions".
 #. text in extension.rs
-#. step 8 of turning on the Safari extension
-	Turn on "Volt Download Manager" and allow it on all websites.	Turn on "Volt Download Manager" and allow it on all websites.
-#. text in extension.rs
 #. step 4 of turning on the Safari extension; the quoted switch name is what Safari's settings show in this language: use Apple's own words for it, or keep the English name when unsure
 	Turn on "Show features for web developers".	Turn on "Show features for web developers".
+#. text in extension.rs
+#. step 8 of turning on the Safari extension
+	Turn on "Volt Download Manager" and allow it on all websites.	Turn on "Volt Download Manager" and allow it on all websites.
 #. text in extension.rs
 #. the headline of the window that shows how to turn on the Safari extension
 	Turn on the extension in Safari	Turn on the extension in Safari
@@ -5085,14 +4978,6 @@
 	Use existing torrent files	Use existing torrent files
 #. checkbox in the Options window
 	Use FTP in PASV mode	Use FTP in PASV mode
-#. text in helpers.rs
-#. Video helpers: button: go back to the copy VDM downloads and checks itself
-	Use VDM's own copy	Use VDM's own copy
-#. text in helpers.rs
-#. Helpers: the "Use VDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
-#. Helpers: the "Use VDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
-#. {name} = a file name (keep the braces as they are)
-	Use VDM's own copy of {name}	Use VDM's own copy of {name}
 #. checkbox in the Options window
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 	Use my yt-dlp config file	Use my yt-dlp config file
@@ -5117,6 +5002,14 @@
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: the rule is on
 	Use this rule	Use this rule
+#. text in helpers.rs
+#. Video helpers: button: go back to the copy VDM downloads and checks itself
+	Use VDM's own copy	Use VDM's own copy
+#. text in helpers.rs
+#. Helpers: the "Use VDM's own copy" button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
+#. Helpers: the "Use VDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
+#. {name} = a file name (keep the braces as they are)
+	Use VDM's own copy of {name}	Use VDM's own copy of {name}
 #. text in the Options window
 	Used by the list of downloads and the Scheduler.	Used by the list of downloads and the Scheduler.
 #. text in the Options window
@@ -5156,6 +5049,71 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Vatican City	Vatican City
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+	VDM can't be reached on the network now: Options → Remote says why.	VDM can't be reached on the network now: Options → Remote says why.
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one VDM downloads (not http, https, ftp or magnet)
+	VDM cannot download this address.	VDM cannot download this address.
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+	VDM could not add it.	VDM could not add it.
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+	VDM could not do it.	VDM could not do it.
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files VDM did not create; Yes authorizes writes, No leaves files unchanged
+	VDM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?	VDM didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?
+#. text in remote.rs
+#. remote control page (on a phone): VDM can't be reached while pairing
+	VDM does not answer. Check that it is running and on the same network.	VDM does not answer. Check that it is running and on the same network.
+#. text in remote.rs
+#. remote control page (on a phone): VDM can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+	VDM does not answer. Trying again...	VDM does not answer. Trying again...
+#. text in helpers.rs
+#. Video helpers: VDM can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+	VDM has no copy for this system: install it, or use another program	VDM has no copy for this system: install it, or use another program
+#. text in helpers.rs
+#. Video helpers: VDM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+	VDM has no copy for this system: install Node.js or Deno, or use another program	VDM has no copy for this system: install Node.js or Deno, or use another program
+#. text in softgl.rs
+	VDM has no data folder	VDM has no data folder
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in VDM; "Pair a device" is VDM's button
+	VDM shows no code now. Click Pair a device there first.	VDM shows no code now. Click Pair a device there first.
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds VDM accepts couldn't be read; {detail} = the technical detail, in English
+	VDM's list of checked ffmpeg builds can't be read ({detail})	VDM's list of checked ffmpeg builds can't be read ({detail})
+#. text in errors.rs
+#. error installing ffmpeg: VDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+	VDM's list of checked ffmpeg builds could not be downloaded: {error}	VDM's list of checked ffmpeg builds could not be downloaded: {error}
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds VDM accepts has none for this computer's system and processor
+	VDM's list of checked ffmpeg builds has none for this computer	VDM's list of checked ffmpeg builds has none for this computer
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds VDM accepts is older than one this copy of VDM already used (it never goes back to an older list)
+	VDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	VDM's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds VDM accepts doesn't carry VDM's own signature
+	VDM's list of checked ffmpeg builds isn't signed by VDM's key, so ffmpeg wasn't installed	VDM's list of checked ffmpeg builds isn't signed by VDM's key, so ffmpeg wasn't installed
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds VDM accepts couldn't be read; {detail} = the technical detail, in English
+	VDM's list of checked software renderers can't be read ({detail})	VDM's list of checked software renderers can't be read ({detail})
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws VDM's windows where there is no graphics card): VDM installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+	VDM's list of checked software renderers could not be downloaded: {error}	VDM's list of checked software renderers could not be downloaded: {error}
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds VDM accepts has none for this computer's system and processor
+	VDM's list of checked software renderers has none for this computer	VDM's list of checked software renderers has none for this computer
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds VDM accepts is older than one this copy of VDM already used (it never goes back to an older list)
+	VDM's list of checked software renderers is older than one already used, so nothing was installed	VDM's list of checked software renderers is older than one already used, so nothing was installed
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds VDM accepts doesn't carry VDM's own signature
+	VDM's list of checked software renderers isn't signed by VDM's key, so nothing was installed	VDM's list of checked software renderers isn't signed by VDM's key, so nothing was installed
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Venezuela	Venezuela
@@ -5207,6 +5165,49 @@
 	Virgin Islands (U.S.)	Virgin Islands (U.S.)
 #. text in the Options window
 	Virus checking settings	Virus checking settings
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+	Volt Download Manager	Volt Download Manager
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+	Volt Download Manager can't open its window: this system lacks {libraries}.	Volt Download Manager can't open its window: this system lacks {libraries}.
+#. text in crashui.rs
+#. crash report window heading: VDM crashed and is gone
+	Volt Download Manager closed unexpectedly	Volt Download Manager closed unexpectedly
+#. window title in the Options window
+	Volt Download Manager Configuration	Volt Download Manager Configuration
+#. text in crashui.rs
+	Volt Download Manager crash report	Volt Download Manager crash report
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, VDM still running
+	Volt Download Manager hit an internal error	Volt Download Manager hit an internal error
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+	Volt Download Manager is downloading	Volt Download Manager is downloading
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+	Volt Download Manager is running the queue "{queue}"	Volt Download Manager is running the queue "{queue}"
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+	Volt Download Manager shows every window in it. View → Language changes it later.	Volt Download Manager shows every window in it. View → Language changes it later.
+#. text in crashui.rs
+#. crash report window heading: VDM's window doesn't answer (frozen)
+	Volt Download Manager stopped responding	Volt Download Manager stopped responding
+#. text in crashui.rs
+	Volt Download Manager stopped responding for a while	Volt Download Manager stopped responding for a while
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+	Volt Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Volt Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. {version} = a version number (keep the braces as they are)
+	Volt Download Manager {version} is available (released {date}).	Volt Download Manager {version} is available (released {date}).
+#. text in helpers.rs
+#. Video helpers: {version} = the version of VDM's own copy
+#. {version} = a version number (keep the braces as they are)
+	Volt Download Manager's own copy, version {version}	Volt Download Manager's own copy, version {version}
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+	Volt Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Volt Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.
 #. text in archtest.rs
 #. why a split archive (in several files, its volumes) isn't tested yet, in "{name} isn't complete ({why})"; {n} is the number of the volume not downloaded yet
 #. {n} = a number (keep the braces as they are)
@@ -5838,11 +5839,11 @@ extension	Add it from addons.mozilla.org	Add it from addons.mozilla.org
 #. link after popup_by_hand in the toolbar button's popup: opens the extension's page in the Chrome Web Store, whose copy the browser keeps up to date; keep the name Chrome Web Store as it is
 extension	Add it from the Chrome Web Store	Add it from the Chrome Web Store
 #. text in the browser extension
-#. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; VDM is the app's short name, keep it; short
-extension	Added to VDM	Added to VDM
-#. text in the browser extension
 #. shown briefly on the download button over a video after a quality was picked: the download was added to the app's download queue, to start later
 extension	Added to the queue	Added to the queue
+#. text in the browser extension
+#. on the download button (green) over a video after the app added and started the download; a quality may follow ('· 1080p') and a 'Show' button; VDM is the app's short name, keep it; short
+extension	Added to VDM	Added to VDM
 #. text in the browser extension
 #. filter in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): every download; short
 #. chip in the menu of the download button over a video, filtering the list of qualities: show every quality (or any file type, any codec); short, one word
@@ -5877,11 +5878,11 @@ extension	Button settings...	Button settings...
 #. on the download button over a copy-protected video, after 'Protected video ·': it can't be downloaded; short, lower case
 extension	can't be saved	can't be saved
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the browser can't reach the app (why is said below it); keep the name Volt Download Manager as it is
-extension	Can't reach Volt Download Manager	Can't reach Volt Download Manager
-#. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the other Volt Download Manager (a server) doesn't answer; keep the name Volt Download Manager as it is
 extension	Can't reach the Volt Download Manager at {server}	Can't reach the Volt Download Manager at {server}
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the browser can't reach the app (why is said below it); keep the name Volt Download Manager as it is
+extension	Can't reach Volt Download Manager	Can't reach Volt Download Manager
 #. text in the browser extension
 #. shown briefly on the download button when nothing on the page says which video the player is playing, so nothing was sent
 extension	Can't tell which video this is: open its own page and try there	Can't tell which video this is: open its own page and try there
@@ -6120,51 +6121,8 @@ extension	Looking up the qualities…	Looking up the qualities…
 #. in the menu under the download button over a video: the app took more than a minute to find the video's qualities, so the menu stopped waiting
 extension	Looking up took too long	Looking up took too long
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get VDM' and 'Retry' buttons follow; VDM is the app's short name, keep it; short
-extension	VDM didn't answer	VDM didn't answer
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 extension	Media on this page	Media on this page
-#. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Volt Download Manager as it is
-extension	Volt Download Manager	Volt Download Manager
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app didn't answer in time; keep the name Volt Download Manager as it is
-extension	Volt Download Manager didn't answer in time. Try again.	Volt Download Manager didn't answer in time. Try again.
-#. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Volt Download Manager as it is
-extension	Volt Download Manager didn't start in time	Volt Download Manager didn't start in time
-#. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Volt Download Manager as it is
-extension	Volt Download Manager doesn't accept this copy of the extension	Volt Download Manager doesn't accept this copy of the extension
-#. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Volt Download Manager as it is
-extension	Volt Download Manager is busy with other videos	Volt Download Manager is busy with other videos
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app didn't answer in time; keep the name Volt Download Manager as it is
-#. the trailing ... means it is still going on: keep it
-extension	Volt Download Manager is busy. Trying again...	Volt Download Manager is busy. Trying again...
-#. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Volt Download Manager as it is
-extension	Volt Download Manager isn't installed or didn't start	Volt Download Manager isn't installed or didn't start
-#. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Volt Download Manager as it is
-extension	Volt Download Manager isn't installed, or its browser integration isn't set up	Volt Download Manager isn't installed, or its browser integration isn't set up
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app isn't running; keep the name Volt Download Manager as it is
-extension	Volt Download Manager isn't running	Volt Download Manager isn't running
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app isn't running; keep the name Volt Download Manager as it is
-extension	Volt Download Manager isn't running.	Volt Download Manager isn't running.
-#. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Volt Download Manager as it is
-extension	Volt Download Manager needs yt-dlp for this video	Volt Download Manager needs yt-dlp for this video
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Volt Download Manager as it is
-extension	Volt Download Manager then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Volt Download Manager then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Volt Download Manager as it is
-extension	Volt Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Volt Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.
 #. text in the browser extension
 #. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): opens its menu
 extension	More actions	More actions
@@ -6228,14 +6186,14 @@ extension	Open its address once and accept its certificate, then enter a code fr
 #. button at the foot of the Downloads tab in the toolbar button's popup when downloads go to another Volt Download Manager (a server): opens that server's own web page
 extension	Open its page	Open its page
 #. text in the browser extension
-#. button in the toolbar button's popup; keep the name Volt Download Manager as it is
-extension	Open Volt Download Manager	Open Volt Download Manager
-#. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
 extension	Open post	Open post
 #. text in the browser extension
 #. on the download button (amber) over a video in a feed (a social site's home page, a timeline) that can't be downloaded from there: the user should open the post the video belongs to; short
 extension	Open the post to download it	Open the post to download it
+#. text in the browser extension
+#. button in the toolbar button's popup; keep the name Volt Download Manager as it is
+extension	Open Volt Download Manager	Open Volt Download Manager
 #. text in the browser extension
 #. screen readers' name of a finished download's name in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads): clicking it opens the file
 extension	Open {file}	Open {file}
@@ -6463,8 +6421,51 @@ extension	Update Volt Download Manager to use everything this extension offers	U
 #. why a download stayed with the browser: the app's setting 'Use advanced browser integration' is off; keep the setting's name as the app shows it
 extension	Use advanced browser integration is off in Options → General.	Use advanced browser integration is off in Options → General.
 #. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get VDM' and 'Retry' buttons follow; VDM is the app's short name, keep it; short
+extension	VDM didn't answer	VDM didn't answer
+#. text in the browser extension
 #. tab above the list of qualities in the menu under the download button over a video: the choices that include picture (video with sound); short, one word
 extension	Video	Video
+#. text in the browser extension
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Volt Download Manager as it is
+extension	Volt Download Manager	Volt Download Manager
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app didn't answer in time; keep the name Volt Download Manager as it is
+extension	Volt Download Manager didn't answer in time. Try again.	Volt Download Manager didn't answer in time. Try again.
+#. text in the browser extension
+#. status when the app was started for a download but didn't answer in time; keep the name Volt Download Manager as it is
+extension	Volt Download Manager didn't start in time	Volt Download Manager didn't start in time
+#. text in the browser extension
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Volt Download Manager as it is
+extension	Volt Download Manager doesn't accept this copy of the extension	Volt Download Manager doesn't accept this copy of the extension
+#. text in the browser extension
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Volt Download Manager as it is
+extension	Volt Download Manager is busy with other videos	Volt Download Manager is busy with other videos
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app didn't answer in time; keep the name Volt Download Manager as it is
+#. the trailing ... means it is still going on: keep it
+extension	Volt Download Manager is busy. Trying again...	Volt Download Manager is busy. Trying again...
+#. text in the browser extension
+#. shown briefly on the download button when the app could not be reached; keep the name Volt Download Manager as it is
+extension	Volt Download Manager isn't installed or didn't start	Volt Download Manager isn't installed or didn't start
+#. text in the browser extension
+#. status when the browser can't find the app's connection; keep the name Volt Download Manager as it is
+extension	Volt Download Manager isn't installed, or its browser integration isn't set up	Volt Download Manager isn't installed, or its browser integration isn't set up
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app isn't running; keep the name Volt Download Manager as it is
+extension	Volt Download Manager isn't running	Volt Download Manager isn't running
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Volt Download Manager's newest downloads) when the app isn't running; keep the name Volt Download Manager as it is
+extension	Volt Download Manager isn't running.	Volt Download Manager isn't running.
+#. text in the browser extension
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Volt Download Manager as it is
+extension	Volt Download Manager needs yt-dlp for this video	Volt Download Manager needs yt-dlp for this video
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Volt Download Manager as it is
+extension	Volt Download Manager then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Volt Download Manager then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Volt Download Manager as it is
+extension	Volt Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Volt Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.
 #. text in the browser extension
 #. pairing failed: codes tried too fast
 extension	Wait a moment, then try again.	Wait a moment, then try again.
@@ -6933,9 +6934,6 @@ menu	Metal draws with a software renderer	Metal draws with a software renderer
 #. View → Theme: a style theme's name (Windows 8's flat look); keep "Metro" unless your language writes it otherwise
 menu	Metro	Metro
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	Volt Download Manager &Home Page	Volt Download Manager &Home Page
-#. menu command in the main window
 menu	Move/Rename (Ctrl-M)	Move/Rename (Ctrl-M)
 #. menu command in the main window
 #. View → Theme: the system's own colours (its accent colour, its high contrast)
@@ -7106,6 +7104,9 @@ menu	Turn of&f	Turn of&f
 #. menu command in the main window
 #. the trailing ... means it opens a window: keep it
 menu	Verify checksum...	Verify checksum...
+#. menu command in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Volt Download Manager &Home Page	Volt Download Manager &Home Page
 #. menu command in the main window
 #. View → Draw with: a graphics system's name (Khronos', used on Linux), usually kept as is
 menu	Vulkan	Vulkan

@@ -5,6 +5,20 @@ VDM shows the newest section in **Help → Check for updates**.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-30
+
+### Changed
+
+- Updates and downloads now come from VDM's own download server (dl.mikaillab.com), not
+  GitHub Releases. Every file is still checked against VDM's release signing key.
+- Help → About names VDM's developer, Mikail Hossain Imran, and the project VDM is based on.
+- The browser extension's window has MikailLab's app switcher (the 9-dot button).
+
+### Fixed
+
+- The Download video button over a page's video showed the old icon.
+- Help links in the app and the extension pointed at a wrong address.
+
 ## [1.0.0] - 2026-11-29
 
 The first release of Volt Download Manager.

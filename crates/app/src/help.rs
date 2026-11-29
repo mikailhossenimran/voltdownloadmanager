@@ -16,7 +16,10 @@ pub const REPO: &str = "https://github.com/mikailhossenimran/voltdownloadmanager
 /// The creator's GitHub Sponsors page: Help → Support VDM, About's last line. The website, the
 /// extension's popup and the repository's Sponsor button (.github/FUNDING.yml) point there too.
 pub const SPONSORS: &str = "https://github.com/mikailhossenimran/voltdownloadmanager";
-const LATEST: &str = "https://api.github.com/repos/mikailhossenimran/voltdownloadmanager/releases/latest";
+// VDM: releases are served from Cloudflare R2 (dl.mikaillab.com/vdm/), not GitHub Releases:
+// latest.json has the GitHub API's release shape (tag_name, body, html_url, published_at,
+// assets[].name/browser_download_url), written by tools/release/release-vdm.sh.
+const LATEST: &str = "https://dl.mikaillab.com/vdm/latest.json";
 /// The repository on GitHub (`owner/name`): its release pages when GitHub's API refuses for its
 /// rate limit (#1337).
 const REPO_PATH: &str = "mikailhossenimran/voltdownloadmanager";
@@ -941,20 +944,37 @@ impl About {
                     "about-version-line",
                     &version,
                 );
+                // VDM: its developer, and the project it is based on (GPL attribution).
+                let by = crate::i18n::fmt(
+                    crate::i18n::t("Developed by {name}, based on {project} by {author}."),
+                    &[
+                        ("name", "Mikail Hossain Imran"),
+                        ("project", "Mister Download Manager"),
+                        ("author", "Ahmed Nefzaoui"),
+                    ],
+                );
+                let by_lines =
+                    winui::paragraph(&p, o.x + 80.0, o.y + 70.0, &by, ink, o.x + 404.0, 13.0);
+                spoken_line(
+                    ui,
+                    r(o, 80.0, 58.0, 324.0, 13.0 * by_lines as f32 + 4.0),
+                    "about-developer",
+                    &by,
+                );
+                let top = o.y + 70.0 + 13.0 * by_lines as f32 + 8.0;
                 let about = crate::i18n::t(
                     "The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.",
                 );
-                let lines =
-                    winui::paragraph(&p, o.x + 80.0, o.y + 72.0, about, ink, o.x + 404.0, 13.0);
+                let lines = winui::paragraph(&p, o.x + 80.0, top, about, ink, o.x + 404.0, 13.0);
                 spoken_line(
                     ui,
-                    r(o, 80.0, 60.0, 324.0, 13.0 * lines as f32 + 4.0),
+                    r(o, 80.0, top - o.y - 12.0, 324.0, 13.0 * lines as f32 + 4.0),
                     "about-text",
                     about,
                 );
                 // The links in a row, 18 px apart; one that would pass the paragraph's right
                 // edge (a long translation) starts the next row.
-                let (mut x, mut y) = (o.x + 80.0, o.y + 72.0 + 13.0 * lines as f32 + 14.0);
+                let (mut x, mut y) = (o.x + 80.0, top + 13.0 * lines as f32 + 14.0);
                 let mut place = |label: &str| {
                     let w = winui::text_width(&p, crate::i18n::t(label));
                     if x > o.x + 80.0 && x + w > o.x + 404.0 {
@@ -993,18 +1013,7 @@ impl About {
                 ) {
                     crate::launch::open(format!("{REPO}/blob/main/ATTRIBUTION.md"));
                 }
-                // Its own row under them: the creator's Sponsors page (Help → Support VDM).
-                y += 22.0;
-                if winui::link(
-                    ui,
-                    &p,
-                    o.x + 80.0,
-                    y,
-                    "Support VDM on GitHub Sponsors",
-                    "support",
-                ) {
-                    support();
-                }
+                // VDM: no Sponsors row (upstream's pointed at its creator's GitHub Sponsors).
                 // The last row ends above OK (at 204 when it fits as planned).
                 crate::dialogs::grow_px(ui.ctx(), "about", y + 12.0 - (o.y + 194.0));
                 let ok = winui::button(
