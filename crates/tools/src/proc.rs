@@ -193,6 +193,15 @@ pub fn has_cookies(ours: &[String]) -> bool {
 fn refused_with_cookies(url: &str, message: &str) -> bool {
     crate::servers::format_unavailable(message)
         || (crate::youtube::is_youtube(url) && crate::youtube::refused_signed_in(message))
+        || signed_in_page_without_video(message)
+}
+
+/// VDM: a page that, read signed in, shows yt-dlp no video at all ("Unsupported URL"): some
+/// sites send a signed-in visitor an app page whose video comes later from scripts (LinkedIn's
+/// `feed/update/urn:li:ugcPost:…` posts), while the same page without the cookies carries the
+/// video for yt-dlp's generic reader. Such a look-up is made once more without the cookies.
+fn signed_in_page_without_video(message: &str) -> bool {
+    message.contains("Unsupported URL")
 }
 
 /// A page's `-J` output, whether it took looking the page up without cookies, and yt-dlp's
@@ -2956,6 +2965,12 @@ foreach ($d in $env:PATH.Split(';')) {
         ));
         assert!(refused_with_cookies(yt, &none));
         assert!(refused_with_cookies(other, &none), "#352, every site");
+        // VDM: a signed-in page with no video for yt-dlp (LinkedIn's feed posts) is asked again
+        // without the cookies, on any site.
+        let linkedin = "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532764743150014464/";
+        let unsupported = format!("[generic] Unsupported URL: {linkedin}");
+        assert!(refused_with_cookies(linkedin, &unsupported));
+        assert!(refused_with_cookies(other, &unsupported));
     }
 
     /// #229: why the browser's cookies didn't help stays on the failure's message.
