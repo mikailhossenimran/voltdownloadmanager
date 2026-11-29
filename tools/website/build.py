@@ -601,6 +601,19 @@ def header(section: str = "") -> str:
       </nav>
       <div class="top-actions">
         <!--@langs-->
+        <div class="app-switch" id="appSwitch">
+          <button class="icon-btn app-switch-btn" id="appSwitchBtn" type="button" aria-label="Switch between our services" aria-expanded="false" aria-controls="appSwitchPanel" title="Our services">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="15" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="15" cy="15" r="1.6"/></svg>
+          </button>
+          <div class="app-switch-panel" id="appSwitchPanel">
+            <p class="app-switch-label">Our Services</p>
+            <div class="app-switch-grid">
+              <a class="app-switch-item" href="https://blood.mikaillab.com" target="_blank" rel="noopener" title="Find and donate blood across Bangladesh"><span class="app-switch-icon" aria-hidden="true">🩸</span><span class="app-switch-name">Blood Community</span></a>
+              <a class="app-switch-item" href="https://mikaillab.com" target="_blank" rel="noopener" title="Mikail Hossain Imran's personal portfolio"><span class="app-switch-icon" aria-hidden="true">👤</span><span class="app-switch-name">Portfolio</span></a>
+              <a class="app-switch-item" href="https://mikaillab.com/applications" target="_blank" rel="noopener" title="Web apps &amp; tools built by Mikail"><span class="app-switch-icon" aria-hidden="true">🧩</span><span class="app-switch-name">Applications</span></a>
+            </div>
+          </div>
+        </div>
         <button class="icon-btn theme" type="button" aria-label="Switch between light and dark" title="Light / dark">
           <svg class="for-light-i" aria-hidden="true"><use href="#i-moon"/></svg><svg class="for-dark-i" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>

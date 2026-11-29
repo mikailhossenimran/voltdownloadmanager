@@ -804,3 +804,19 @@
     card.parentNode.insertBefore(card, card.parentNode.firstElementChild);
   }
 })();
+
+// MikailLab's 9-dot app switcher: open/close, close on an outside click or Escape.
+(function () {
+  var wrap = document.getElementById("appSwitch");
+  var btn = document.getElementById("appSwitchBtn");
+  var panel = document.getElementById("appSwitchPanel");
+  if (!wrap || !btn || !panel) return;
+  function close() { panel.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();

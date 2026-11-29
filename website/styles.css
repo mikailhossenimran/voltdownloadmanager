@@ -304,7 +304,9 @@ main > .sec:last-child { padding-bottom: var(--gap-section); }
   position: relative; z-index: 2; align-self: start; justify-self: start;
   /* Its end edge lands on the window's "Source" column boundary (the window starts 16% in, the
      column ends 23.3% across it): the column it covers is covered whole, nothing peeks out. */
-  margin-top: clamp(110px, 16vw, 230px); width: max(340px, calc(35.6% + 2px));
+  /* VDM: higher than upstream's (110-230px), which left room for the crew and tallies under the
+     window; without them the card sits beside the window, its foot near the window's. */
+  margin-top: clamp(28px, 4vw, 64px); width: max(340px, calc(35.6% + 2px));
   transform: rotate(-2deg); transform-origin: 50% 30%;
   box-shadow: var(--shadow-card);
 }
@@ -1618,3 +1620,26 @@ html[lang|="it"] .said-tr[data-same="it"], html[lang|="tr"] .said-tr[data-same="
 :lang(bn) :is(h1, h2, h3, .wb-head), :lang(th) :is(h1, h2, h3, .wb-head) { line-height: 1.35; }
 :lang(zh-Hans) :is(h1, h2, h3, .wb-head), :lang(ja) :is(h1, h2, h3, .wb-head), :lang(ko) :is(h1, h2, h3, .wb-head) { line-height: 1.25; }
 :lang(ar) body, :lang(fa) body { font-family: var(--font), "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", sans-serif; }
+
+/* MikailLab's 9-dot app switcher (same list on every MikailLab site: mikaillab-portfolio/data/brand.ts). */
+.app-switch { position: relative; }
+.icon-btn.app-switch-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.app-switch-panel {
+  display: none; position: fixed; left: 50%; top: 64px; transform: translateX(-50%);
+  width: 85vw; max-width: 256px; z-index: 60; padding: 12px;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .35);
+}
+.app-switch-panel.open { display: block; }
+.app-switch-label { margin: 0; padding: 0 8px 8px; font-size: 11px; font-weight: 650; color: var(--ink-3, #6b7280); }
+.app-switch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.app-switch-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px;
+  border-radius: 12px; text-align: center; text-decoration: none; color: inherit; transition: background .12s;
+}
+.app-switch-item:hover, .app-switch-item:focus-visible { background: var(--paper-2, #f3f4f6); }
+.app-switch-icon { font-size: 22px; line-height: 1; }
+.app-switch-name { font-size: 10px; line-height: 1.25; opacity: .8; }
+@media (min-width: 768px) {
+  .app-switch-panel { position: absolute; left: auto; right: 0; top: calc(100% + 8px); transform: none; width: 256px; }
+}
