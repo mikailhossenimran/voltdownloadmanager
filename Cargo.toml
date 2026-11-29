@@ -187,6 +187,15 @@ debug = "line-tables-only"
 # runs' spread; the time is the disk's). "s" keeps loops vectorised ("z" doesn't).
 opt-level = "s"
 
+# A quick optimised build for trying changes (VDM): every CPU core, thin LTO, incremental.
+# `cargo build --profile quick` -> target/quick/. Releases still use [profile.release].
+[profile.quick]
+inherits = "release"
+lto = "thin"
+codegen-units = 16
+incremental = true
+debug = false
+
 # Hashing is unusably slow unoptimised (a 3 MiB SHA-256 took seconds in debug tests): build
 # the checksum crates optimised in dev too.
 [profile.dev.package.sha2]

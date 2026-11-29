@@ -71,6 +71,6 @@ read -r -p "Publish $TAG to GitHub now? [y/N] " ok
 [ "$ok" = "y" ] || { echo "not published; files are in $DIST"; exit 0; }
 git tag -a "$TAG" -m "Volt Download Manager $VERSION" 2>/dev/null || true
 git push origin "$TAG"
-gh release create "$TAG" --title "Volt Download Manager $VERSION" --notes-file "$DIST/notes.md" \
+gh release create "$TAG" -R mikailhossenimran/voltdownloadmanager --title "Volt Download Manager $VERSION" --notes-file "$DIST/notes.md" \
   "$DIST/$NAME-setup.exe" "$DIST/$NAME-portable.zip" "$DIST/$NAME-x64.zip" \
   "$DIST/SHA256SUMS.txt" "$DIST/SHA256SUMS.txt.sig" "$DIST/ffmpeg-builds.txt" "$DIST/ffmpeg-builds.txt.sig"
