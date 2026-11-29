@@ -57,11 +57,18 @@ RULES: list[tuple[str, str, bool]] = [
     ("mister_download_manager", "volt_download_manager", False),
     ("Mister-Download-Manager", "Volt-Download-Manager", False),
     ("Mister DM", "Volt DM", False),
+    ("Mister%20Download%20Manager", "Volt%20Download%20Manager", False),
+    ("Mister+Download+Manager", "Volt+Download+Manager", False),
     # Short name and identifiers: MDM / mdm / Mdm as a token. A token may be followed by
-    # _ - . digits or an s/'s, never by other letters (so "MDMX" or "mdma" stay).
-    (r"(?<![A-Za-z0-9])MDM(?=s\b|[^A-Za-z]|$)", "VDM", True),
-    (r"(?<![A-Za-z0-9])Mdm(?=[^a-z]|$)", "Vdm", True),
-    (r"(?<![A-Za-z0-9])mdm(?=s\b|[^a-z]|$)", "vdm", True),
+    # _ - . digits or an s/'s, never by other letters (so "MDMX" or "mdma" stay). It may also
+    # follow an escape inside a string literal (\n, \t, \r, \0).
+    (r"(?:(?<![A-Za-z0-9])|(?<=\\[ntr0]))MDM(?=s\b|[^A-Za-z]|$)", "VDM", True),
+    (r"(?:(?<![A-Za-z0-9])|(?<=\\[ntr0]))Mdm(?=[^a-z]|$)", "Vdm", True),
+    (r"(?:(?<![A-Za-z0-9])|(?<=\\[ntr0]))mdm(?=s\b|[^a-z]|$)", "vdm", True),
+    # Menu access keys: upstream's "&MDM" / "&Mister" used M; keep M so no menu gets two
+    # items on one key (app.rs access_key_tests).
+    (r"(?<=[\s\"'])&VDM(?![\w.(])", "VD&M", True),
+    ("&Volt Download Manager", "Volt Download &Manager", False),
     # The installer's and the website's word for the owner, where it names the product's maker
     ("AppPublisher=Ahmed Nefzaoui", "AppPublisher=MikaiL", False),
     ("VersionInfoCompany=Ahmed Nefzaoui", "VersionInfoCompany=MikaiL", False),

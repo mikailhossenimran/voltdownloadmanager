@@ -785,15 +785,19 @@ mod tests {
     /// 2026-11-01, when the pinned keys were checked.
     const NOV_2026: u32 = 1_793_491_200;
 
+    /// 2026-11-30, the day after VDM's own release key was made (2026-11-29).
+    const VDM_KEY_CHECKED: u32 = 1_795_996_800;
+
     #[test]
     fn the_pinned_keys_have_the_fingerprints_we_expect() {
-        let fingerprint = |armored| {
-            let keys = signers(armored, NOV_2026);
+        let at = |armored, when| {
+            let keys = signers(armored, when);
             assert_eq!(keys.len(), 1);
             keys[0].clone()
         };
+        let fingerprint = |armored| at(armored, NOV_2026);
         assert_eq!(
-            fingerprint(VDM_KEY),
+            at(VDM_KEY, VDM_KEY_CHECKED),
             "9BCF08519A966D0A2463CA44B955B5CB8D346786"
         );
         assert_eq!(

@@ -8730,7 +8730,7 @@ key	Up / Down	بالا / پایین
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About Volt Download Manager	درباره &Volt Download Manager
+menu	&About Volt Download Manager	درباره Volt Download &Manager
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9335,7 +9335,7 @@ menu	Stop Download	توقف بارگیری
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &VDM	پشتیبانی از &VDM
+menu	Support VD&M	پشتیبانی از VD&M
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

@@ -6012,7 +6012,7 @@ fn reg_string(key: &str, name: &str) -> Option<String> {
     )
 }
 
-/// The language the installer's wizard ran in (tools/installer/vdm.iss writes it on every
+/// The language the installer's wizard ran in (tools/installer/installer.nsi writes it on every
 /// install), taken once: read, then deleted. A languages.tsv code (`pt-br`); Inno's language
 /// names have `_` for `-`.
 pub fn take_install_language() -> Option<String> {
@@ -6030,7 +6030,7 @@ pub fn take_install_language() -> Option<String> {
 }
 
 /// What the installer's task "Open .torrent files and magnet links with Mister Download
-/// Manager" was (tools/installer/vdm.iss writes `1` or `0` on every install): None when no
+/// Manager" was (tools/installer/installer.nsi writes `1` or `0` on every install): None when no
 /// installer wrote it. Only read: the app settles Torrent settings' switch from it once
 /// (`Settings::settle_torrent_handler`, #1058), and an upgrade's value is never asked again.
 pub fn install_torrents() -> Option<bool> {
@@ -6399,7 +6399,7 @@ pub fn play_sound(file: &str) {
 
 /// The name VDM is listed under in Windows' Default apps: its value in RegisteredApplications,
 /// the same as its Capabilities' ApplicationName (Microsoft: "ApplicationName must always match
-/// the name that is registered under RegisteredApplications"). tools/installer/vdm.iss writes
+/// the name that is registered under RegisteredApplications"). tools/installer/installer.nsi writes
 /// the same.
 pub const REGISTERED_NAME: &str = "Volt Download Manager";
 /// VDM's Capabilities (Default apps' list of what it can open), under HKCU or HKLM.
@@ -6552,7 +6552,7 @@ pub fn set_torrent_handlers(on: bool) {
     }
 }
 
-/// Does everyone's registration (an all-users install, tools/installer/vdm.iss's HKLM) list this
+/// Does everyone's registration (an all-users install of an older Inno setup, HKLM) list this
 /// program with Default apps? Its magnet ProgID's command starts `exe`.
 fn registered_for_everyone(exe: &str) -> bool {
     use windows_sys::Win32::System::Registry::HKEY_LOCAL_MACHINE;
@@ -6688,11 +6688,11 @@ mod default_apps_tests {
     fn the_settings_page_names_the_registration() {
         assert_eq!(
             default_apps_uri(false),
-            "ms-settings:defaultapps?registeredAppUser=Mister%20Download%20Manager"
+            "ms-settings:defaultapps?registeredAppUser=Volt%20Download%20Manager"
         );
         assert_eq!(
             default_apps_uri(true),
-            "ms-settings:defaultapps?registeredAppMachine=Mister%20Download%20Manager"
+            "ms-settings:defaultapps?registeredAppMachine=Volt%20Download%20Manager"
         );
     }
 
@@ -6937,7 +6937,7 @@ mod startup_tests {
         assert_eq!(
             cmd,
             format!("\"{EXE}\" /startup"),
-            "as tools/installer/vdm.iss writes it too"
+            "as tools/installer/installer.nsi writes it too"
         );
         let args = vdm_ipc::parse_args(&["/startup".to_owned()]).unwrap();
         assert!(args.startup);
@@ -6975,10 +6975,11 @@ mod startup_tests {
     /// The installer's "Start when Windows starts" writes the entry Options writes.
     #[test]
     fn the_installer_writes_the_same_entry() {
-        let iss = include_str!("../../../tools/installer/vdm.iss");
-        assert!(iss.contains(
-            r#"ValueName: "VoltDownloadManager"; ValueData: """{app}\{#AppExe}"" /startup""#
+        let nsi = include_str!("../../../tools/installer/installer.nsi");
+        assert!(nsi.contains(
+            r#"WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "${APP_KEY}" '"$INSTDIR\${APP_EXE}" /startup'"#
         ));
+        assert!(nsi.contains(r#"!define APP_KEY     "VoltDownloadManager""#));
     }
 }
 

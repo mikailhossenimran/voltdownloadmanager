@@ -8804,7 +8804,7 @@ key	Up / Down	Arriba / Abajo
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About Volt Download Manager	Acerca de &Volt Download Manager
+menu	&About Volt Download Manager	Acerca de Volt Download &Manager
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9243,7 +9243,7 @@ menu	Metro	Metro
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Volt Download Manager &Home Page	Página de inicio de &Volt Download Manager
+menu	Volt Download Manager &Home Page	Página de inicio de Volt Download &Manager
 #. menu command in the main window
 #, machine
 menu	Move/Rename (Ctrl-M)	Mover/Cambiar nombre (Ctrl+M)
@@ -9414,7 +9414,7 @@ menu	Stop Download	Detener descarga
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &VDM	Apoyar a &VDM
+menu	Support VD&M	Apoyar a VD&M
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

@@ -424,8 +424,9 @@ mod tests {
             std::fs::write(f.join(format!("{name}.sig")), by.sign(text.as_bytes())).unwrap();
             lab.url(&format!("/files/{name}"))
         };
-        let gl = sum(b"fake opengl32 for VDM's tests\n");
-        let gallium = sum(b"fake gallium for VDM's tests\n");
+        // The fixture's 7z holds upstream's text ("M" + "DM", so tools/rebrand leaves it).
+        let gl = sum(concat!("fake opengl32 for M", "DM's tests\n").as_bytes());
+        let gallium = sum(concat!("fake gallium for M", "DM's tests\n").as_bytes());
         let archive = sum(FIXTURE);
         let url = lab.url("/files/mesa.7z");
         let list_of = |seq: u64, archive: &[u8; 32], gl: [u8; 32]| {
@@ -462,7 +463,7 @@ mod tests {
         let folder = got.exe.parent().unwrap();
         assert_eq!(
             std::fs::read(folder.join("opengl32.dll")).unwrap(),
-            b"fake opengl32 for VDM's tests\n"
+            concat!("fake opengl32 for M", "DM's tests\n").as_bytes()
         );
         assert!(folder.join("libgallium_wgl.dll").is_file());
         let mut names: Vec<String> = std::fs::read_dir(folder)

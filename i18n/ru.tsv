@@ -8793,7 +8793,7 @@ key	Up / Down	Вверх / Вниз
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About Volt Download Manager	О &Volt Download Manager
+menu	&About Volt Download Manager	О Volt Download &Manager
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9393,7 +9393,7 @@ menu	Stop Download	Остановить загрузку
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &VDM	Поддержать &VDM
+menu	Support VD&M	Поддержать VD&M
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

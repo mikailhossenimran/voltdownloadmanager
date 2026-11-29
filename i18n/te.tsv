@@ -9411,7 +9411,7 @@ menu	Stop Download	డౌన్‌లోడ్‌ను ఆపండి
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &VDM	&VDMకి మద్దతు ఇవ్వండి
+menu	Support VD&M	VD&Mకి మద్దతు ఇవ్వండి
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

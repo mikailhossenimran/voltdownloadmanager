@@ -8806,7 +8806,7 @@ key	Up / Down	Lart / Poshtë
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About Volt Download Manager	Rreth &Volt Download Manager
+menu	&About Volt Download Manager	Rreth Volt Download &Manager
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9416,7 +9416,7 @@ menu	Stop Download	Ndalo shkarkimin
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Support &VDM	Mbështet &VDM-në
+menu	Support VD&M	Mbështet VD&M-në
 #. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

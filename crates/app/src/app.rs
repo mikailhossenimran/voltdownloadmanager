@@ -10643,7 +10643,7 @@ impl App {
                 I("&About Volt Download Manager", Cmd::About, true, false),
                 I("Tell a &friend", Cmd::TellFriend, true, false),
                 // VDM's, not IDM's: the creator's GitHub Sponsors page, asked for only.
-                I("Support &VDM", Cmd::Support, true, false),
+                I("Support VD&M", Cmd::Support, true, false),
             ],
         };
         // View → Theme (VDM's, #45), after Always dark; then Draw with (#89, #206), where wgpu is
