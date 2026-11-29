@@ -3338,6 +3338,8 @@ button:focus-visible { outline: none; }
     if (isDriveFrame) removeEventListener("pointermove", onFrameMove, true);
     if (isDriveViewer) ext.runtime?.onMessage?.removeListener(onDriveFramePointer);
     if (isSubframe) ext.runtime?.onMessage?.removeListener(onTopFullscreen);
+    removeEventListener("contextmenu", onContextMenu, true);
+    ext.runtime?.onMessage?.removeListener(onContextVideo);
     for (const ev of FULLSCREEN_EVENTS) document.removeEventListener(ev, onFullscreenChange);
     removeEventListener("pointerdown", onPointerDown, true);
     removeEventListener("focusin", onFocusIn, true);
@@ -3349,6 +3351,24 @@ button:focus-visible { outline: none; }
     allowed = false;
     video = null;
   }
+  // VDM: the right-click menu's "Download with Volt Download Manager" on a player. The menu only
+  // tells the background the page's address (a feed's, `/feed/foryou/`, for a video in a feed)
+  // and the player's (none for a MediaSource): the video's own page is what the button finds
+  // (videoPage), so the player a right-click opened its menu on is remembered here and the
+  // background asks for its page (background.js menuClicked, `vdm-context-video`).
+  let contextVideoPage = null;
+  function onContextMenu(e) {
+    const v = e.composedPath().find((n) => n && (n.localName === "video" || n.localName === "audio"));
+    contextVideoPage = v ? videoPage(v) : null;
+  }
+  function onContextVideo(m, _sender, reply) {
+    if (m && m.type === "vdm-context-video") {
+      reply({ page: contextVideoPage });
+      return false;
+    }
+  }
+  addEventListener("contextmenu", onContextMenu, true);
+  ext.runtime?.onMessage?.addListener(onContextVideo);
   globalThis.__vdmVideoButton = { alive: () => Boolean(ext.runtime?.id), teardown };
   if (isDriveViewer) {
     ext.runtime?.onMessage?.addListener(onDriveFramePointer);

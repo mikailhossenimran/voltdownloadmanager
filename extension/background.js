@@ -3666,6 +3666,19 @@ function explain(why) {
   ext.tabs.create({ url: `${HELP}#${at}` }).catch(() => {});
 }
 
+// VDM: the page of the player a right-click menu opened on, as video.js found it (its post's
+// address in a feed), within a moment; null when the frame doesn't answer or found none.
+async function contextVideoPage(tab, frameId) {
+  if (!tab || tab.id == null) return null;
+  try {
+    const reply = await withTimeout(ext.tabs.sendMessage(tab.id, { type: "vdm-context-video" }, { frameId }), 1500);
+    const page = reply && reply.page;
+    return typeof page === "string" && /^https?:/i.test(page) ? page : null;
+  } catch {
+    return null;
+  }
+}
+
 // The right-click menu's items, clicked (named: tools/extension/e2e.mjs calls it in Chromium,
 // whose menus a headless browser can't open).
 async function menuClicked(info, tab) {
@@ -3696,7 +3709,10 @@ async function menuClicked(info, tab) {
     // a blob: player.
     const segment = player && url && SEGMENT.test(url);
     if ((url && /^(blob|mediastream):/i.test(url)) || (player && !url) || segment) {
-      const page = info.frameUrl || info.pageUrl;
+      // VDM: the player's own page, as the Download video button finds it (a post's, not the
+      // feed's it sits in: video.js remembers the player the menu opened on).
+      const own = player ? await contextVideoPage(tab, info.frameId || 0) : null;
+      const page = own || info.frameUrl || info.pageUrl;
       await mediaBack;
       const src = await streamFor({ tab, frameId: info.frameId || 0 });
       const reply = await download("video", {
