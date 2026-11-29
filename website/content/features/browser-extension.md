@@ -30,7 +30,7 @@ download stays with the browser, so nothing is lost.
 
 ## Right-click, or the button over a video
 
-Right-click a link, a picture, a video or a sound and choose **Download with Mister Download
+Right-click a link, a picture, a video or a sound and choose **Download with Volt Download
 Manager**: VDM downloads it whatever its type.
 
 ![The Download video button over a YouTube video in Chrome](images/help/video-button.webp)

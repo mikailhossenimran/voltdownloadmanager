@@ -53,7 +53,7 @@ Output only the JSON object.
 
 
 KNOWLEDGE = """You are a senior software localizer for {english} ({native}). Write the style guide a
-translator needs to localize the interface of a Windows desktop download manager (Mister Download
+translator needs to localize the interface of a Windows desktop download manager (Volt Download
 Manager) into {english} the way Microsoft localizes Windows 11 and its apps in this language (its
 published localization style guide and terminology), so a native reviewer would approve it as is.
 

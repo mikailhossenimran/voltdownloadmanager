@@ -28,7 +28,7 @@ The first release of Volt Download Manager.
 - Everything Volt Download Manager 0.5.2 does (upstream commit `cc3238d`, 2026-11-28),
   under VDM's own name, icon and identifiers: multi-part downloads, browser extension,
   video, gallery and torrent downloads, queues and scheduler, 87 languages.
-  Upstream's own history is in [docs/upstream-changelog.md](docs/upstream-changelog.md).
+  Upstream's own history is in [UPSTREAM-CHANGELOG.md](UPSTREAM-CHANGELOG.md).
 
 ### Changed
 

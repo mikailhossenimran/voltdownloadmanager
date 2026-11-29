@@ -38,7 +38,7 @@ PAIRS = [
     ("<p>Community packages, such as the AUR and Nix ones, are made by volunteers, not by us: <a href=\"/press.html#available-on\">see which ones</a>. Copies on other download sites,",
      "<p>Copies on other download sites,"),
     ("on macOS and Linux with <code>shasum -a 256 file</code>. It must match", "It must match"),
-    ("<code>5826 D399 249D E856 EA08 7D80 2E29 3C28 E8A6 9D74</code>", "<code>9BCF 0851 9A96 6D0A 2463 CA44 B955 B5CB 8D34 6786</code>"),
+    ("<code>9BCF 0851 9A96 6D0A 2463 CA44 B955 B5CB 8D34 6786</code>", "<code>9BCF 0851 9A96 6D0A 2463 CA44 B955 B5CB 8D34 6786</code>"),
     ('<p>Every file is built from the public source by GitHub Actions; the build logs are on <a href="{{REPO}}/actions">GitHub</a>.</p>',
      '<p>Every file is built from the public source, tagged on <a href="{{REPO}}">GitHub</a> for each release.</p>'),
 ]

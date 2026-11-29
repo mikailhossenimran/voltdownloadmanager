@@ -52,7 +52,7 @@ REVIEW_MODEL = "openai/gpt-6-luna"
 # adds none (--arbiter): a cheap reviewer also changes good rows, and two models rarely err alike.
 ARBITER_MODEL = "anthropic/claude-haiku-5.5"
 
-ARBITER = """You check proposed corrections to {english} ({native}) translations of Mister Download
+ARBITER = """You check proposed corrections to {english} ({native}) translations of Volt Download
 Manager, a Windows download manager, before they replace the current text. For each row: the
 English, where it is used ("context", "notes"), the "current" translation and the "proposed" one.
 

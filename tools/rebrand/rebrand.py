@@ -60,6 +60,8 @@ RULES: list[tuple[str, str, bool]] = [
     ("mister_download_manager", "volt_download_manager", False),
     ("Mister-Download-Manager", "Volt-Download-Manager", False),
     ("Mister DM", "Volt DM", False),
+    # The name broken over two lines (Markdown, comments)
+    (r"Mister(\s+)Download(\s+)Manager", r"Volt\1Download\2Manager", True),
     ("Mister%20Download%20Manager", "Volt%20Download%20Manager", False),
     ("Mister+Download+Manager", "Volt+Download+Manager", False),
     # Short name and identifiers: MDM / mdm / Mdm as a token. A token may be followed by
@@ -82,7 +84,7 @@ COMPILED = [(re.compile(p) if rx else None, p, r) for p, r, rx in RULES]
 # Never rewritten: the licence, third-party notices, lock/binary data, VCS internals,
 # and this script.
 SKIP_DIRS = {".git", "target", "node_modules", "rebrand", "__pycache__"}
-SKIP_FILES = {"LICENSE", "NOTICE.md", "Cargo.lock"}
+SKIP_FILES = {"LICENSE", "NOTICE.md", "Cargo.lock", "UPSTREAM-CHANGELOG.md"}
 TEXT_EXT = {
     ".rs", ".toml", ".md", ".txt", ".json", ".js", ".mjs", ".cjs", ".ts", ".html", ".htm",
     ".css", ".py", ".ps1", ".psm1", ".sh", ".bash", ".bat", ".cmd", ".iss", ".tsv", ".csv",

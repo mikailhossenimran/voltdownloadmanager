@@ -1059,8 +1059,6 @@
 	Continue anyway?	Continue anyway?
 #. button in a dialog box
 	Continue once	Continue once
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	Contributors	Contributors
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Cook Islands	Cook Islands
@@ -1212,8 +1210,8 @@
 #. text in a download's Properties window
 	Description:	Description:
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. {name} = the developer's name, {project} = the original project, {author} = its author: names, never translated (keep the braces)
-	Developed by {name}, based on {project} by {author}.	Developed by {name}, based on {project} by {author}.
+#. {name} = the developer's name, never translated (keep the braces as they are)
+	Developed by {name}.	Developed by {name}.
 #. text in the Options window
 #. column title: a paired phone's or computer's name
 	Device	Device

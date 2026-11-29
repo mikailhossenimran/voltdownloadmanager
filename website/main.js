@@ -820,3 +820,16 @@
   document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 })();
+
+// VDM: the first screen's window panel tilts a little toward the pointer (as on mikaillab.com).
+(function () {
+  var el = document.querySelector("[data-tilt]");
+  if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var max = 8;
+  el.addEventListener("pointermove", function (e) {
+    var r = el.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = "perspective(1000px) rotateX(" + (-y * max).toFixed(2) + "deg) rotateY(" + (x * max).toFixed(2) + "deg)";
+  });
+  el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+})();

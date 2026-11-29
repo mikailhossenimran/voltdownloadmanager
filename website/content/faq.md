@@ -15,7 +15,7 @@ No. VDM is an independent program written from scratch in Rust, with no connecti
 
 ### How is VDM different from IDM? {#vdm-vs-idm}
 
-The layout is familiar on purpose: the toolbar, the categories, the download list, the progress window with every connection, queues and the scheduler. The differences: VDM is free and open source, downloads BitTorrent and magnet links in the same list, finished faster in [our benchmark](/benchmark.html), speaks 87 languages and has builds for Linux and macOS. IDM is the more mature product, refined over many years. See the full [comparison](/idm-alternative.html).
+The layout is familiar on purpose: the toolbar, the categories, the download list, the progress window with every connection, queues and the scheduler. The differences: VDM is free and open source, downloads BitTorrent and magnet links in the same list and speaks 87 languages. IDM is the more mature product, refined over many years.
 
 ### Why does VDM show a larger memory figure than IDM? {#memory-vs-idm}
 
@@ -37,7 +37,7 @@ No. VDM has no accounts, no analytics and no telemetry. It connects to the serve
 
 ### Who makes Volt Download Manager? {#who-makes-it}
 
-VDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on [GitHub]({{REPO}}). Bug reports, translations and code are all welcome.
+VDM is made by Mikail Hossain Imran, an independent developer, and is open to contributions from anyone on [GitHub]({{REPO}}). Bug reports, translations and code are all welcome.
 
 ## Installing
 

@@ -19,7 +19,7 @@ priority: 0.3
 
 ## 1. Who we are
 
-Volt Download Manager ("VDM", "the software") and the website vdm.mikaillab.com ("the site") are made by Ahmed Nefzaoui and contributors ("we"). By using the software or the site you accept these terms. If you don't, please don't use them.
+Volt Download Manager ("VDM", "the software") and the website vdm.mikaillab.com ("the site") are made by Mikail Hossain Imran ("we"). By using the software or the site you accept these terms. If you don't, please don't use them.
 
 ## 2. The software's licence
 
@@ -58,7 +58,7 @@ Internet Download Manager and IDM are trademarks of their owner. We name them on
 
 ## 8. The site
 
-The site's content is provided for information. We try to keep it accurate, including the comparisons and benchmark figures, which are documented with their methods and raw data, but we can't guarantee it is always complete or up to date. Tell us about mistakes and we'll fix them. Links to other sites are for convenience; we don't control them.
+The site's content is provided for information. We try to keep it accurate, including the comparisons, but we can't guarantee it is always complete or up to date. Tell us about mistakes and we'll fix them. Links to other sites are for convenience; we don't control them.
 
 ## 9. Changes
 

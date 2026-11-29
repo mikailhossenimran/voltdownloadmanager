@@ -16,7 +16,7 @@ help: crash-reports.md
 
 ## A crash or a freeze doesn't go unnoticed
 
-A second copy of VDM watches the first. When VDM crashes, the report window says **Mister
+A second copy of VDM watches the first. When VDM crashes, the report window says **Volt
 Download Manager closed unexpectedly**. When its window hasn't answered for 8 seconds, it says
 **Volt Download Manager stopped responding**, and **End and restart VDM** closes the frozen
 copy and starts a fresh one. If VDM comes back by itself, the window says so.

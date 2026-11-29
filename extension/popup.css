@@ -423,3 +423,7 @@ body:not([data-tab="downloads"]) .said { bottom: 12px; }
 .app-switch-item:hover, .app-switch-item:focus-visible { background: var(--hover); }
 .app-switch-icon { font-size: 20px; line-height: 1; }
 .app-switch-name { font-size: 10.5px; line-height: 1.25; opacity: .85; }
+
+/* VDM: the developer's name beside the version. */
+.about-right { display: inline-flex; gap: 8px; align-items: baseline; }
+.about-right .by { white-space: nowrap; }

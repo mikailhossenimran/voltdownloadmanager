@@ -36,9 +36,7 @@ VDM is a separate program, written from scratch, but its windows are laid out th
 expect: the toolbar, the categories, the download list, the progress window with every
 connection, queues and the Scheduler. It is free, with no trial and no sign-up.
 
-IDM is the more mature product, refined over many years. VDM finished faster in [our
-benchmark](/benchmark.html): a 1 GiB file in 1.0 s against IDM 6.42's 5.5 s, both on one PC,
-downloading from a test server on that PC (a loopback test). The [FAQ](/faq/vdm-vs-idm.html) sums up the other differences.
+IDM is the more mature product, refined over many years. The [FAQ](/faq/vdm-vs-idm.html) sums up the other differences.
 
 ## Choose before you add
 

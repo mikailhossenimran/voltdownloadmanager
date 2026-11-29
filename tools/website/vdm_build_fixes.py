@@ -28,9 +28,9 @@ PAIRS = [
     ('SPONSORS = "https://github.com/sponsors/anefzaoui"', 'SPONSORS = "https://github.com/mikailhossenimran/voltdownloadmanager"', 1),
     # Credits
     ('Free, open source and written from scratch in Rust.</p>',
-     'Free, open source and written in Rust, based on Mister Download Manager.</p>', 1),
+     'Free, open source and written in Rust, based on Volt Download Manager.</p>', 1),
     ('        <p>© {year} Ahmed Nefzaoui and contributors</p>',
-     '        <p>© {year} MikaiL · based on <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> © Ahmed Nefzaoui and contributors</p>', 1),
+     '        <p>© {year} MikaiL · based on <a href="https://github.com/mikailhossenimran/voltdownloadmanager">Volt Download Manager</a> © Ahmed Nefzaoui and contributors</p>', 1),
     ('"author": {"@type": "Person", "name": "Ahmed Nefzaoui", "url": "https://github.com/anefzaoui"},',
      '"author": {"@type": "Person", "name": "MikaiL", "url": "https://github.com/mikailhossenimran"},', 1),
     ('"author": {"@type": "Person", "name": "Ahmed Nefzaoui"}})', '"author": {"@type": "Person", "name": "MikaiL"}})', 1),

@@ -175,7 +175,7 @@ SETUP_SIZE = setup_size()
 TODAY = datetime.date.today().isoformat()
 RELEASE = f"{DL}/v{VERSION}/VoltDownloadManager-{VERSION}"
 FILES = {
-    "setup": f"{RELEASE}-setup.exe",
+    "setup": f"{DL}/VoltDownloadManager-setup.exe",
     "portable": f"{RELEASE}-portable.zip",
     "zip": f"{RELEASE}-x64.zip",
     "dmg_arm64": mac_file("arm64"),
@@ -462,7 +462,6 @@ NAV = [
     ("Download", "/download.html", "download"),
     ("Help", "/help/", "help"),
     ("FAQ", "/faq/", "faq"),
-    ("Benchmark", "/benchmark.html", "bench"),
     ("News", "/news.html", "news"),
 ]
 
@@ -681,7 +680,7 @@ def footer() -> str:
       <div class="foot-cols">
         <div class="foot-brand">
           <a class="brand" href="/"><img src="/assets/logo-64.png" width="34" height="34" alt=""><span>{NAME}</span></a>
-          <p class="foot-tag">The download manager you already know, rebuilt to be faster. Free, open source and written in Rust, based on Mister Download Manager.</p>
+          <p class="foot-tag">The download manager you already know, rebuilt to be faster. Free, open source and written in Rust.</p>
           <a class="text-link foot-star" href="{REPO}"><svg aria-hidden="true"><use href="#i-star"/></svg> Star it on GitHub</a>
         </div>
         <div>
@@ -689,13 +688,9 @@ def footer() -> str:
           <ul>
             <li><a href="/download.html">Download</a></li>
             <li><a href="/download.html#windows">Windows</a></li>
-            <li><a href="/download.html#macos">macOS</a></li>
-            <li><a href="/download.html#linux">Linux</a></li>
             <li><a href="/download.html#extension">Browser extension</a></li>
             <li><a href="/features/">Features</a></li>
             <li><a href="/themes.html">Themes</a></li>
-            <li><a href="/benchmark.html">Benchmark</a></li>
-            <li><a href="/idm-alternative.html">Free IDM alternative</a></li>
           </ul>
         </div>
         <div>
@@ -715,11 +710,8 @@ def footer() -> str:
             <li><a href="{REPO}">Source code</a></li>
             <li><a href="{REPO}/issues">Issues</a></li>
             <li><a href="{REPO}/issues/new?template=bug.yml">Report a bug</a></li>
-            <li><a href="{REPO}/releases">Releases</a></li>
             <li><a href="/news.html">What's new</a></li>
             <li><a href="/contributing.html">Contributing</a></li>
-            <li><a href="/contributors.html">Contributors</a></li>
-            <li><a href="/press.html">Press and mentions</a></li>
             <li><a href="/news.xml">News feed</a></li>
             <li><a href="/agents.html">For AI tools and agents</a></li>
           </ul>
@@ -737,7 +729,7 @@ def footer() -> str:
       </div>
       <div class="foot-bottom">
         <p>GPL-3.0 · built in the open on <a href="{REPO}">GitHub</a></p>
-        <p>© {year} Mikail Hossain Imran · based on <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> © Ahmed Nefzaoui and contributors</p>
+        <p>© {year} Mikail Hossain Imran</p>
       </div>
       <p class="legal">Not affiliated with Tonec Inc.; Internet Download Manager and IDM are trademarks of their owner, named here only to compare.</p>
     </div>
@@ -878,7 +870,6 @@ def waybill_fields() -> str:
     size = f' <small>{SETUP_SIZE}</small>' if SETUP_SIZE else ""
     return (f'<dl class="fields">'
             f'<div><dt>Postage</dt><dd>Free</dd></div>'
-            f'<div><dt>Delivery</dt><dd><a href="/benchmark.html">1 GiB in 1.0 s</a> <small>IDM: 5.5 s</small> <small class="wb-note">local test server</small></dd></div>'
             f'<div><dt>System</dt><dd>Windows 10 and 11</dd></div>'
             f'<div><dt>Version</dt><dd><a href="/news.html">{VERSION}</a>{size}</dd></div></dl>')
 
@@ -2331,16 +2322,12 @@ def main() -> None:
     copy_static()
     build_templated("index.html", "/", "home", "1.0")
     build_templated("download.html", "/download.html", "download", "0.9")
-    build_templated("benchmark.html", "/benchmark.html", "bench", "0.8")
-    build_templated("idm-alternative.html", "/idm-alternative.html", "compare", "0.9")
     build_templated("404.html", "/404.html", "", "0")
     build_help()
     build_faq()
     build_news()
     build_languages()
     build_repo_pages()
-    build_contributors()
-    build_press()
     build_content_pages()
     build_features()
     build_themes()

@@ -20,7 +20,7 @@ priority: 0.4
 
 </div>
 
-Volt Download Manager ("VDM") is free, open-source software made by Ahmed Nefzaoui and contributors. Because its whole source code is public at [github.com/mikailhossenimran/voltdownloadmanager]({{REPO}}), you don't have to take this page's word for it: every network connection described here can be checked in the code.
+Volt Download Manager ("VDM") is free, open-source software made by Mikail Hossain Imran. Because its whole source code is public at [github.com/mikailhossenimran/voltdownloadmanager]({{REPO}}), you don't have to take this page's word for it: every network connection described here can be checked in the code.
 
 ## The app
 
