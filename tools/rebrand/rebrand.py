@@ -33,6 +33,7 @@ RULES: list[tuple[str, str, bool]] = [
     ("ejoleppdfgjdndddcjoehopknmlglojp", "nohbbkcmjcipcgehinijiolbcpjopjnc", False),
     # Release signing key fingerprint (the key itself: crates/tools/keys/vdm-release.asc)
     ("5826D399249DE856EA087D802E293C28E8A69D74", "9BCF08519A966D0A2463CA44B955B5CB8D346786", False),
+    ("5826 D399 249D E856 EA08 7D80 2E29 3C28 E8A6 9D74", "9BCF 0851 9A96 6D0A 2463 CA44 B955 B5CB 8D34 6786", False),
     ("MDM_RELEASE_KEY", "VDM_RELEASE_KEY", False),
     # Repository, bundle and reverse-DNS ids
     ("io.github.anefzaoui.misterdownloadmanager", "io.github.mikailhossenimran.voltdownloadmanager", False),

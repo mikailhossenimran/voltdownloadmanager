@@ -58,18 +58,18 @@ AMO = "https://addons.mozilla.org/firefox/addon/volt-download-manager/"
 CWS = "https://chromewebstore.google.com/detail/volt-download-manager/nohbbkcmjcipcgehinijiolbcpjopjnc"
 # The creator's GitHub Sponsors page: the header, the footer and the home page's Support VDM
 # (the app's Help menu and About, the extension's popup and .github/FUNDING.yml point there too).
-SPONSORS = "https://github.com/sponsors/anefzaoui"
+SPONSORS = "https://github.com/mikailhossenimran/voltdownloadmanager"
 # Our own star ratings (website/ratings/: a Cloudflare Worker, set up as its README.md says): the
 # Worker's address and the site's Turnstile key, both public. Empty until the Worker is deployed:
 # the site then shows no rating widget and gives no rating in its structured data.
 # VDM_RATINGS_API and VDM_TURNSTILE_SITEKEY stand in for them to try a local Worker (`npm run
 # dev`), whose test ratings are then never written to website/content/ratings.json.
-RATINGS_API_LIVE = "https://ratings.vdm.mikaillab.com/api/ratings"
-TURNSTILE_SITEKEY_LIVE = "0x4AAAAAAGPdSmAxeZS1XKuZ"
+RATINGS_API_LIVE = ""
+TURNSTILE_SITEKEY_LIVE = ""
 RATINGS_API = os.environ.get("VDM_RATINGS_API", RATINGS_API_LIVE)
 # The same Worker's live figures for the home page's tallies (website/ratings/src/stats.js: the
 # downloads from GitHub, the add-on's users); VDM_STATS_API stands in for it (a local Worker), "" for none.
-STATS_API_LIVE = "https://ratings.vdm.mikaillab.com/api/stats"
+STATS_API_LIVE = ""
 STATS_API = os.environ.get("VDM_STATS_API", STATS_API_LIVE)
 TURNSTILE_SITEKEY = os.environ.get("VDM_TURNSTILE_SITEKEY", TURNSTILE_SITEKEY_LIVE)
 NAME = "Volt Download Manager"
@@ -213,7 +213,7 @@ referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
 
 
 def stats_code() -> str:
-    return "" if os.environ.get("VDM_SITE_NO_STATS") == "1" else STATCOUNTER
+    return ""  # VDM: no visit counter (upstream's Statcounter project is not ours)
 
 
 def short_num(n: int) -> str:
@@ -335,6 +335,7 @@ def flap_tiles(n: int) -> str:
 
 
 def tallies_board() -> str:
+    return ""  # VDM: no store listing yet, no figures shown
     baked = baked_figures()
     rows = []
     for key, sources, name in TALLIES:
@@ -604,7 +605,6 @@ def header(section: str = "") -> str:
           <svg class="for-light-i" aria-hidden="true"><use href="#i-moon"/></svg><svg class="for-dark-i" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
         <a class="icon-btn top-gh" href="{REPO}" aria-label="Volt Download Manager on GitHub" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-        <a class="icon-btn top-sponsor" href="{SPONSORS}" aria-label="Sponsor the creator on GitHub" title="Sponsor"><svg aria-hidden="true"><use href="#i-heart"/></svg></a>
         <a class="btn btn-go top-dl" href="/download.html">Download</a>
         <details class="menu">
           <summary class="icon-btn" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
@@ -613,7 +613,6 @@ def header(section: str = "") -> str:
             <a href="/languages.html">Languages</a>
             <a href="/contributing.html">Contribute</a>
             <a href="{REPO}">GitHub</a>
-            <a href="{SPONSORS}">Sponsor</a>
           </nav>
         </details>
       </div>
@@ -658,9 +657,8 @@ def footer() -> str:
       <div class="foot-cols">
         <div class="foot-brand">
           <a class="brand" href="/"><img src="/assets/logo-64.png" width="34" height="34" alt=""><span>{NAME}</span></a>
-          <p class="foot-tag">The download manager you already know, rebuilt to be faster. Free, open source and written from scratch in Rust.</p>
+          <p class="foot-tag">The download manager you already know, rebuilt to be faster. Free, open source and written in Rust, based on Mister Download Manager.</p>
           <a class="text-link foot-star" href="{REPO}"><svg aria-hidden="true"><use href="#i-star"/></svg> Star it on GitHub</a>
-          <a class="text-link foot-star" href="{SPONSORS}"><svg aria-hidden="true"><use href="#i-heart"/></svg> Sponsor the creator</a>
         </div>
         <div>
           <h2>Product</h2>
@@ -715,7 +713,7 @@ def footer() -> str:
       </div>
       <div class="foot-bottom">
         <p>GPL-3.0 · built in the open on <a href="{REPO}">GitHub</a></p>
-        <p>© {year} Ahmed Nefzaoui and contributors</p>
+        <p>© {year} MikaiL · based on <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> © Ahmed Nefzaoui and contributors</p>
       </div>
       <p class="legal">Not affiliated with Tonec Inc.; Internet Download Manager and IDM are trademarks of their owner, named here only to compare.</p>
     </div>
@@ -877,7 +875,7 @@ SOFTWARE_LD = {
     "installUrl": FILES["setup"],
     "screenshot": SITE + "/assets/screens/main-light.webp",
     "image": SITE + "/assets/logo-640.png",
-    "author": {"@type": "Person", "name": "Ahmed Nefzaoui", "url": "https://github.com/anefzaoui"},
+    "author": {"@type": "Person", "name": "MikaiL", "url": "https://github.com/mikailhossenimran"},
     "codeRepository": REPO,
     "featureList": [
         "Up to 128 connections per download with dynamic re-splitting",
@@ -1122,7 +1120,7 @@ def build_help() -> None:
             ld.append({"@context": "https://schema.org", "@type": "TechArticle", "headline": heading,
                        "description": desc, "inLanguage": "en", "dateModified": TODAY,
                        "about": {"@type": "SoftwareApplication", "name": NAME},
-                       "author": {"@type": "Person", "name": "Ahmed Nefzaoui"}})
+                       "author": {"@type": "Person", "name": "MikaiL"}})
         write(path, title, desc, body, section="help", jsonld=ld, og_type="article",
               priority="0.7" if f.stem.startswith("guide-") or is_index else "0.6",
               extra=f'\n  <link rel="alternate" type="text/markdown" href="{md_path}">')
@@ -1263,7 +1261,7 @@ def build_news() -> None:
   <link href="{SITE}/news.xml" rel="self"/>
   <link href="{SITE}/news.html"/>
   <updated>{TODAY}T00:00:00Z</updated>
-  <author><name>Ahmed Nefzaoui</name></author>
+  <author><name>MikaiL</name></author>
 {chr(10).join(entries)}
 </feed>
 """
@@ -1405,19 +1403,7 @@ def figures_fields() -> str:
 #   stamp: or, for a giver whose badge is a banner rather than a seal (Trendshift's), the rank as
 #     the site's own ink stamp (the rank, the list it was on), never the giver's artwork.
 SOURCEFORGE_PROJECT = "https://sourceforge.net/projects/volt-download-manager.mirror/"
-AWARDS = [
-    {"giver": "SourceForge", "name": "Users Love Us", "proper": True, "href": SOURCEFORGE_PROJECT,
-     "seal": ("/assets/badges/sourceforge-users-love-us.svg", "/assets/badges/sourceforge-users-love-us-dark.svg"),
-     "fine": 'Given by SourceForge, which keeps a copy of every release. '
-             'Seen on <time datetime="2026-11-24" translate="no">2026-11-24</time>'},
-    # trendshift.io/api/badge/trendshift/repositories/337427/{daily,weekly}[?language=Rust], checked
-    # on 2026-11-27: #1 Rust repository of the day (first on 2026-11-09) and of the week (week 46 of
-    # 2026); every language: #4 of the day (2026-11-09), #3 of the week (week 46). No monthly one.
-    {"giver": "Trendshift", "name": "#1 Rust repository of the day and of the week", "href": TRENDSHIFT,
-     "stamp": ("#1", "Rust"),
-     "fine": 'All languages together: #3 repository of the week, #4 of the day. Reached on '
-             '<time datetime="2026-11-09" translate="no">2026-11-09</time>, in week 46 of 2026'},
-]
+AWARDS: list[dict] = []  # VDM: upstream's awards are upstream's
 
 
 def awards_row() -> str:
