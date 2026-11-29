@@ -110,6 +110,15 @@ put "$DIST/$NAME-extension-chromium.zip" "vdm/VoltDownloadManager-extension-chro
 # 3. Last: latest.json, which switches every copy's "Update now" to this version.
 put "$DIST/latest.json" "vdm/latest.json" "application/json" "no-cache, max-age=0"
 
-git tag -a "$TAG" -m "Volt Download Manager $VERSION" 2>/dev/null || true
+# The release's tag on this commit. A tag of that name on another commit stops here, unless
+# MOVE_TAG=1 (only before anyone else has the version: it rewrites a published tag).
+if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+  if [ "$(git rev-list -n1 "$TAG")" != "$(git rev-parse HEAD)" ]; then
+    [ "${MOVE_TAG:-0}" = 1 ] || { echo "tag $TAG is on another commit; set MOVE_TAG=1 to move it"; exit 1; }
+    git tag -d "$TAG" >/dev/null
+    git push origin ":refs/tags/$TAG"
+  fi
+fi
+git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || git tag -a "$TAG" -m "Volt Download Manager $VERSION"
 git push origin "$TAG"
 echo "published $TAG: $BASE/latest.json"
