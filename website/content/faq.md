@@ -5,17 +5,17 @@ level-two headings. Answers link to the full help page. Built by tools/website/b
 
 ## About Volt Download Manager
 
-### Is Volt Download Manager really free? {#is-it-free}
+### Is Volt Download Manager free? {#is-it-free}
 
-Yes, completely. Volt Download Manager (VDM) is free and open-source software under the GNU General Public License, version 3. There is no trial period, no paid edition, no registration key, no nag screen and no ads, and there never will be. You may use it at home or at work, copy it and give it to others.
+The free version is, for good. It has no ads and no sign-up, and downloads with up to 4 connections, 2 at a time, video up to 720p and MP3 up to 128 kbps. Premium adds up to 32 connections and any number of downloads at once, video in 1080p, 2K, 4K and 8K, MP3 320 kbps and FLAC, playlists and channels, torrents, image galleries, Link grabber, queues and the scheduler, ZIP preview, remote control and every theme. It costs ৳49 a week, ৳149 a month or ৳999 a year, and every new install gets a 3-day trial first ([the plans](/#pricing)). The source stays open under the GNU General Public License, version 3.
 
 ### Is it a copy or a crack of Internet Download Manager? {#is-it-idm}
 
-No. VDM is an independent program written from scratch in Rust, with no connection to Tonec Inc., the makers of Internet Download Manager (IDM). It contains none of IDM's code or artwork. Its windows are laid out the way IDM users expect, so you can switch without learning anything new — and because VDM is free, there is nothing to crack. Please don't download "cracked" download managers: they are a common way to spread malware.
+No. VDM is an independent program written from scratch in Rust, with no connection to Tonec Inc., the makers of Internet Download Manager (IDM). It contains none of IDM's code or artwork. Its windows are laid out the way IDM users expect, so you can switch without learning anything new — and a free version is always there, so there is no reason to crack anything. Please don't download "cracked" download managers: they are a common way to spread malware.
 
 ### How is VDM different from IDM? {#vdm-vs-idm}
 
-The layout is familiar on purpose: the toolbar, the categories, the download list, the progress window with every connection, queues and the scheduler. The differences: VDM is free and open source, downloads BitTorrent and magnet links in the same list and speaks 87 languages. IDM is the more mature product, refined over many years.
+The layout is familiar on purpose: the toolbar, the categories, the download list, the progress window with every connection, queues and the scheduler. The differences: VDM is open source with a free version, downloads BitTorrent and magnet links in the same list and speaks 87 languages. IDM is the more mature product, refined over many years.
 
 ### Why does VDM show a larger memory figure than IDM? {#memory-vs-idm}
 

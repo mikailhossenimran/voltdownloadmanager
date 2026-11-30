@@ -100,7 +100,7 @@ impl Premium {
             ctx,
             "premium",
             crate::i18n::t("Volt Download Manager Premium"),
-            [470.0, 300.0],
+            [470.0, 262.0],
             false,
             winui::BG(),
             |ui, o| {
@@ -194,7 +194,7 @@ impl Premium {
 
                 let close = winui::button(
                     ui,
-                    r(o, 376.0, 266.0, 80.0, 21.0),
+                    r(o, 376.0, 228.0, 80.0, 21.0),
                     "Close",
                     ButtonKind::Normal,
                     false,

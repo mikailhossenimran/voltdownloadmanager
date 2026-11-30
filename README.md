@@ -71,7 +71,8 @@ in the window layout download-manager users already know.
   to 200 %, with **View → Interface size**. 87 languages, and a portable version for USB sticks.
 - **Works from the keyboard and with screen readers** (Narrator, NVDA): every window, dialog and
   menu ([the keys](docs/keyboard-shortcuts.md)).
-- **No ads, no trial, no account**. Free and open source.
+- **No ads, no account**. A free version, and [Premium](https://vdm.mikaillab.com/#pricing) for HD video,
+  torrents, playlists and more (৳49 a week, ৳149 a month, ৳999 a year, 3-day trial).
 
 Step by step: [your first download](docs/guide-first-download.md) ·
 [catch every browser download](docs/guide-catch-browser-downloads.md) ·

@@ -458,6 +458,7 @@ ICONS = """<svg width="0" height="0" class="defs" aria-hidden="true">
 
 NAV = [
     ("Features", "/features/", "features"),
+    ("Pricing", "/#pricing", "pricing"),
     ("Themes", "/themes.html", "themes"),
     ("Download", "/download.html", "download"),
     ("Help", "/help/", "help"),
@@ -857,7 +858,7 @@ def page_tools(src: str, path: str, title: str) -> str:
         </div>"""
 
 
-def cta_band(text: str = "Free, open source, no ads, no trial.") -> str:
+def cta_band(text: str = "Free to start, open source, no ads. Premium from ৳49 a week.") -> str:
     return f"""<div class="cta-band"><p>{text}</p>
           <a class="btn btn-go" href="/download.html"><svg class="os-ico" aria-hidden="true"><use href="#os-windows"/></svg> Download {NAME}</a></div>"""
 

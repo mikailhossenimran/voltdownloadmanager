@@ -34,7 +34,7 @@ line, and **To IDM export file** writes an `.ef2` file.
 
 VDM is a separate program, written from scratch, but its windows are laid out the way IDM users
 expect: the toolbar, the categories, the download list, the progress window with every
-connection, queues and the Scheduler. It is free, with no trial and no sign-up.
+connection, queues and the Scheduler. Its free version needs no sign-up; [Premium](/#pricing) adds the rest.
 
 IDM is the more mature product, refined over many years. The [FAQ](/faq/vdm-vs-idm.html) sums up the other differences.
 
