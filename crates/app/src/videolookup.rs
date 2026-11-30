@@ -445,9 +445,15 @@ fn menu_choice(v: &Video, c: &Choice) -> VideoChoice {
             .any(|l| l.original && l.code == code);
         crate::videodlg::sound_language_name(code, original)
     });
+    // VDM: a quality a free copy doesn't download, marked in the browser's menu too.
+    let mut label = crate::videodlg::choice_label(&c.label);
+    if crate::videodlg::premium_locked(c) {
+        label.push_str(" \u{b7} ");
+        label.push_str(crate::i18n::t("Premium"));
+    }
     VideoChoice {
         language,
-        label: crate::videodlg::choice_label(&c.label),
+        label,
         ext: c.ext.clone(),
         size: c.size,
         audio: vdm_tools::resolve::is_audio(c),

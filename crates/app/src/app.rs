@@ -468,6 +468,25 @@ fn menu_answer(step: DupStep, start_now: bool) -> &'static str {
 }
 
 /// Menu, toolbar and context-menu commands.
+/// VDM: the Premium feature a command is (its name for the Premium window), if it is one.
+fn premium_feature(cmd: &Cmd) -> Option<&'static str> {
+    Some(match cmd {
+        Cmd::StartQueue(_)
+        | Cmd::ScheduleQueue(_)
+        | Cmd::EditQueue(_)
+        | Cmd::NewQueue
+        | Cmd::AddToQueue(_)
+        | Cmd::Scheduler => "Queues and the scheduler",
+        Cmd::Batch | Cmd::BatchClipboard => "Batch download",
+        Cmd::AddMagnet | Cmd::OpenTorrentFile | Cmd::TorrentSettings => "Torrents",
+        Cmd::LinkGrabber => "Link grabber",
+        Cmd::RssFeeds(_) => "RSS feeds",
+        Cmd::Theme(id) if !crate::license::FREE_THEMES.contains(id) => "Themes",
+        Cmd::AddThemeFile => "Themes",
+        _ => return None,
+    })
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Cmd {
     AddUrl,
@@ -477,6 +496,8 @@ enum Cmd {
     ReportProblem,
     CheckUpdates,
     About,
+    /// VDM: Help → Get Premium (or a Premium feature a free copy reached for: its name).
+    Premium(Option<&'static str>),
     TellFriend,
     /// Help → Support VDM: the creator's GitHub Sponsors page in the browser.
     Support,
@@ -1435,6 +1456,8 @@ pub struct App {
     cert_ask: Option<(u64, vdm_engine::CertInfo, String)>,
     /// Help menu windows.
     about: Option<crate::help::About>,
+    /// VDM: the Premium window (Help → Get Premium, or a Premium feature reached for).
+    premium: Option<crate::premium::Premium>,
     updates: Option<crate::help::Updates>,
     shortcuts: Option<crate::help::Shortcuts>,
     tell_friend: Option<crate::help::TellFriend>,
@@ -1680,6 +1703,9 @@ pub struct App {
     host_limits: std::sync::Arc<vdm_engine::hosts::HostLimits>,
     /// Scheduler → Download limits: traffic in the window, and what the limit holds back.
     quota: crate::quota::Quota,
+    /// VDM: downloads a free copy holds back while it runs its two at once; each starts when one
+    /// ends (`release_free_held`).
+    free_held: Vec<u64>,
     /// "Show warning before stopping downloads": the notice, while open.
     limit_notice: Option<dialogs::LimitNotice>,
     /// The notification-area icon (created on the first frame), the window hidden in it, and
@@ -2178,8 +2204,18 @@ impl App {
         loaded: store::Loaded,
         start: crate::Start,
     ) -> Self {
-        // The look (#45): the chosen theme before anything is drawn.
-        crate::theme::select(&crate::theme::startup_id(&loaded.settings.theme), ctx);
+        // VDM: the licence kept from the last check is read now; the server is asked off the
+        // window's thread (license.rs).
+        crate::license::start(&rt, ctx);
+        // The look (#45): the chosen theme before anything is drawn (VDM: a free copy has the
+        // classic and the native ones).
+        let theme = crate::theme::startup_id(&loaded.settings.theme);
+        let theme = if crate::license::premium() || crate::license::FREE_THEMES.contains(&theme.as_str()) {
+            theme
+        } else {
+            "classic".to_owned()
+        };
+        crate::theme::select(&theme, ctx);
         crate::theme::apply(ctx);
         // The zoom lib.rs started at (View → Interface size, #262).
         let zoom = crate::scale::startup(loaded.settings.interface_size);
@@ -2373,6 +2409,7 @@ impl App {
             list_view: view,
             add_url: None,
             about: None,
+            premium: None,
             updates: None,
             shortcuts: None,
             tell_friend: None,
@@ -2505,6 +2542,7 @@ impl App {
             global: std::sync::Arc::new(vdm_engine::limiter::Limiter::new(None)),
             host_limits: Default::default(),
             quota: Default::default(),
+            free_held: Vec::new(),
             limit_notice: None,
             batch_clip: None,
             tray: None,
@@ -2653,7 +2691,7 @@ impl App {
 
     /// The strip under the list: how many downloads are shown and selected, how many run and
     /// how fast in all (beyond IDM, which has no status bar).
-    fn status_strip(&self, ui: &Ui, o: Pos2, w: f32, h: f32, shown: usize) {
+    fn status_strip(&self, ui: &Ui, o: Pos2, w: f32, h: f32, shown: usize) -> bool {
         let p = ui.painter();
         let top = o.y + h - STRIP_H;
         // Centred in the band it reads as: the strip and the 5 px gap above it, under the panes.
@@ -2698,6 +2736,12 @@ impl App {
         if let Some(right) = right {
             winui::text_right(p, o.x + w - 10.0, baseline, &right, winui::MUTED());
         }
+        // VDM: the licence (Free · Get Premium / Premium · 23 days left), after the count, as a
+        // link to the Premium window.
+        let (badge, _) = crate::license::badge();
+        let x = o.x + 8.0 + winui::text_width(p, &left) + 24.0;
+        x + winui::text_width(p, &badge) < o.x + w / 2.0 + 60.0
+            && winui::link(ui, p, x, baseline, &badge, "strip-premium")
     }
 
     /// The status strip's right side, in its half of `w` (`p` measures): a list file Import is
@@ -3647,6 +3691,7 @@ impl App {
                 }
             }
             "about" => self.run(Cmd::About, None, ctx),
+            "premium" => self.run(Cmd::Premium(None), None, ctx),
             // Mesa's software renderer's window (#476), as View → Draw with opens it.
             #[cfg(windows)]
             "software-renderer" => self.run(Cmd::SoftwareRenderer, None, ctx),
@@ -4735,6 +4780,23 @@ impl App {
             self.dirty = true;
             return;
         }
+        // VDM: a free copy runs two downloads at once; another waits for one to end.
+        if !crate::license::premium()
+            && self.items.iter().filter(|i| i.live.is_some()).count()
+                >= crate::license::FREE_SIMULTANEOUS
+        {
+            if !self.free_held.contains(&id) {
+                self.free_held.push(id);
+            }
+            if let Some(item) = self.item(id) {
+                item.status = Status::Queued;
+                item.note(crate::i18n::t(
+                    "Waiting: the free version downloads 2 files at a time (Premium: any number)",
+                ));
+            }
+            self.dirty = true;
+            return;
+        }
         // A video from a page: yt-dlp, not the engine.
         if self.item(id).is_some_and(|i| i.video.is_some()) {
             self.start_video(id, show);
@@ -5094,6 +5156,16 @@ impl App {
         }
         self.adapter_paused.retain(|x| *x != id);
         self.limit_restarts.retain(|x| *x != id);
+        if let Some(at) = self.free_held.iter().position(|x| *x == id) {
+            self.free_held.remove(at);
+            if let Some(item) = self.item(id)
+                && item.live.is_none()
+                && item.status == Status::Queued
+            {
+                item.status = Status::Stopped;
+            }
+            self.dirty = true;
+        }
         if let Some(at) = self.quota.held.iter().position(|x| *x == id) {
             self.quota.held.remove(at);
             if let Some(item) = self.item(id)
@@ -5113,6 +5185,7 @@ impl App {
         let mut ids = self.adapter_paused.clone();
         ids.extend(&self.limit_restarts);
         ids.extend(&self.quota.held);
+        ids.extend(&self.free_held);
         ids.extend(self.video_places.waiting_ids());
         ids
     }
@@ -6870,7 +6943,26 @@ impl App {
         let music = (!Category::Music.deleted())
             .then(|| self.settings.save_dir(Category::Music, &self.downloads));
         let start_now = !self.settings.only_add_to_queue;
-        let add = self.lookups.pick(pick, cmd.private, now).and_then(|p| {
+        let picked = self.lookups.pick(pick, cmd.private, now);
+        // VDM: a Premium quality picked in a free copy: the Premium window, and the menu says why.
+        if picked
+            .as_ref()
+            .is_some_and(|p| crate::videodlg::premium_locked(&p.choice))
+        {
+            self.premium = Some(crate::premium::Premium::new(Some(
+                "HD, 2K, 4K and 8K video and high-quality audio",
+            )));
+            return VideoLookupAnswer::failed(
+                lookup::ERROR,
+                Some(
+                    crate::i18n::t(
+                        "This quality is a Premium feature. Volt Download Manager shows how to get Premium.",
+                    )
+                    .to_owned(),
+                ),
+            );
+        }
+        let add = picked.and_then(|p| {
             crate::videolookup::video_add(
                 p,
                 &folder,
@@ -7313,6 +7405,11 @@ impl App {
         remote: Option<crate::torrents::Remote>,
         ctx: &egui::Context,
     ) {
+        // VDM: torrents are Premium.
+        if !crate::license::premium() {
+            self.premium = Some(crate::premium::Premium::new(Some("Torrents")));
+            return;
+        }
         if remote.is_none()
             && self.torrent_account().is_some()
             && let Some(magnet) = source
@@ -9052,7 +9149,27 @@ impl App {
     }
 
     /// Scheduler times, then start what running queues allow (notes/ENGINE.md §5).
+    /// VDM: the downloads a free copy held back, started as the ones running end (all of them
+    /// once Premium is on).
+    fn release_free_held(&mut self) {
+        while !self.free_held.is_empty() {
+            let running = self.items.iter().filter(|i| i.live.is_some()).count();
+            if !crate::license::premium() && running >= crate::license::FREE_SIMULTANEOUS {
+                return;
+            }
+            let id = self.free_held.remove(0);
+            if let Some(item) = self.item(id)
+                && item.live.is_none()
+                && item.status == Status::Queued
+            {
+                item.status = Status::Stopped;
+                self.start(id, false);
+            }
+        }
+    }
+
     fn tick_queues(&mut self) {
+        self.release_free_held();
         use chrono::{Datelike, Timelike};
         // The local time with the offset the clock's thread keeps: asking Windows here held the
         // window for 8 s (#536). Until its first answer, schedules wait.
@@ -9295,6 +9412,13 @@ impl App {
     fn run(&mut self, cmd: Cmd, target: Option<u64>, ctx: &egui::Context) {
         // The log a crash report quotes: what was asked for (commands carry no addresses).
         tracing::info!("command {cmd:?}");
+        // VDM: a Premium feature in a free copy opens the Premium window instead.
+        if let Some(feature) = premium_feature(&cmd)
+            && !crate::license::premium()
+        {
+            self.premium = Some(crate::premium::Premium::new(Some(feature)));
+            return;
+        }
         let many = self.targets(target);
         let target = target.or(self.selection.one());
         let dest = target
@@ -9629,6 +9753,7 @@ impl App {
                 self.updates_auto = false;
             }
             Cmd::About => self.about = Some(crate::help::About),
+            Cmd::Premium(feature) => self.premium = Some(crate::premium::Premium::new(feature)),
             Cmd::Support => crate::help::support(),
             Cmd::TellFriend => {
                 if self.tell_friend.is_none() {
@@ -10638,6 +10763,7 @@ impl App {
                 ),
                 I("&Report a problem", Cmd::ReportProblem, true, false),
                 Sep,
+                I("Get &Premium...", Cmd::Premium(None), true, false),
                 I("Check for &updates...", Cmd::CheckUpdates, true, false),
                 Sep,
                 I("&About Volt Download Manager", Cmd::About, true, false),
@@ -12326,7 +12452,10 @@ impl App {
         {
             chosen = Some((cmd, None));
         }
-        self.status_strip(ui, o, w, h, ids.len());
+        // VDM: the licence's badge, clicked: the Premium window.
+        if self.status_strip(ui, o, w, h, ids.len()) {
+            self.premium = Some(crate::premium::Premium::new(None));
+        }
         if let Some((i, pos)) = r.context {
             self.open_popup_asked(Popup::Item(i.map(|i| ids[i])), pos, &ctx);
         }
@@ -13295,6 +13424,11 @@ impl App {
     /// the list already go unticked under "Already in the list" (imported twice, they were
     /// doubled).
     fn show_import(&mut self, found: Vec<crate::transfer::Imported>, source: String) {
+        // VDM: Link grabber is Premium.
+        if !crate::license::premium() {
+            self.premium = Some(crate::premium::Premium::new(Some("Link grabber")));
+            return;
+        }
         let known: std::collections::HashSet<String> =
             self.items.iter().map(|i| i.url.to_string()).collect();
         let (downloads, s) = (&self.downloads, &self.settings);
@@ -14228,6 +14362,11 @@ impl App {
                 }
             }
         }
+        if let Some(d) = &mut self.premium
+            && !matches!(d.show(ctx, &self.rt), Outcome::Open)
+        {
+            self.premium = None;
+        }
         if let Some(d) = &mut self.add_url {
             let out = d.show(ctx, |url| self.settings.site_login(url));
             // Every address that goes on is remembered for the Address drop list.
@@ -14276,6 +14415,11 @@ impl App {
                 // An image gallery's page (Wikimedia Commons, Flickr…): gallery-dl (#58).
                 Outcome::Done(new) if vdm_tools::pages::is_gallery_page(&new.url) => {
                     self.add_url = None;
+                    // VDM: image galleries are Premium.
+                    if !crate::license::premium() {
+                        self.premium = Some(crate::premium::Premium::new(Some("Image galleries")));
+                        return;
+                    }
                     let dir = self
                         .settings
                         .category_dir(Category::General, &self.downloads);
@@ -14663,7 +14807,12 @@ impl App {
             }
         }
         if let Some(v) = &mut self.video_dlg {
-            match v.show(ctx, &self.rt) {
+            let out = v.show(ctx, &self.rt);
+            // VDM: a Premium quality or a playlist reached for in a free copy.
+            if let Some(feature) = v.want_premium.take() {
+                self.premium = Some(crate::premium::Premium::new(Some(feature)));
+            }
+            match out {
                 Outcome::Open => {}
                 Outcome::Closed => self.video_dlg = None,
                 Outcome::Done(out) => {

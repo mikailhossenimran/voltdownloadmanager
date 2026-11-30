@@ -1280,6 +1280,10 @@ impl Settings {
     /// The most connections Options → Connection lets a download use: 32, or 128 once more are
     /// allowed.
     pub fn connection_limit(&self) -> u32 {
+        // VDM: a free copy downloads over 4 connections (license.rs, Premium: 32 or 128).
+        if !crate::license::premium() {
+            return crate::license::FREE_CONNECTIONS;
+        }
         if self.many_connections {
             vdm_engine::download::MAX_CONNECTIONS_UNLOCKED
         } else {

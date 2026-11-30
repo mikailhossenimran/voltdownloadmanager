@@ -6261,6 +6261,17 @@ fn file_version(exe: &std::path::Path) -> Option<String> {
     ))
 }
 
+/// VDM: Windows' id of this installation (HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid),
+/// which the licence check hashes into the PC's id (license.rs). None when it can't be read.
+pub fn machine_guid() -> Option<String> {
+    reg_string_in(
+        windows_sys::Win32::System::Registry::HKEY_LOCAL_MACHINE,
+        r"SOFTWARE\Microsoft\Cryptography",
+        "MachineGuid",
+    )
+    .filter(|s| !s.trim().is_empty())
+}
+
 fn reg_string_in(
     root: windows_sys::Win32::System::Registry::HKEY,
     key: &str,

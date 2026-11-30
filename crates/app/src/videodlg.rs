@@ -121,6 +121,9 @@ pub struct VideoDialog {
     focused: bool,
     /// Download Now (true) or Later, once chosen.
     start_now: Option<bool>,
+    /// VDM: a Premium choice (a quality, a playlist) a free copy reached for: the feature's
+    /// name, taken by the app to open the Premium window.
+    pub want_premium: Option<&'static str>,
     /// Look the page up as soon as yt-dlp is there (opened from Add URL).
     auto_look: bool,
     /// Asking to create a missing folder.
@@ -244,6 +247,7 @@ impl VideoDialog {
             error: None,
             focused: false,
             start_now: None,
+            want_premium: None,
             auto_look: false,
             asking: Default::default(),
             helpers: None,
@@ -1146,7 +1150,12 @@ impl VideoDialog {
                         pos2(row.left() + 4.0, row.top()),
                         16.0,
                     );
-                    let label = choice_label(&c.label);
+                    let mut label = choice_label(&c.label);
+                    // VDM: a quality a free copy doesn't download, marked.
+                    if premium_locked(c) {
+                        label.push_str(" \u{b7} ");
+                        label.push_str(crate::i18n::t("Premium"));
+                    }
                     let x = row.left() + 4.0 + crate::fileicons::INDENT;
                     text(clip, x, row.top() + 12.0, &label, look.ink);
                     let (size, said) = choice_size(c);
@@ -1389,6 +1398,22 @@ impl VideoDialog {
         let asking = self.list.as_ref().is_some_and(|l| l.asking());
         if cancel || (winui::escape_pressed(ui) && !asking) {
             return Outcome::Closed;
+        }
+        // VDM: a playlist's videos, or a quality a free copy doesn't download: the Premium window.
+        if ready && (now || later) && !crate::license::premium() {
+            let quality = self
+                .video
+                .as_ref()
+                .and_then(|(_, c)| c.get(self.chosen))
+                .is_some_and(premium_locked);
+            if self.list.is_some() {
+                self.want_premium = Some("Playlists and channels");
+                return Outcome::Open;
+            }
+            if quality {
+                self.want_premium = Some("HD, 2K, 4K and 8K video and high-quality audio");
+                return Outcome::Open;
+            }
         }
         if ready && (now || later) {
             // A playlist of many asks first; Yes comes back as `confirmed`.
@@ -2388,6 +2413,15 @@ pub(crate) fn sound_language_choices(chosen: &str) -> Vec<String> {
 
 /// A choice's label in the user's language: the audio choice's words translated, the rest (a
 /// resolution, a type) as they are, kept left to right.
+/// VDM: a choice a free copy doesn't download: a picture over 720p, a sound over 128 kbit/s, or
+/// FLAC (license.rs).
+pub(crate) fn premium_locked(c: &vdm_tools::resolve::Choice) -> bool {
+    !crate::license::premium()
+        && (c.height.is_some_and(|h| h > crate::license::FREE_MAX_HEIGHT)
+            || c.kbps.is_some_and(|k| k > crate::license::FREE_MAX_AUDIO_KBPS)
+            || c.ext.eq_ignore_ascii_case("flac"))
+}
+
 pub(crate) fn choice_label(label: &str) -> String {
     if let Some(rest) = label.strip_prefix(vdm_tools::resolve::COMPATIBLE) {
         let height = rest.trim_start_matches([' ', '·']).trim();

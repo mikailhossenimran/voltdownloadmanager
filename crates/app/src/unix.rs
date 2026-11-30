@@ -6824,3 +6824,13 @@ mod fileclip_tests {
         assert!(super::copied_files(&[std::path::Path::new("relative.zip")]).is_none());
     }
 }
+
+/// VDM: this system's machine id (systemd's /etc/machine-id, or D-Bus's), which the licence
+/// check hashes into the PC's id (license.rs). None when there is none (macOS: none read).
+pub fn machine_guid() -> Option<String> {
+    ["/etc/machine-id", "/var/lib/dbus/machine-id"]
+        .iter()
+        .find_map(|p| std::fs::read_to_string(p).ok())
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty())
+}

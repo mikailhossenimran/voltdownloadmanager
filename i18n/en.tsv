@@ -333,6 +333,8 @@
 #. text in the Options window
 #. tab title: the user's debrid service accounts (Real-Debrid…)
 	Accounts	Accounts
+#. button in premium.rs
+	Activate	Activate
 #. text in remote.rs
 #. remote control page (on a phone): button: add the download
 	Add	Add
@@ -765,6 +767,8 @@
 #. text in the Options window
 #. Options → Download panels: the size of the download button over videos, chosen under it (Automatic / Full / Compact)
 	Button size:	Button size:
+#. link (opens a web page) in premium.rs
+	Buy Premium on WhatsApp	Buy Premium on WhatsApp
 #. message or event log entry in the main window
 	by batch download	by batch download
 #. message or event log entry in the main window
@@ -895,6 +899,8 @@
 #. why Verify is greyed: the file is being checked
 #. the trailing ... means it is still going on: keep it
 	Checking the file...	Checking the file...
+#. text in premium.rs
+	Checking the key\\u{2026}	Checking the key\\u{2026}
 #. text in helpers.rs
 #. Video helpers: a program just chosen is being checked
 #. the trailing ... means it is still going on: keep it
@@ -969,7 +975,7 @@
 	Clipboard	Clipboard
 #. text in the Options window
 	Clock:	Clock:
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
+#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; button in premium.rs; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
 #. both verbs: Verify = check the file now; Close = close the window
 #. tooltip of the × that closes the Categories pane
 #. verb: closes this window
@@ -1104,6 +1110,10 @@
 #. a video's or gallery's log: VDM couldn't look for a newer yt-dlp (or gallery-dl); {name} = its name, {error} = why
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 	Couldn't look for a newer {name}: {error}	Couldn't look for a newer {name}: {error}
+#. text in license.rs
+#. Activate Premium: the licence server couldn't be reached; {error} = why
+#. {error} = an error message (keep the braces as they are)
+	Couldn't reach the licence server: {error}	Couldn't reach the licence server: {error}
 #. text in archtest.rs
 #. in a download's log: {name} is the archive's file name, {why} the reason it wasn't tested (as after "Couldn't extract {name}: ")
 #. {name} = a file name (keep the braces as they are)
@@ -1210,7 +1220,7 @@
 #. text in a download's Properties window
 	Description:	Description:
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. {name} = the developer's name, never translated (keep the braces as they are)
+#. {name} = a file name (keep the braces as they are)
 	Developed by {name}.	Developed by {name}.
 #. text in the Options window
 #. column title: a paired phone's or computer's name
@@ -1780,6 +1790,8 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	France	France
+#. text in license.rs
+	Free \\u{b7} Get Premium	Free \\u{b7} Get Premium
 #. text in debrid.rs
 #. Options → Accounts: a debrid account without premium (it can't unlock links)
 	free account: links need premium	free account: links need premium
@@ -2296,6 +2308,8 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Libya	Libya
+#. text in premium.rs
+	License key	License key
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Licenses and credits	Licenses and credits
 #. text in countries.rs
@@ -3221,12 +3235,24 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Portugal	Portugal
+#. text in the Download video window; text in videolookup.rs
+	Premium	Premium
 #. text in debrid.rs
 #. Options → Accounts: a debrid account with premium (no end date given)
 	premium	premium
+#. text in license.rs
+	Premium \\u{b7} lifetime	Premium \\u{b7} lifetime
+#. text in license.rs
+	Premium \\u{b7} {days} days left	Premium \\u{b7} {days} days left
+#. text in premium.rs
+	Premium is on. Thank you!	Premium is on. Thank you!
+#. text in license.rs
+	Premium trial \\u{b7} {days} days left	Premium trial \\u{b7} {days} days left
 #. text in debrid.rs
 #. Options → Accounts: a debrid account's state; {days} the days of premium left
 	premium, {days} days left	premium, {days} days left
+#. text in premium.rs
+	Premium: up to 32 connections per download, any number at once, video in 1080p, 2K, 4K and 8K, MP3 320 kbps and FLAC, playlists and channels, torrents, image galleries, Link grabber and batch downloads, queues and the scheduler, site rules and proxies, and every theme.	Premium: up to 32 connections per download, any number at once, video in 1080p, 2K, 4K and 8K, MP3 320 kbps and FLAC, playlists and channels, torrents, image galleries, Link grabber and batch downloads, queues and the scheduler, site rules and proxies, and every theme.
 #. text in the Options window
 #. Options → General: shown inside the shortcut recorder box while waiting for the user to press a 2-key or 3-key shortcut (#558)
 #. the trailing ... means it is still going on: keep it
@@ -4600,6 +4626,18 @@
 #. text in errors.rs
 #. Zip preview (#1775): the address isn't a ZIP archive whose list of files VDM can read on the server
 	this isn't a ZIP archive VDM can look inside on the server: download the whole file	this isn't a ZIP archive VDM can look inside on the server: download the whole file
+#. text in license.rs
+#. Activate Premium: the key was turned off by the seller
+	This key has been turned off.	This key has been turned off.
+#. text in license.rs
+#. Activate Premium: the key is bound to another computer
+	This key is already in use on another PC.	This key is already in use on another PC.
+#. text in license.rs
+#. Activate Premium: the key typed isn't one the licence server made
+	This key isn't valid. Check it and try again.	This key isn't valid. Check it and try again.
+#. text in license.rs
+#. Activate Premium: the key's plan is over
+	This key's time is over. Renew it to keep Premium.	This key's time is over. Renew it to keep Premium.
 #. text in playlistdlg.rs
 #. in Download video, a playlist or channel that lists no video
 	This list has no videos	This list has no videos
@@ -4632,6 +4670,8 @@
 #. text in requestedit.rs
 #. a download's Connection settings → Proxy: the proxy typed in the box beside
 	This proxy:	This proxy:
+#. message or event log entry in the main window
+	This quality is a Premium feature. Volt Download Manager shows how to get Premium.	This quality is a Premium feature. Volt Download Manager shows how to get Premium.
 #. text in the Options window
 #. Options → General: shown when the chosen global shortcut is already registered by another program (#558)
 	This shortcut is already in use	This shortcut is already in use
@@ -5185,6 +5225,8 @@
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 	Volt Download Manager is running the queue "{queue}"	Volt Download Manager is running the queue "{queue}"
+#. text in premium.rs
+	Volt Download Manager Premium	Volt Download Manager Premium
 #. text in setup.rs
 #. the first start's setup window, under "Choose a language"
 	Volt Download Manager shows every window in it. View → Language changes it later.	Volt Download Manager shows every window in it. View → Language changes it later.
@@ -5238,6 +5280,8 @@
 	Waiting for the device. The code works for {time}.	Waiting for the device. The code works for {time}.
 #. message or event log entry in the main window
 	Waiting: the download limit is reached (Scheduler)	Waiting: the download limit is reached (Scheduler)
+#. message or event log entry in the main window
+	Waiting: the free version downloads 2 files at a time (Premium: any number)	Waiting: the free version downloads 2 files at a time (Premium: any number)
 #. text in the Scheduler window
 #. checkbox in the Scheduler, under the start time: wake the computer from sleep shortly before the queue starts, and keep it awake while the queue runs
 	Wake the computer to run this queue	Wake the computer to run this queue
@@ -5255,6 +5299,8 @@
 	Web page:	Web page:
 #. text in the Scheduler window
 	Wednesday	Wednesday
+#. text in premium.rs
+	Weekly \\u{9f3}49 \\u{b7} Monthly \\u{9f3}149 \\u{b7} Yearly \\u{9f3}999 \\u{b7} one PC per key	Weekly \\u{9f3}49 \\u{b7} Monthly \\u{9f3}149 \\u{b7} Yearly \\u{9f3}999 \\u{b7} one PC per key
 #. text in setup.rs
 #. title of the first start's setup window (the language, the video helpers, the browser extension)
 	Welcome to Volt Download Manager	Welcome to Volt Download Manager
@@ -5478,6 +5524,9 @@
 #. text in a download's Properties window
 #. a kind of file, by its extension: {ext} = "ZIP", "PDF"…
 	{ext} File	{ext} File
+#. text in premium.rs
+#. Premium window: a free copy reached for a Premium feature; {feature} = its name
+	{feature} is a Premium feature.	{feature} is a Premium feature.
 #. text in the main window's messages (deleting downloads' files); text in torrent downloads
 #. a message: a deleted download's file stayed on the disk; {file} = its name
 #. error dialog when a torrent's files could not be deleted; {file} is the download's name, {error} why
@@ -6893,6 +6942,10 @@ menu	From &IDM export file...	From &IDM export file...
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 menu	From &text file...	From &text file...
+#. menu command in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	Get &Premium...	Get &Premium...
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	H&elp contents	H&elp contents
