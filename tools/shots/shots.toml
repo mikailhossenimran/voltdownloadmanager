@@ -42,9 +42,9 @@ id = "first-helpers"
 page = "getting-started.md"
 under = "The video helpers"
 take = "setup:helpers"
-ring = ["Yes, download them (recommended)"]
-alt = "The setup's Video helpers step: yt-dlp and ffmpeg, each with its Install button, and Yes, download them (recommended)"
-caption = "Install one, or download them all at once; Next leaves them for later."
+ring = ["Install ffmpeg"]
+alt = "The setup's Video helpers step: yt-dlp and ffmpeg, each with its Install button (or Installed)"
+caption = "Install what's missing (with neither, Yes, download them gets both); Next leaves them for later."
 
 [[shot]]
 id = "main-window"
