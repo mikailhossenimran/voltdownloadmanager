@@ -185,17 +185,21 @@
     </section>
 
     <!-- Plans: the free version, and Premium by the week, month or year (keys by hand, on WhatsApp). -->
-    <section class="sec pricing" id="pricing" aria-labelledby="pricing-title">
+    <section class="sec pricing" data-cur="bdt" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <div class="sec-intro">
           <p class="kicker">Pricing</p>
           <h2 id="pricing-title">Free forever. Premium when you need the rest.</h2>
-          <p>Prices in Bangladeshi taka. Pay with bKash or Nagad and your key arrives on WhatsApp, usually within minutes. Every new install gets a 3-day Premium trial first.</p>
+          <p><span class="cur-bdt">Prices in Bangladeshi taka. Pay with bKash or Nagad and your key arrives on WhatsApp, usually within minutes.</span><span class="cur-usd">Prices in US dollars, for buyers outside Bangladesh. Message me and I'll tell you how to pay from your country; your key arrives by WhatsApp or email.</span> Every new install gets a 3-day Premium trial first.</p>
+        </div>
+        <div class="cur-switch" role="group" aria-label="Currency">
+          <button type="button" data-cur="bdt" aria-pressed="true">৳ BDT</button>
+          <button type="button" data-cur="usd" aria-pressed="false">$ USD</button>
         </div>
         <div class="pr-grid">
           <article class="pr-card">
             <p class="pr-name">Free</p>
-            <p class="pr-price"><b>৳0</b><span>/ forever</span></p>
+            <p class="pr-price"><b><span class="cur-bdt">৳0</span><span class="cur-usd">$0</span></b><span>/ forever</span></p>
             <p class="pr-sub">No account, no ads</p>
             <ul class="pr-list" role="list">
               <li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Up to 4 connections per download</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>2 downloads at once</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Video up to 720p, MP3 up to 128 kbps</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Browser extension and video button</span></li><li class="pr-off"><svg class="pr-ico pr-no" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 8h8"/></svg><span>HD video, playlists, torrents and more locked</span></li>
@@ -205,47 +209,47 @@
 
           <article class="pr-card">
             <p class="pr-name">Weekly</p>
-            <p class="pr-price"><b>৳49</b><span>/ 7 days</span></p>
+            <p class="pr-price"><b><span class="cur-bdt">৳49</span><span class="cur-usd">$0.99</span></b><span>/ 7 days</span></p>
             <p class="pr-sub">Every feature for a week</p>
             <ul class="pr-list" role="list">
               <li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>The full app for 7 days</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Video up to 8K, MP3 320 kbps and FLAC</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Torrents, playlists and galleries</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Good for a one-off job</span></li>
             </ul>
-            <a class="pr-btn pr-btn-line" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20WEEKLY%20key%20%28%E0%A7%B349%29." target="_blank" rel="noopener">Get a weekly key</a>
+            <a class="pr-btn pr-btn-line cur-bdt" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20WEEKLY%20key%20%28%E0%A7%B349%29." target="_blank" rel="noopener">Get a weekly key</a><a class="pr-btn pr-btn-line cur-usd" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20WEEKLY%20key%20%28%240.99%29.%20I%27m%20outside%20Bangladesh." target="_blank" rel="noopener">Get a weekly key</a>
           </article>
 
           <article class="pr-card">
             <p class="pr-name">Monthly</p>
-            <p class="pr-price"><b>৳99</b><span>/ 30 days</span></p>
+            <p class="pr-price"><b><span class="cur-bdt">৳99</span><span class="cur-usd">$1.99</span></b><span>/ 30 days</span></p>
             <p class="pr-sub">Every feature for a month</p>
             <ul class="pr-list" role="list">
               <li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Everything, for 30 days</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Up to 32 connections, any number at once</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Link grabber, queues and scheduler</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Every theme</span></li>
             </ul>
-            <a class="pr-btn pr-btn-line" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20MONTHLY%20key%20%28%E0%A7%B399%29." target="_blank" rel="noopener">Get a monthly key</a>
+            <a class="pr-btn pr-btn-line cur-bdt" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20MONTHLY%20key%20%28%E0%A7%B399%29." target="_blank" rel="noopener">Get a monthly key</a><a class="pr-btn pr-btn-line cur-usd" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20MONTHLY%20key%20%28%241.99%29.%20I%27m%20outside%20Bangladesh." target="_blank" rel="noopener">Get a monthly key</a>
           </article>
 
           <article class="pr-card">
             <p class="pr-name">Yearly</p>
-            <p class="pr-price"><b>৳699</b><span>/ year</span></p>
-            <p class="pr-sub">Less than ৳59 a month</p>
+            <p class="pr-price"><b><span class="cur-bdt">৳699</span><span class="cur-usd">$6.99</span></b><span>/ year</span></p>
+            <p class="pr-sub"><span class="cur-bdt">Less than ৳59 a month</span><span class="cur-usd">Less than $0.59 a month</span></p>
             <ul class="pr-list" role="list">
               <li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Everything, for 12 months</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>All updates included</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>One licence key, one PC</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Priority support</span></li>
             </ul>
-            <a class="pr-btn pr-btn-line" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20YEARLY%20key%20%28%E0%A7%B3699%29." target="_blank" rel="noopener">Get a yearly key</a>
+            <a class="pr-btn pr-btn-line cur-bdt" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20YEARLY%20key%20%28%E0%A7%B3699%29." target="_blank" rel="noopener">Get a yearly key</a><a class="pr-btn pr-btn-line cur-usd" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20YEARLY%20key%20%28%246.99%29.%20I%27m%20outside%20Bangladesh." target="_blank" rel="noopener">Get a yearly key</a>
           </article>
 
 
           <article class="pr-card pr-best">
             <p class="pr-flag">Best value</p><p class="pr-name">Lifetime</p>
-            <p class="pr-price"><b>৳1499</b><span>/ once</span></p>
+            <p class="pr-price"><b><span class="cur-bdt">৳1499</span><span class="cur-usd">$14.99</span></b><span>/ once</span></p>
             <p class="pr-sub">One payment, yours for good</p>
             <ul class="pr-list" role="list">
               <li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Every feature, no expiry</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>All future updates included</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>One licence key, one PC</span></li><li><svg class="pr-ico" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg><span>Priority support</span></li>
             </ul>
-            <a class="pr-btn pr-btn-go" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20LIFETIME%20key%20%28%E0%A7%B31499%29." target="_blank" rel="noopener">Get a lifetime key</a>
+            <a class="pr-btn pr-btn-go cur-bdt" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20LIFETIME%20key%20%28%E0%A7%B31499%29." target="_blank" rel="noopener">Get a lifetime key</a><a class="pr-btn pr-btn-go cur-usd" href="https://wa.me/8801730524440?text=Hi%2C%20I%20want%20the%20Volt%20Download%20Manager%20Premium%20LIFETIME%20key%20%28%2414.99%29.%20I%27m%20outside%20Bangladesh." target="_blank" rel="noopener">Get a lifetime key</a>
           </article>
         </div>
         <div class="pr-call">
-          <p><b>No WhatsApp?</b> Call or text me directly at <a href="tel:+8801730524440" translate="no">+880 1730-524440</a>, then pay with bKash or Nagad.</p>
+          <p><b>No WhatsApp?</b> Call or text me directly at <a href="tel:+8801730524440" translate="no">+880 1730-524440</a><span class="cur-bdt">, then pay with bKash or Nagad.</span><span class="cur-usd">, or email <a href="mailto:contact@mikaillab.com">contact@mikaillab.com</a>.</span></p>
           <div class="pr-call-act">
             <a class="pr-btn pr-btn-go" href="tel:+8801730524440"><svg class="pr-call-ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Call now</a>
             <a class="pr-btn pr-btn-line" href="sms:+8801730524440">Send an SMS</a>
@@ -254,6 +258,26 @@
         <p class="pr-note"><b>Every paid plan unlocks the same thing:</b> up to 32 connections per download and any number of downloads at once, video in 1080p, 2K, 4K and 8K, MP3 320 kbps and FLAC, playlists and channels, torrents and magnet links, image galleries, Link grabber and batch downloads, queues and the scheduler, ZIP preview, remote control from your phone, and every theme. A key works on one PC; moving to a new one? Message me and I'll move it.</p>
       </div>
     </section>
+
+    <script>
+      (function () {
+        var sec = document.getElementById('pricing');
+        if (!sec) return;
+        function set(cur, save) {
+          sec.setAttribute('data-cur', cur);
+          sec.querySelectorAll('.cur-switch button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cur === cur)); });
+          if (save) { try { localStorage.setItem('vdm-cur', cur); } catch (e) {} }
+        }
+        var saved = null;
+        try { saved = localStorage.getItem('vdm-cur'); } catch (e) {}
+        var asked = (location.search.match(/[?&]cur=(usd|bdt)/) || [])[1];
+        if (asked) saved = asked;
+        var zone = '';
+        try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        set(saved === 'usd' || saved === 'bdt' ? saved : (zone === 'Asia/Dhaka' ? 'bdt' : 'usd'), false);
+        sec.querySelectorAll('.cur-switch button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.cur, true); }); });
+      })();
+    </script>
 
     <!-- Activation: three steps and the real window. -->
     <section class="sec activate" id="activate" aria-labelledby="activate-title">
@@ -264,7 +288,7 @@
           <ol class="act-steps" role="list">
             <li><b>1</b><p>Get a key: pick a plan above, or message me on <a href="https://wa.me/8801730524440?text=">WhatsApp</a> (no WhatsApp? call <a href="tel:+8801730524440" translate="no">+880 1730-524440</a>). Pay with bKash or Nagad; keys are sent by hand, usually within minutes.</p></li>
             <li><b>2</b><p>In the app, click <strong>Free User | Upgrade →</strong> at the right end of the menu bar, or open <strong>Premium → Activate license key</strong>.</p></li>
-            <li><b>3</b><p>Paste the key (<code translate="no">VDM-XXXX-XXXX-XXXX</code>) and press <strong>Activate</strong>. Premium switches on at once, no restart. The same window has <strong>See all plans on the website</strong>, which brings you back here.</p></li>
+            <li><b>3</b><p>Paste the key (<code translate="no">VDM-XXXX-XXXX-XXXX</code>) and press <strong>Activate</strong>. Premium switches on at once, no restart. The same window has <strong>See plans and prices</strong>, which brings you back here.</p></li>
           </ol>
         </div>
         <figure class="act-shot" data-lightbox>

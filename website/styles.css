@@ -1702,7 +1702,8 @@ html[lang|="it"] .said-tr[data-same="it"], html[lang|="tr"] .said-tr[data-same="
 .pr-price { display: flex; align-items: baseline; gap: 6px; margin: 16px 0 4px; }
 .pr-price b { font-size: 42px; font-weight: 800; font-stretch: 78%; line-height: 1; letter-spacing: -.02em; }
 .pr-best .pr-price b { color: var(--stamp); }
-.pr-price span { font-size: 15px; font-weight: 650; color: var(--ink-3); }
+.pr-price b span { font: inherit; color: inherit; }
+.pr-price > span { font-size: 15px; font-weight: 650; color: var(--ink-3); }
 .pr-sub { margin: 0 0 18px; font-size: 15px; color: var(--ink-3); }
 .pr-list { display: grid; gap: 10px; margin: 0 0 22px; padding: 18px 0 0; list-style: none; border-top: 1.5px solid var(--line); flex: 1; align-content: start; }
 .pr-list li { display: flex; gap: 10px; font-size: 15.5px; line-height: 1.4; }
@@ -1753,3 +1754,10 @@ html[lang|="it"] .said-tr[data-same="it"], html[lang|="tr"] .said-tr[data-same="
 .ct-card svg { width: 24px; height: 24px; margin-bottom: 10px; fill: none; stroke: var(--stamp); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ct-card b { font-size: 17px; }
 .ct-card span { font-size: 14.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+
+/* The plans' currency: taka or dollars (index.html's switch; without scripts, taka). */
+.pricing[data-cur="bdt"] .cur-usd, .pricing[data-cur="usd"] .cur-bdt { display: none !important; }
+.cur-switch { display: inline-flex; gap: 4px; margin: -12px 0 26px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--on-board) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-board) 30%, transparent); }
+.cur-switch button { min-width: 92px; min-height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--on-board); font: 750 15px/1 var(--font); cursor: pointer; }
+.cur-switch button:hover { background: color-mix(in srgb, var(--on-board) 12%, transparent); }
+.cur-switch button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .2); }
