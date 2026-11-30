@@ -2480,8 +2480,9 @@ impl FileInfo {
                 // A ZIP on a server that sends parts: its files to pick (#1775, Zip preview).
                 // Greyed, with why, while that is being asked and where it can't be; greyed for
                 // every other type.
+                // VDM: ZIP preview is Premium.
                 let kind = match &zip_state {
-                    Some(Ok(())) => ButtonKind::Normal,
+                    Some(Ok(())) if crate::license::premium() => ButtonKind::Normal,
                     _ => ButtonKind::Disabled,
                 };
                 let preview = winui::button(
@@ -2494,6 +2495,11 @@ impl FileInfo {
                     None,
                 );
                 let tip = match &zip_state {
+                    Some(Ok(())) if !crate::license::premium() => crate::i18n::t(
+                        // i18n: tooltip of Download File Info's greyed Preview button in the free version
+                        "Zip preview is a Premium feature (Help, Get Premium)",
+                    )
+                    .to_owned(),
                     Some(Ok(())) => crate::i18n::t(
                         // i18n: tooltip of Download File Info's Preview button for a ZIP (#1775): it lists the files inside, to download only some of them
                         "List the files inside the ZIP and pick those to download",

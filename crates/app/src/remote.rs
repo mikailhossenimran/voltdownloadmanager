@@ -52,7 +52,8 @@ pub fn config(settings: &Settings) -> vdm_remote::Config {
         .filter(|h| !h.is_empty())
         .collect();
     vdm_remote::Config {
-        on: settings.remote_on,
+        // VDM: the phone's remote control (and a server's) is Premium.
+        on: settings.remote_on && crate::license::premium(),
         port: settings.remote_port,
         listen: settings.remote_listen.clone(),
         hosts,
