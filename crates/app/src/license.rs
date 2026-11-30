@@ -152,6 +152,12 @@ pub fn premium() -> bool {
     if cfg!(test) {
         return true;
     }
+    // The help pages' screenshots (tools/lab/docs-shots.ps1) show every window: an off-screen
+    // run whose windows stay far off every screen (no VDM_OFFSCREEN_AT), which nobody can use as
+    // a download manager, has them all.
+    if crate::offscreen() && std::env::var_os("VDM_OFFSCREEN_AT").is_none() {
+        return true;
+    }
     state()
         .read()
         .ok()
