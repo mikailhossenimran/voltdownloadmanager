@@ -1717,6 +1717,13 @@ html[lang|="it"] .said-tr[data-same="it"], html[lang|="tr"] .said-tr[data-same="
 .pr-btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .pr-btn-go { background: var(--go); color: var(--go-ink); box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .45); }
 .pr-btn-go:hover { background: var(--go-hover); }
+.pr-call { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 22px; padding: 18px 22px; background: var(--paper); color: var(--ink); border-radius: 14px; box-shadow: var(--shadow-sheet); }
+.pr-call p { margin: 0; flex: 1 1 36ch; font-size: 16.5px; line-height: 1.5; }
+.pr-call p a { font-weight: 750; color: var(--link); white-space: nowrap; }
+.pr-call-act { display: flex; flex-wrap: wrap; gap: 10px; }
+.pr-call-act .pr-btn { min-width: 150px; gap: 8px; }
+.pr-call-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 560px) { .pr-call-act, .pr-call-act .pr-btn { width: 100%; } }
 .pr-note { max-width: 980px; margin: 28px 0 0; font-size: 16px; line-height: 1.6; color: var(--on-board-2, var(--on-board)); }
 .pr-note b { color: var(--on-board); }
 
@@ -1737,8 +1744,9 @@ html[lang|="it"] .said-tr[data-same="it"], html[lang|="tr"] .said-tr[data-same="
 .maker-copy p { margin: 0 0 16px; font-size: 18px; line-height: 1.6; color: var(--on-board-2, var(--on-board)); }
 .maker-copy strong { color: var(--on-board); }
 
-.ct-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-@media (max-width: 1000px) { .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ct-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 1100px) { .ct-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .ct-grid { grid-template-columns: minmax(0, 1fr); } }
 .ct-card { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 22px 20px; background: var(--paper); color: var(--ink); border-radius: 12px; box-shadow: var(--shadow-sheet); text-decoration: none; transition: transform .15s; }
 .ct-card:hover { transform: translateY(-2px); }
