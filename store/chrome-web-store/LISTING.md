@@ -26,7 +26,7 @@ Hands your browser's downloads and videos to Volt Download Manager: faster, resu
 
 **Detailed description:**
 
-Volt Download Manager (VDM) is a fast, free download manager for Windows by Mikail Hossain Imran.
+Volt Download Manager (VDM) is a fast download manager for Windows by Mikail Hossain Imran, free to use with an optional Premium.
 This extension connects your browser to the VDM desktop app.
 
 What it does:
@@ -38,7 +38,7 @@ What it does:
 • Finds every picture or link on a page and sends the ones you pick to VDM's Link grabber.
 • Shows your latest downloads in the toolbar popup: search them, filter them, open VDM.
 
-Needs the Volt Download Manager desktop app for Windows 10 or 11 (free):
+Needs the Volt Download Manager desktop app for Windows 10 or 11 (free version available):
 https://vdm.mikaillab.com/
 
 When VDM isn't running, downloads are left to the browser as usual.
