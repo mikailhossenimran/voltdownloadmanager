@@ -97,6 +97,75 @@ pub fn device_id(machine: &str) -> String {
     hex::encode(h.finalize())
 }
 
+/// This PC's id from its hardware (`smbios_identity`), which a new Windows install keeps; the
+/// licence server binds keys and trials to it.
+pub fn hardware_device_id(identity: &str) -> String {
+    let mut h = Sha256::new();
+    h.update(b"vdm-device-v2|");
+    h.update(identity.trim().to_ascii_lowercase().as_bytes());
+    hex::encode(h.finalize())
+}
+
+/// The motherboard's identity in a raw SMBIOS table (Windows' GetSystemFirmwareTable 'RSMB':
+/// an 8-byte header, then the structures): the system UUID (type 1) and the board's serial
+/// number (type 2), as "uuid|serial". Placeholder values the makers leave (all zeros, all ones,
+/// "To be filled by O.E.M." …) are left out; None when neither is real.
+pub fn smbios_identity(raw: &[u8]) -> Option<String> {
+    let len = u32::from_le_bytes(raw.get(4..8)?.try_into().ok()?) as usize;
+    let table = raw.get(8..8 + len.min(raw.len().saturating_sub(8)))?;
+    let (mut uuid, mut serial) = (None::<String>, None::<String>);
+    let mut at = 0;
+    while at + 4 <= table.len() {
+        let (kind, size) = (table[at], table[at + 1] as usize);
+        if size < 4 || at + size > table.len() {
+            break;
+        }
+        let formatted = &table[at..at + size];
+        // The strings after the formatted area, up to a double NUL.
+        let mut end = at + size;
+        while end + 1 < table.len() && !(table[end] == 0 && table[end + 1] == 0) {
+            end += 1;
+        }
+        let strings: Vec<&[u8]> = table[at + size..end].split(|b| *b == 0).collect();
+        let string = |index: u8| -> Option<String> {
+            let s = strings.get(usize::from(index).checked_sub(1)?)?;
+            let s = String::from_utf8_lossy(s).trim().to_owned();
+            (!s.is_empty()).then_some(s)
+        };
+        match kind {
+            1 if size >= 0x18 && uuid.is_none() => {
+                let id = &formatted[0x08..0x18];
+                let blank = id.iter().all(|b| *b == 0) || id.iter().all(|b| *b == 0xff);
+                // A UUID many boards share (an unprogrammed AMI default).
+                let shared = hex::encode(id) == "00020003000400050006000700080009";
+                if !blank && !shared {
+                    uuid = Some(hex::encode(id));
+                }
+            }
+            2 if size > 0x07 && serial.is_none() => {
+                serial = string(formatted[0x07]).filter(|s| !placeholder(s));
+            }
+            127 => break,
+            _ => {}
+        }
+        at = end + 2;
+    }
+    match (uuid, serial) {
+        (None, None) => None,
+        (u, s) => Some(format!("{}|{}", u.unwrap_or_default(), s.unwrap_or_default())),
+    }
+}
+
+/// A serial number the maker never filled in.
+fn placeholder(s: &str) -> bool {
+    let l = s.to_ascii_lowercase();
+    l.len() < 4
+        || l.chars().all(|c| c == '0' || c == ' ' || c == 'x' || c == '-')
+        || ["o.e.m", "oem", "default string", "not specified", "not applicable", "none", "base board serial", "serial number", "system serial", "123456789"]
+            .iter()
+            .any(|p| l.contains(p))
+}
+
 /// The server's answer.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Answer {
@@ -121,6 +190,10 @@ struct Ask<'a> {
     app_version: &'a str,
     #[serde(skip_serializing_if = "Option::is_none")]
     key: Option<&'a str>,
+    /// The id an older copy used (from Windows' MachineGuid): the server moves a key or trial
+    /// bound to it over to `device_id`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    legacy_device_id: Option<&'a str>,
 }
 
 /// Asks the server (with `key` when the user activates one).
@@ -130,6 +203,7 @@ pub async fn check(
     device_name: &str,
     version: &str,
     key: Option<&str>,
+    legacy: Option<&str>,
 ) -> Result<Answer, String> {
     let url = format!("{SERVER}/v1/check");
     let body = serde_json::to_vec(&Ask {
@@ -137,6 +211,7 @@ pub async fn check(
         device_name,
         app_version: version,
         key,
+        legacy_device_id: legacy.filter(|l| *l != device),
     })
     .map_err(|e| e.to_string())?;
     let resp = client
@@ -233,4 +308,43 @@ mod tests {
         assert_eq!(id, device_id("{abc-123} "));
         assert_ne!(id, device_id("{ABC-124}"));
     }
+
+    /// A tiny SMBIOS table: a type 1 with `uuid`, a type 2 with `serial`, the end.
+    fn table(uuid: [u8; 16], serial: &str) -> Vec<u8> {
+        let mut s = Vec::new();
+        // Type 1, length 0x1b: header, 4 string indexes, UUID, wake-up type, SKU, family.
+        s.extend([1u8, 0x1b, 0, 0, 0, 0, 0, 0]);
+        s.extend(uuid);
+        s.extend([0u8, 0, 0]);
+        s.extend([0u8, 0]);
+        // Type 2, length 0x08: header, manufacturer 0, product 0, version 0, serial = string 1.
+        s.extend([2u8, 0x08, 1, 0, 0, 0, 0, 1]);
+        s.extend(serial.as_bytes());
+        s.extend([0u8, 0]);
+        s.extend([127u8, 4, 2, 0, 0, 0]);
+        let mut raw = vec![0u8, 3, 4, 0];
+        raw.extend((s.len() as u32).to_le_bytes());
+        raw.extend(s);
+        raw
+    }
+
+    #[test]
+    fn smbios_gives_the_boards_uuid_and_serial() {
+        let u = [0x4c, 0x4c, 0x45, 0x44, 0, 0x33, 0x10, 0x80, 0x52, 0x31, 0xb7, 0xc0, 0x4f, 0x50, 0x34, 0x32];
+        assert_eq!(
+            smbios_identity(&table(u, "PF2ABCDE")).as_deref(),
+            Some("4c4c4544003310805231b7c04f503432|PF2ABCDE")
+        );
+        // Placeholders left out; nothing real at all: none.
+        assert_eq!(
+            smbios_identity(&table(u, "To be filled by O.E.M.")).as_deref(),
+            Some("4c4c4544003310805231b7c04f503432|")
+        );
+        assert_eq!(smbios_identity(&table([0xff; 16], "Default string")), None);
+        assert_eq!(smbios_identity(&table([0; 16], "PF2ABCDE")).as_deref(), Some("|PF2ABCDE"));
+        assert_eq!(smbios_identity(&[1, 2, 3]), None);
+        // The hardware id differs from the MachineGuid one.
+        assert_ne!(hardware_device_id("a|b"), device_id("a|b"));
+    }
 }
+

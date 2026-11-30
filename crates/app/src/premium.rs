@@ -132,7 +132,7 @@ impl Premium {
                 let lines = winui::paragraph(&p, o.x + 14.0, y, adds, ink, o.x + 456.0, 13.0);
                 y += 13.0 * lines as f32 + 12.0;
                 // No prices here (they change on the website, never needing a new build).
-                let plans = crate::i18n::t("Weekly, monthly, yearly and lifetime plans \u{b7} one PC per key");
+                let plans = crate::i18n::t("Weekly, monthly, yearly and lifetime plans \u{b7} keys for one or two PCs");
                 winui::text(&p, o.x + 14.0, y, plans, ink);
                 y += 20.0;
                 if winui::link(ui, &p, o.x + 14.0, y, "See plans and prices", "premium-plans") && !crate::offscreen() {

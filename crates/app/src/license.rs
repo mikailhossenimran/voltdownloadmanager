@@ -57,11 +57,29 @@ fn now() -> i64 {
         .unwrap_or(0)
 }
 
-/// This PC's id for the licence server (a hash of the machine id, never the id itself); a
-/// random one kept in the data folder where the system has none.
+/// This PC's id for the licence server (a hash, never the identity itself): from the
+/// motherboard (SMBIOS), which a new Windows install keeps, so a key bought for this PC
+/// activates again after one; else from the system's machine id (`legacy_device`).
 pub fn device() -> &'static str {
     static D: OnceLock<String> = OnceLock::new();
     D.get_or_init(|| {
+        #[cfg(windows)]
+        if let Some(hw) = crate::win32::hardware_identity() {
+            return lic::hardware_device_id(&hw);
+        }
+        legacy_id()
+    })
+}
+
+/// The id older copies sent (the machine id's hash): the server moves what was bound to it.
+pub fn legacy_device() -> Option<&'static str> {
+    static L: OnceLock<String> = OnceLock::new();
+    let l = L.get_or_init(legacy_id);
+    (l != device()).then_some(l.as_str())
+}
+
+fn legacy_id() -> String {
+    {
         #[cfg(windows)]
         let machine = crate::win32::machine_guid();
         #[cfg(not(windows))]
@@ -78,7 +96,7 @@ pub fn device() -> &'static str {
             id
         });
         lic::device_id(&machine)
-    })
+    }
 }
 
 fn rand_u128() -> u128 {
@@ -185,7 +203,7 @@ pub fn error_text(code: &str) -> String {
         // i18n: Activate Premium: the key was turned off by the seller
         "disabled" => crate::i18n::t("This key has been turned off.").to_owned(),
         // i18n: Activate Premium: the key is bound to another computer
-        "other_device" => crate::i18n::t("This key is already in use on another PC.").to_owned(),
+        "other_device" => crate::i18n::t("This key is already in use on as many PCs as it allows. Message the developer to move it.").to_owned(),
         // i18n: Activate Premium: the key's plan is over
         "expired" => crate::i18n::t("This key's time is over. Renew it to keep Premium.").to_owned(),
         other => crate::i18n::fmt(
@@ -241,7 +259,7 @@ async fn ask(key: Option<&str>) -> Result<(lic::Answer, Entitlement), String> {
         ..crate::settings::own_net()
     };
     let client = vdm_engine::http_client(&net, &url).map_err(|e| e.to_string())?;
-    let answer = lic::check(&client, device(), &device_name(), crate::help::VERSION, key).await?;
+    let answer = lic::check(&client, device(), &device_name(), crate::help::VERSION, key, legacy_device()).await?;
     let entitlement = lic::verify(&answer.token, device())
         .ok_or_else(|| "the licence server's answer isn't signed by it".to_owned())?;
     Ok((answer, entitlement))
@@ -262,4 +280,17 @@ pub fn start(rt: &tokio::runtime::Handle, ctx: &egui::Context) {
             tokio::time::sleep(Duration::from_secs(6 * 3600)).await;
         }
     });
+}
+
+#[cfg(all(test, windows))]
+mod hw_tests {
+    /// On a real PC: the motherboard gives an identity (run with --ignored).
+    #[test]
+    #[ignore]
+    fn this_pc_has_a_hardware_identity() {
+        let hw = crate::win32::hardware_identity().expect("no SMBIOS identity");
+        let (uuid, serial) = hw.split_once('|').unwrap();
+        println!("uuid {} chars, serial {} chars", uuid.len(), serial.len());
+        println!("device {}", vdm_tools::license::hardware_device_id(&hw));
+    }
 }

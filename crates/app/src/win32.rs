@@ -6263,6 +6263,26 @@ fn file_version(exe: &std::path::Path) -> Option<String> {
 
 /// VDM: Windows' id of this installation (HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid),
 /// which the licence check hashes into the PC's id (license.rs). None when it can't be read.
+/// The motherboard's identity (vdm_tools::license::smbios_identity of the SMBIOS table), which
+/// a new Windows install keeps (the licence binds to it).
+pub fn hardware_identity() -> Option<String> {
+    use windows_sys::Win32::System::SystemInformation::GetSystemFirmwareTable;
+    const RSMB: u32 = u32::from_be_bytes(*b"RSMB");
+    // SAFETY: a null buffer of size 0 asks for the table's size.
+    let size = unsafe { GetSystemFirmwareTable(RSMB, 0, std::ptr::null_mut(), 0) };
+    if size == 0 || size > 1 << 20 {
+        return None;
+    }
+    let mut buf = vec![0u8; size as usize];
+    // SAFETY: `buf` holds `size` bytes, as passed.
+    let got = unsafe { GetSystemFirmwareTable(RSMB, 0, buf.as_mut_ptr(), size) };
+    if got == 0 || got > size {
+        return None;
+    }
+    buf.truncate(got as usize);
+    vdm_tools::license::smbios_identity(&buf)
+}
+
 pub fn machine_guid() -> Option<String> {
     reg_string_in(
         windows_sys::Win32::System::Registry::HKEY_LOCAL_MACHINE,

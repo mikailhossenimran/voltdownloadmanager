@@ -4636,7 +4636,7 @@
 	This key has been turned off.	This key has been turned off.
 #. text in license.rs
 #. Activate Premium: the key is bound to another computer
-	This key is already in use on another PC.	This key is already in use on another PC.
+	This key is already in use on as many PCs as it allows. Message the developer to move it.	This key is already in use on as many PCs as it allows. Message the developer to move it.
 #. text in license.rs
 #. Activate Premium: the key typed isn't one the licence server made
 	This key isn't valid. Check it and try again.	This key isn't valid. Check it and try again.
@@ -5305,7 +5305,7 @@
 #. text in the Scheduler window
 	Wednesday	Wednesday
 #. text in premium.rs
-	Weekly, monthly, yearly and lifetime plans \\u{b7} one PC per key	Weekly, monthly, yearly and lifetime plans \\u{b7} one PC per key
+	Weekly, monthly, yearly and lifetime plans \\u{b7} keys for one or two PCs	Weekly, monthly, yearly and lifetime plans \\u{b7} keys for one or two PCs
 #. text in setup.rs
 #. title of the first start's setup window (the language, the video helpers, the browser extension)
 	Welcome to Volt Download Manager	Welcome to Volt Download Manager
