@@ -59,7 +59,7 @@ Yes. In IDM, export your list with **Tasks → Export → To IDM export file**. 
 
 ### How do I uninstall it? {#uninstall}
 
-Open Windows **Settings → Apps**, find Volt Download Manager and choose Uninstall. The uninstaller asks whether to delete your download list and settings as well. Files you downloaded are never touched. For the portable copy, delete its folder. On Linux, remove the package with your package manager, or delete the AppImage; [Uninstall on Linux](/help/getting-started.html#uninstall-linux) says what stays in your home folder and how to remove it.
+Open Windows **Settings → Apps**, find Volt Download Manager and choose Uninstall. The uninstaller asks whether to delete your download list and settings as well. Files you downloaded are never touched. For the portable copy, delete its folder.
 
 ## Browsers
 

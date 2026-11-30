@@ -2,9 +2,7 @@
 
 [← Back to docs index](README.md)
 
-VDM runs on Windows 10 and Windows 11 (x64, ARM64 and 32-bit), and on 64-bit Linux (x86-64 and
-ARM64): see [On Linux](#on-linux). Builds for macOS are new and still experimental: see
-[On a Mac](#on-a-mac).
+VDM runs on Windows 10 and Windows 11.
 
 ## Choose a download
 
@@ -36,104 +34,6 @@ winget upgrade MikaiL.VoltDownloadManager
 ```
 
 WinGet downloads the setup and installs VDM without the setup's questions.
-
-### On Linux
-
-VDM runs on 64-bit Linux with a desktop session. It is tested on Ubuntu 24.04, Debian 12 and
-Fedora, with GNOME, KDE Plasma, Xfce and Cinnamon, on X11 and in Wayland sessions. Pick one
-of these files (up to version 0.2.4, their names end in `-experimental`, as in
-`...-linux-x86_64-experimental.deb`). From version 0.6.0, each also comes for 64-bit
-ARM computers, with `arm64` in place of `x86_64` (`...-linux-arm64.deb`); they are built and
-tested on GitHub's ARM machines. On ARM, VDM doesn't download gallery-dl itself (its author
-builds none for it): install it with your system's packages or pip.
-
-| File | What it is |
-|---|---|
-| `...-linux-x86_64.deb` | For Ubuntu, Debian, Mint and Pop!_OS: `sudo apt install ./<file>.deb`. It brings the libraries VDM needs. |
-| `...-linux-x86_64.rpm` | For Fedora, openSUSE and RHEL: `sudo dnf install ./<file>.rpm`. It brings the libraries VDM needs. |
-| `...-linux-x86_64.AppImage` | Runs on most distributions: make it executable (`chmod +x`) and run it. It updates itself in place (**Help → Check for updates**). |
-| `...-linux-x86_64.tar.gz` | The plain programs, for any distribution. |
-
-![VDM's main window on Ubuntu 24.04's GNOME desktop: the categories and a list of downloads, each with the desktop's icon for its type](images/main-linux.webp)
-*VDM on Ubuntu's GNOME desktop, with the desktop's own file icons.*
-
-Browser integration is set up by VDM itself at each start (the browsers installed then are found); add the extension as in [Browser integration](browser-integration.md). Firefox installed as a Snap (Ubuntu's) reaches VDM once you allow it; other Snap and Flatpak browsers can't (see [Flatpak and Snap browsers](browser-help.md#linux-sandbox)). The tray icon, Dark Mode support and Launch on startup work on GNOME (Ubuntu's), KDE Plasma, Xfce and Cinnamon. Running downloads show their progress on VDM's icon in docks that can show it, such as Ubuntu Dock and KDE Plasma's task manager, as on the Windows taskbar ([more](download-list.md#progress-on-the-taskbar-and-the-dock)).
-
-![The window that offers the browser extension on Linux: Google Chrome and Mozilla Firefox, each with Add the extension](images/browser-offer-linux.webp)
-*VDM finds the browsers installed and offers each one its extension.*
-
-In a Wayland session the windows go through XWayland or Wayland (below). Not there yet on Linux: screen
-readers (Orca) don't read VDM's windows; browsers installed as a Flatpak can't reach VDM (Firefox
-from Flathub may, through the desktop as the Snap does, but that isn't checked yet); and **View →
-Draw with → Vulkan** is a choice, OpenGL stays the default.
-
-In a Wayland session, VDM chooses its windows' system as it starts, the same way however it was started (its menu entry, the browser's helper, the session's autostart). Its windows run through XWayland where X11 programs look right: only X11 lets VDM open its menus and drop-down lists right under what you clicked (on Wayland they open where the compositor puts new windows, often the middle of the screen) and hide its window in the notification area. That is GNOME and KDE Plasma, which tell X11 programs the screen's scale, and any desktop whose screens aren't scaled. On a scaled screen where nothing tells X11 programs the scale (Hyprland, labwc, sway and other wlroots compositors), the compositor would scale VDM's windows up, blurry, so VDM uses Wayland's own windows there. **View → Window system** picks **X11 (XWayland)** or **Wayland** instead, from the next start, for every way VDM starts (**Automatic** goes back to VDM's choice); `VDM_WAYLAND=1` or `VDM_WAYLAND=0` decides for one start. If the system lacks a library X11 windows need (such as libxkbcommon-x11, which the .deb and .rpm bring but the AppImage and the tar.gz can't), VDM opens on Wayland instead; with no window system it can use, it names what's missing and the command that installs it.
-
-The windows are the ones described in this help, with the desktop's fonts, file icons and title
-bars:
-
-<!-- pictures -->
-
-- ![Add URL on Linux, with its address box](images/add-url-linux.webp)
-  *Add URL.*
-- ![A download's progress window on Linux: its speed, time left and connections](images/progress-linux.webp)
-  *A download's progress.*
-- ![Add torrent on Linux, with the torrent's files](images/add-torrent-linux.webp)
-  *Add torrent.*
-- ![The Scheduler on Linux](images/scheduler-linux.webp)
-  *The Scheduler.*
-- ![Options on its Connection page, on Linux](images/options-linux.webp)
-  *Options.*
-
-And on the other desktops it was checked on:
-
-<!-- pictures -->
-
-- ![VDM's main window on KDE Plasma](images/kde-main-linux.webp)
-  *KDE Plasma.*
-- ![VDM's main window on Cinnamon](images/cinnamon-main-linux.webp)
-  *Cinnamon.*
-- ![VDM's main window on Xfce](images/xfce-main-linux.webp)
-  *Xfce.*
-
-#### Uninstall on Linux {#uninstall-linux}
-
-`sudo apt remove voltdownloadmanager` (or `sudo dnf remove voltdownloadmanager`) removes the
-programs, and the small files that tell your browsers where VDM's helper is: the .deb and .rpm
-install those for everyone (in `/etc` and `/usr/lib`), for Chrome, Chromium, Edge, Brave, Vivaldi,
-Helium and Firefox (the Snap too), so VDM doesn't write them in your home folder. For the AppImage
-or the tar.gz, delete the file or the folder.
-
-What VDM keeps in your home folder stays, as with any package: your list and settings
-(`~/.local/share/voltdownloadmanager`), the AppImage's and the tar.gz's browser files, and
-those of the browsers that read them only there (Opera, Helium, Thorium, and Firefox's forks:
-Zen, LibreWolf, Floorp, Waterfox). A package can't remove those: it never touches
-home folders. Without VDM they lead nowhere, so the extension says it can't reach VDM. To remove
-them as well, run this as each user who used VDM, **before** uninstalling:
-
-```sh
-voltdownloadmanager-nmhost --unregister
-```
-
-(From the AppImage: `~/.local/share/voltdownloadmanager/browser-host/voltdownloadmanager-nmhost --unregister`.)
-Already uninstalled? This removes the same files:
-
-```sh
-find ~/.mozilla ~/.librewolf ~/.config -name com.voltdownloadmanager.host.json -delete 2>/dev/null
-```
-
-### On a Mac
-
-The macOS builds are fresh and still experimental: we haven't tried them on a Mac ourselves yet,
-so you'd be among the first. Please
-[tell us how it went](https://github.com/mikailhossenimran/voltdownloadmanager/issues/new/choose), good or bad.
-
-| File | What it is |
-|---|---|
-| `...-macos-arm64-experimental.dmg` | For a Mac with Apple Silicon (M1 or later: **Apple menu → About This Mac** shows a *Chip*). Open it and drag Volt Download Manager to Applications. macOS asks before its first start, because the app isn't notarized by Apple: right-click it and choose **Open** (on macOS 15 and later: **System Settings → Privacy & Security → Open Anyway**). |
-| `...-macos-x86_64-experimental.dmg` | The same, for a Mac with an Intel processor (About This Mac shows a *Processor*). |
-
-Browser integration is set up by VDM itself at each start (the browsers installed then are found); add the extension as in [Browser integration](browser-integration.md).
 
 ## Install with the setup
 
@@ -198,8 +98,8 @@ them (recommended)** gets every one that is missing. They download in the backgr
 downloaded until you press one. **Next** leaves them for later: the video window offers them when
 you first need them. The step is left out when they are all there. More in [Videos](video.md).
 
-![The setup's Video helpers step: yt-dlp and ffmpeg, each with its Install button, and Yes, download them (recommended)](images/help/first-helpers.webp)
-*Install one, or download them all at once; Next leaves them for later.*
+![The setup's Video helpers step: yt-dlp and ffmpeg, each with its Install button (or Installed)](images/help/first-helpers.webp)
+*Install what's missing (with neither, Yes, download them gets both); Next leaves them for later.*
 
 ## The main window
 
@@ -283,10 +183,6 @@ used, and how to make and share one.
 
 Closing the main window doesn't quit VDM. It hides in the notification area, and downloads, queues and schedules carry on. To make closing quit (a portable copy's folder can then be deleted), untick **Options → General → Keep running when closing the window**. If there is no icon for VDM at all — not in the notification area, nor behind the ^ hidden icons — the window minimizes to the taskbar instead, so downloads continue and there is a way back. An icon behind ^ can be clicked to bring the window back, and starting VDM again always does. On macOS the window closes into the Dock, as Mac apps' windows do: click VDM's icon in the Dock (or in the menu bar) to bring it back, and quit with **Cmd+Q** or **Volt Download Manager → Quit**.
 
-On Linux this needs a tray, which most desktops have (KDE Plasma, Xfce, Cinnamon, Ubuntu's GNOME or GNOME with the AppIndicator extension, waybar's tray). On a desktop without one (some tiling window managers), closing the window quits VDM, since there would be nowhere to bring it back from.
-
-![VDM's icon in the top bar of Ubuntu's GNOME, its menu open: Open Volt Download Manager, Add new download, Add batch download, Downloads in progress, Speed Limiter, Scheduler, the main queue, Options and Exit](images/tray-linux.webp)
-*The tray icon's menu on Ubuntu's GNOME.*
 
 - Click the tray icon to see what is downloading: a small panel over the icon lists each running download with its progress bar, how much has come of how much, its speed and the time left, and the progress window's **Pause** (then **Resume**; **Stop and save** for a live stream being recorded) and **Cancel** beside it. **Open Volt Download Manager** at its bottom brings the window back. Its **×**, **Esc**, a click elsewhere or another click on the icon closes it.
 - Double-click the tray icon to bring the window back straight away (Windows).

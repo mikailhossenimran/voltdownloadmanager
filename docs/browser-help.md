@@ -37,7 +37,6 @@ The browser started VDM's helper, but it stopped before answering. Security soft
 - Allow `voltdownloadmanager-nmhost.exe` (in VDM's folder) in your antivirus or anti-malware program.
 - Reinstall VDM to restore its files.
 - On Linux, with Firefox or Chromium installed as a Snap, see [Flatpak and Snap browsers](#linux-sandbox).
-- Uninstalled VDM on Linux? The .deb and .rpm take their browser files with them; the AppImage's and the tar.gz's stay in your home folder: [remove them](getting-started.md#uninstall-linux), and the extension too.
 
 ## VDM doesn't accept this copy of the extension {#forbidden}
 
