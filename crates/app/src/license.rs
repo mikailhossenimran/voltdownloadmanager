@@ -246,6 +246,11 @@ async fn ask(key: Option<&str>) -> Result<(lic::Answer, Entitlement), String> {
 /// At start: the kept licence is read now; the server is asked at once, then every six hours.
 pub fn start(rt: &tokio::runtime::Handle, ctx: &egui::Context) {
     let _ = state();
+    // An off-screen run (the screenshots, GitHub's runner) starts no trial on the licence
+    // server, unless VDM_LICENSE_ONLINE=1 asks it to (a check of the real flow).
+    if crate::offscreen() && std::env::var_os("VDM_LICENSE_ONLINE").is_none_or(|v| v != "1") {
+        return;
+    }
     let (rt2, ctx) = (rt.clone(), ctx.clone());
     rt.spawn(async move {
         loop {
