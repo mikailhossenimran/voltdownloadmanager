@@ -7,7 +7,7 @@ level-two headings. Answers link to the full help page. Built by tools/website/b
 
 ### Is Volt Download Manager free? {#is-it-free}
 
-The free version is, for good. It has no ads and no sign-up, and downloads with up to 4 connections, 2 at a time, video up to 720p and MP3 up to 128 kbps. Premium adds up to 32 connections and any number of downloads at once, video in 1080p, 2K, 4K and 8K, MP3 320 kbps and FLAC, playlists and channels, torrents, image galleries, Link grabber, queues and the scheduler, ZIP preview, remote control and every theme. It costs ৳49 a week, ৳149 a month or ৳999 a year, and every new install gets a 3-day trial first ([the plans](/#pricing)). The source stays open under the GNU General Public License, version 3.
+The free version is, for good. It has no ads and no sign-up, and downloads with up to 4 connections, 2 at a time, video up to 720p and MP3 up to 128 kbps. Premium adds up to 32 connections and any number of downloads at once, video in 1080p, 2K, 4K and 8K, MP3 320 kbps and FLAC, playlists and channels, torrents, image galleries, Link grabber, queues and the scheduler, ZIP preview, remote control and every theme. It costs ৳49 a week, ৳99 a month, ৳699 a year or ৳1499 once for life, and every new install gets a 3-day trial first ([the plans](/#pricing)). The source stays open under the GNU General Public License, version 3.
 
 ### Is it a copy or a crack of Internet Download Manager? {#is-it-idm}
 

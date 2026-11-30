@@ -767,7 +767,7 @@
 #. text in the Options window
 #. Options → Download panels: the size of the download button over videos, chosen under it (Automatic / Full / Compact)
 	Button size:	Button size:
-#. link (opens a web page) in premium.rs; text in premium.rs
+#. link (opens a web page) in premium.rs
 	Buy Premium on WhatsApp	Buy Premium on WhatsApp
 #. message or event log entry in the main window
 	by batch download	by batch download
@@ -3573,8 +3573,8 @@
 #. text in a dialog box
 #. window title when a server's HTTPS certificate is refused
 	Security Alert	Security Alert
-#. link (opens a web page) in premium.rs
-	See all plans on the website	See all plans on the website
+#. link (opens a web page) in premium.rs; text in premium.rs
+	See plans and prices	See plans and prices
 #. text in preview.rs
 #. the preview pane when no download is selected, under its title
 	Select a download to see its picture and details here.	Select a download to see its picture and details here.
@@ -5305,7 +5305,7 @@
 #. text in the Scheduler window
 	Wednesday	Wednesday
 #. text in premium.rs
-	Weekly \\u{9f3}49 \\u{b7} Monthly \\u{9f3}149 \\u{b7} Yearly \\u{9f3}999 \\u{b7} one PC per key	Weekly \\u{9f3}49 \\u{b7} Monthly \\u{9f3}149 \\u{b7} Yearly \\u{9f3}999 \\u{b7} one PC per key
+	Weekly, monthly, yearly and lifetime plans \\u{b7} one PC per key	Weekly, monthly, yearly and lifetime plans \\u{b7} one PC per key
 #. text in setup.rs
 #. title of the first start's setup window (the language, the video helpers, the browser extension)
 	Welcome to Volt Download Manager	Welcome to Volt Download Manager

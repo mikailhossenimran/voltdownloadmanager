@@ -131,17 +131,18 @@ impl Premium {
                 );
                 let lines = winui::paragraph(&p, o.x + 14.0, y, adds, ink, o.x + 456.0, 13.0);
                 y += 13.0 * lines as f32 + 12.0;
-                let prices = crate::i18n::t("Weekly \u{9f3}49 \u{b7} Monthly \u{9f3}149 \u{b7} Yearly \u{9f3}999 \u{b7} one PC per key");
-                winui::text(&p, o.x + 14.0, y, prices, ink);
+                // No prices here (they change on the website, never needing a new build).
+                let plans = crate::i18n::t("Weekly, monthly, yearly and lifetime plans \u{b7} one PC per key");
+                winui::text(&p, o.x + 14.0, y, plans, ink);
                 y += 20.0;
-                if winui::link(ui, &p, o.x + 14.0, y, "Buy Premium on WhatsApp", "premium-buy") && !crate::offscreen() {
-                    crate::launch::open(crate::license::BUY_URL);
+                if winui::link(ui, &p, o.x + 14.0, y, "See plans and prices", "premium-plans") && !crate::offscreen() {
+                    crate::launch::open(crate::license::PLANS_URL);
                 }
-                let buy_w = winui::text_width(&p, crate::i18n::t("Buy Premium on WhatsApp"));
-                if winui::link(ui, &p, o.x + 34.0 + buy_w, y, "See all plans on the website", "premium-plans")
+                let plans_w = winui::text_width(&p, crate::i18n::t("See plans and prices"));
+                if winui::link(ui, &p, o.x + 34.0 + plans_w, y, "Buy Premium on WhatsApp", "premium-buy")
                     && !crate::offscreen()
                 {
-                    crate::launch::open(crate::license::PLANS_URL);
+                    crate::launch::open(crate::license::BUY_URL);
                 }
                 y += 26.0;
 
