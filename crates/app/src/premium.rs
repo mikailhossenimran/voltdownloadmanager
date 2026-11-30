@@ -7,6 +7,76 @@ use egui::Context;
 use crate::dialogs::{Outcome, window};
 use crate::winui::{self, ButtonKind, r};
 
+/// The licence at the menu bar's far end (`o`, `width`: the bar's): "Free User | Upgrade →" in
+/// amber, "Premium · 7 days left" in green; true when clicked (the Premium window opens). Left
+/// out when the bar's titles (a long translation) would reach it.
+pub fn bar_pill(ui: &egui::Ui, o: egui::Pos2, width: f32) -> bool {
+    use egui::{Color32, Rect, Sense, pos2, vec2};
+    let p = ui.painter().clone();
+    let (label, on) = pill_text();
+    let tw = winui::text_width(&p, &label);
+    let (w, h) = (tw + 20.0, 16.0);
+    let x = o.x + width - w - 8.0;
+    let titles_end = crate::chrome::menus(&p)
+        .last()
+        .map_or(0.0, |(_, tx, tw, _)| o.x + tx + tw);
+    if x < titles_end + 12.0 {
+        return false;
+    }
+    let rc = winui::rect(Rect::from_min_size(pos2(x, o.y + 1.0), vec2(w, h)));
+    let resp = ui
+        .interact(rc, egui::Id::unique("vdm-premium-pill"), Sense::click())
+        .on_hover_cursor(egui::CursorIcon::PointingHand);
+    winui::expose(&resp, egui::Role::Button, &label, true, None);
+    let dark = ui.visuals().dark_mode;
+    let (bg, border, ink) = match (on, dark) {
+        (false, false) => (
+            Color32::from_rgb(0xff, 0xf3, 0xdc),
+            Color32::from_rgb(0xf0, 0xb4, 0x5a),
+            Color32::from_rgb(0x9a, 0x5b, 0x08),
+        ),
+        (false, true) => (
+            Color32::from_rgb(0x4a, 0x35, 0x12),
+            Color32::from_rgb(0xb7, 0x7d, 0x24),
+            Color32::from_rgb(0xff, 0xd3, 0x8a),
+        ),
+        (true, false) => (
+            Color32::from_rgb(0xe3, 0xf7, 0xea),
+            Color32::from_rgb(0x5c, 0xc0, 0x84),
+            Color32::from_rgb(0x12, 0x6b, 0x38),
+        ),
+        (true, true) => (
+            Color32::from_rgb(0x13, 0x3d, 0x24),
+            Color32::from_rgb(0x2f, 0x8f, 0x55),
+            Color32::from_rgb(0x9b, 0xe8, 0xb8),
+        ),
+    };
+    let fill = if resp.hovered() { border.gamma_multiply(0.35) } else { bg };
+    p.rect_filled(rc, 8.0, fill);
+    p.rect_stroke(rc, 8.0, egui::Stroke::new(1.0, border), egui::StrokeKind::Inside);
+    winui::text(&p, x + 10.0, o.y + 13.0, &label, ink);
+    winui::show_focus(ui, &resp, rc.expand(1.0));
+    resp.clicked()
+}
+
+/// The pill's words and whether Premium (or its trial) is on.
+fn pill_text() -> (String, bool) {
+    let (badge, on) = crate::license::badge();
+    if !on {
+        // i18n: the menu bar's far end in a free copy: opens the Premium window
+        return (crate::i18n::t("Free User | Upgrade \u{2192}").to_owned(), false);
+    }
+    let trial = crate::license::snapshot()
+        .entitlement
+        .is_some_and(|e| e.tier == vdm_tools::license::Tier::Trial);
+    if trial {
+        // i18n: the menu bar's far end during the trial; {badge} = "Premium trial · 3 days left"
+        let s = crate::i18n::fmt(crate::i18n::t("{badge} | Upgrade \u{2192}"), &[("badge", &badge)]);
+        return (s, true);
+    }
+    (badge, true)
+}
+
 /// The window: `feature` names the Premium feature that opened it, if one did.
 #[derive(Default)]
 pub struct Premium {
@@ -66,6 +136,12 @@ impl Premium {
                 y += 20.0;
                 if winui::link(ui, &p, o.x + 14.0, y, "Buy Premium on WhatsApp", "premium-buy") && !crate::offscreen() {
                     crate::launch::open(crate::license::BUY_URL);
+                }
+                let buy_w = winui::text_width(&p, crate::i18n::t("Buy Premium on WhatsApp"));
+                if winui::link(ui, &p, o.x + 34.0 + buy_w, y, "See all plans on the website", "premium-plans")
+                    && !crate::offscreen()
+                {
+                    crate::launch::open(crate::license::PLANS_URL);
                 }
                 y += 26.0;
 

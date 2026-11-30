@@ -498,6 +498,8 @@ enum Cmd {
     About,
     /// VDM: Help → Get Premium (or a Premium feature a free copy reached for: its name).
     Premium(Option<&'static str>),
+    /// VDM: a page of the website, or the WhatsApp chat to buy a key (the Premium menu).
+    OpenSite(&'static str),
     TellFriend,
     /// Help → Support VDM: the creator's GitHub Sponsors page in the browser.
     Support,
@@ -9754,6 +9756,11 @@ impl App {
             }
             Cmd::About => self.about = Some(crate::help::About),
             Cmd::Premium(feature) => self.premium = Some(crate::premium::Premium::new(feature)),
+            Cmd::OpenSite(url) => {
+                if !crate::offscreen() {
+                    crate::launch::open(url);
+                }
+            }
             Cmd::Support => crate::help::support(),
             Cmd::TellFriend => {
                 if self.tell_friend.is_none() {
@@ -10737,6 +10744,35 @@ impl App {
             ],
             // IDM's Help menu, ours (D-020): pages of the user guide (docs/); "Video downloads" stands
             // where IDM has "Grabber Help"; "Report a problem" where "Contact IDM Support";
+            // VDM: the licence: activate a key, the plans, buying one, the developer.
+            4 => vec![
+                I("&Activate license key...", Cmd::Premium(None), true, false),
+                I(
+                    "See &plans and prices",
+                    Cmd::OpenSite(crate::license::PLANS_URL),
+                    true,
+                    false,
+                ),
+                I(
+                    "&Buy a key on WhatsApp",
+                    Cmd::OpenSite(crate::license::BUY_URL),
+                    true,
+                    false,
+                ),
+                Sep,
+                I(
+                    "&How to activate a key",
+                    Cmd::OpenSite(crate::license::ACTIVATE_URL),
+                    true,
+                    false,
+                ),
+                I(
+                    "&Contact the developer",
+                    Cmd::OpenSite(crate::license::CONTACT_URL),
+                    true,
+                    false,
+                ),
+            ],
             // Keyboard shortcuts added; no Tip of the Day.
             _ => vec![
                 I("H&elp contents", Cmd::HelpPage("README.md"), true, false),
@@ -12076,6 +12112,10 @@ impl App {
                 self.give_keys(Pane::Bar);
             }
             self.open_menu = chrome::menubar_next(self.open_menu, event);
+        }
+        // VDM: the licence at the bar's far end ("Free User | Upgrade →").
+        if crate::premium::bar_pill(ui, o, w) {
+            self.premium = Some(crate::premium::Premium::new(None));
         }
         // A menu opened by Left or Right is drawn in the same pass as the one it replaces (a
         // second turn): on X11 the bar's menus share one window (chrome::popup), and a pass

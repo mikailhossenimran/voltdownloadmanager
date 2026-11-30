@@ -767,7 +767,7 @@
 #. text in the Options window
 #. Options → Download panels: the size of the download button over videos, chosen under it (Automatic / Full / Compact)
 	Button size:	Button size:
-#. link (opens a web page) in premium.rs
+#. link (opens a web page) in premium.rs; text in premium.rs
 	Buy Premium on WhatsApp	Buy Premium on WhatsApp
 #. message or event log entry in the main window
 	by batch download	by batch download
@@ -1795,6 +1795,9 @@
 #. text in debrid.rs
 #. Options → Accounts: a debrid account without premium (it can't unlock links)
 	free account: links need premium	free account: links need premium
+#. text in premium.rs
+#. the menu bar's far end in a free copy: opens the Premium window
+	Free User | Upgrade \\u{2192}	Free User | Upgrade \\u{2192}
 #. text in helpers.rs
 #. a promise in the helpers window: the helpers are free, official and checked
 	Free, official and checked	Free, official and checked
@@ -3570,6 +3573,8 @@
 #. text in a dialog box
 #. window title when a server's HTTPS certificate is refused
 	Security Alert	Security Alert
+#. link (opens a web page) in premium.rs
+	See all plans on the website	See all plans on the website
 #. text in preview.rs
 #. the preview pane when no download is selected, under its title
 	Select a download to see its picture and details here.	Select a download to see its picture and details here.
@@ -5490,6 +5495,9 @@
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 	{algorithm}: checked when the download finishes	{algorithm}: checked when the download finishes
+#. text in premium.rs
+#. the menu bar's far end during the trial; {badge} = "Premium trial · 3 days left"
+	{badge} | Upgrade \\u{2192}	{badge} | Upgrade \\u{2192}
 #. text in the Download video window
 #. the Download video window: Chrome 127 and later (and Edge, Brave) on Windows encrypt their cookies so only they can read them; {browser} = its name
 	{browser} keeps its cookies locked to itself on Windows, so yt-dlp can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	{browser} keeps its cookies locked to itself on Windows, so yt-dlp can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.
@@ -6653,11 +6661,18 @@ key	Up / Down	Up / Down
 menu	&About Volt Download Manager	&About Volt Download Manager
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Activate license key...	&Activate license key...
+#. menu command in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Add new download	&Add new download
 #. menu command in the main window
 #. View → Window system: VDM chooses the window system itself at each start
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Automatic	&Automatic
+#. menu command in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Buy a key on WhatsApp	&Buy a key on WhatsApp
 #. menu command in the main window
 #. View → Text: letters drawn the classic way, hinted to whole pixels (crisp, coarse on a dense screen)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -6667,6 +6682,9 @@ menu	&Classic	&Classic
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 menu	&Columns...	&Columns...
+#. menu command in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Contact the developer	&Contact the developer
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Copy	&Copy
@@ -6686,6 +6704,9 @@ menu	&Exit	&Exit
 #. View menu: submenu choosing the interface's own font and text size
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Font	&Font
+#. menu command in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&How to activate a key	&How to activate a key
 #. menu command in the main window
 #. verb: load downloads from a file
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -7082,6 +7103,9 @@ menu	S&top queue	S&top queue
 #. menu command in the main window
 #. command: opens this queue's schedule (when it starts and stops)
 menu	Schedule	Schedule
+#. menu command in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	See &plans and prices	See &plans and prices
 #. menu command in the main window; menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Select &all	Select &all
@@ -7170,21 +7194,6 @@ menu	Vulkan didn't start here: OpenGL draws	Vulkan didn't start here: OpenGL dra
 #. menu command in the main window
 #. View → Draw with: a greyed note; Vulkan draws the windows through a software renderer instead of a graphics card
 menu	Vulkan draws with a software renderer	Vulkan draws with a software renderer
-#. menu bar title in the main window (menus, toolbar, Categories pane)
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menubar	&Downloads	&Downloads
-#. menu bar title in the main window (menus, toolbar, Categories pane)
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menubar	&File	&File
-#. menu bar title in the main window (menus, toolbar, Categories pane)
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menubar	&Help	&Help
-#. menu bar title in the main window (menus, toolbar, Categories pane)
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menubar	&Tasks	&Tasks
-#. menu bar title in the main window (menus, toolbar, Categories pane)
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menubar	&View	&View
 #. text in preview.rs
 #. noun: title of the side pane beside the download list that shows the selected download's picture and details (#1368)
 pane	Preview	Preview

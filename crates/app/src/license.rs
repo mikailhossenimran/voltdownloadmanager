@@ -18,6 +18,10 @@ pub const FREE_MAX_AUDIO_KBPS: u32 = 128;
 /// The themes a free copy offers.
 pub const FREE_THEMES: [&str; 2] = ["classic", "native"];
 /// Where to buy (WhatsApp, the owner's number, as on mikaillab.com).
+/// The website's plans, how to activate a key, and the developer's contacts.
+pub const PLANS_URL: &str = "https://vdm.mikaillab.com/#pricing";
+pub const ACTIVATE_URL: &str = "https://vdm.mikaillab.com/#activate";
+pub const CONTACT_URL: &str = "https://vdm.mikaillab.com/#contact";
 pub const BUY_URL: &str = "https://wa.me/8801730524440?text=Hi%2C%20I%20want%20to%20buy%20Volt%20Download%20Manager%20Premium.";
 
 /// The licence as last known.
