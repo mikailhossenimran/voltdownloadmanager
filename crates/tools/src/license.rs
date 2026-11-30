@@ -1,5 +1,5 @@
 //! VDM: the licence (Premium) check against VDM's licence server (vdm-license.mikaillab.com,
-//! `D:\My Projects\VDM License Server`). The server decides free, trial (3 days, once per PC)
+//! the VDM License Server folder beside this repository). The server decides free, trial (3 days, once per PC)
 //! or premium (a key bound to this PC) and answers a token signed with its Ed25519 key; the
 //! public half is pinned here, so an answer can't be forged, and the app keeps the last token to
 //! stay premium offline until the token's offline limit.

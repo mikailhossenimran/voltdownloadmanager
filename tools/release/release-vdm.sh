@@ -7,13 +7,14 @@
 # Publishes to Cloudflare R2 (dl.mikaillab.com/vdm), not GitHub Releases.
 # Version: [workspace.package] version in Cargo.toml; notes: its "## [X.Y.Z]" section of
 # CHANGELOG.md. Signs SHA256SUMS.txt and ffmpeg-builds.txt with VDM's release key, kept
-# OUTSIDE the repository (GNUPGHOME, default D:/My Projects/_vdm-secrets/gnupg).
+# OUTSIDE the repository (GNUPGHOME, default ../_vdm-secrets/gnupg beside the repository).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 FPR="9BCF08519A966D0A2463CA44B955B5CB8D346786"
-export GNUPGHOME="${GNUPGHOME:-/d/My Projects/_vdm-secrets/gnupg}"
+# The secrets folder sits beside this repository (moves with it).
+export GNUPGHOME="${GNUPGHOME:-$(cd "$ROOT/.." && pwd)/_vdm-secrets/gnupg}"
 export PATH="$HOME/.cargo/bin:/c/Program Files/CMake/bin:$LOCALAPPDATA/bin/NASM:/c/Program Files/LLVM/bin:$PATH"
 export LIBCLANG_PATH="C:/Program Files/LLVM/bin" CMAKE_GENERATOR="Visual Studio 17 2022"
 MAKENSIS="/c/Program Files (x86)/NSIS/makensis.exe"
