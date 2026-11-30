@@ -5472,6 +5472,9 @@
 #. text in zippreview.rs
 #. title of the window that lists the files inside a ZIP on its server, to tick those to download (#1775)
 	Zip preview	Zip preview
+#. text in a dialog box
+#. tooltip of Download File Info's greyed Preview button in the free version
+	Zip preview is a Premium feature (Help, Get Premium)	Zip preview is a Premium feature (Help, Get Premium)
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 	ZIP, 7Z, RAR, TAR, GZ and XZ; a split archive (.part1.rar, .7z.001) once\nevery volume is in. A file there already is kept: the new one is numbered.	ZIP, 7Z, RAR, TAR, GZ and XZ; a split archive (.part1.rar, .7z.001) once\nevery volume is in. A file there already is kept: the new one is numbered.
