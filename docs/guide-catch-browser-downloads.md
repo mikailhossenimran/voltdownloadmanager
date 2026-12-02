@@ -29,7 +29,7 @@ Once it is set up, a download link goes like this:
 
 ## In Chrome, Edge, Brave, Opera or Vivaldi
 
-1. Open the extension's page in the Chrome Web Store, [Volt Download Manager](https://chromewebstore.google.com/detail/volt-download-manager/nohbbkcmjcipcgehinijiolbcpjopjnc), and click **Add to Chrome**. In Edge the button is **Get**, and Edge first asks to **Allow extensions from other stores**: click **Allow**.
+1. Open the extension's page in the Chrome Web Store, [Volt Download Manager](https://chromewebstore.google.com/detail/volt-download-manager/anohbfdfokjmdjmoheiomkjiefcpdpge), and click **Add to Chrome**. In Edge the button is **Get**, and Edge first asks to **Allow extensions from other stores**: click **Allow**.
 2. The browser asks to confirm: click **Add extension**. It keeps the extension up to date.
 3. Go to a web page and click a download link, for example a ZIP or an EXE: VDM opens **Download File Info**. Click **Start Download**.
 

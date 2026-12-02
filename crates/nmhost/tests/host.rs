@@ -10,7 +10,7 @@ use std::sync::mpsc;
 use std::time::Duration;
 
 const HOST: &str = env!("CARGO_BIN_EXE_voltdownloadmanager-nmhost");
-const CALLER: &str = "chrome-extension://oogbclbbninliongijffeeggalppliok/";
+const CALLER: &str = "chrome-extension://nohbbkcmjcipcgehinijiolbcpjopjnc/";
 const UA: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/141.0.0.0 Safari/537.36";
 
 /// A data folder of its own, with the app's Options as `settings` (downloads.json).
@@ -307,15 +307,15 @@ fn zen_and_helium_alone_are_registered() {
     // Both copies of the extension connect: the Chrome Web Store's and the app folder's.
     let origins = manifest(&helium_hosts)["allowed_origins"].clone();
     for id in [
+        "anohbfdfokjmdjmoheiomkjiefcpdpge",
         "nohbbkcmjcipcgehinijiolbcpjopjnc",
-        "oogbclbbninliongijffeeggalppliok",
     ] {
         let origin = serde_json::json!(format!("chrome-extension://{id}/"));
         assert!(origins.as_array().unwrap().contains(&origin), "{origins}");
     }
     // #685: Helium offers the store's extension at its next start, from its own folder, through
     // its own services (its name for the store; Google's answers it "no update").
-    let offer = helium.join("External Extensions/nohbbkcmjcipcgehinijiolbcpjopjnc.json");
+    let offer = helium.join("External Extensions/anohbfdfokjmdjmoheiomkjiefcpdpge.json");
     let offered: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(&offer).unwrap()).unwrap();
     assert_eq!(

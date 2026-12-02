@@ -31,7 +31,7 @@ const TIMEOUT_MS = 8000;
 const MAX_PAGES = 10;
 
 export const REPO = "mikailhossenimran/voltdownloadmanager";
-export const CWS_ID = "nohbbkcmjcipcgehinijiolbcpjopjnc";
+export const CWS_ID = "anohbfdfokjmdjmoheiomkjiefcpdpge";
 const RELEASES = `https://api.github.com/repos/${REPO}/releases?per_page=100&page=`;
 const AMO_API = "https://addons.mozilla.org/api/v5/addons/addon/volt-download-manager/";
 const CWS_PAGE = `https://chromewebstore.google.com/detail/volt-download-manager/${CWS_ID}?hl=en`;

@@ -4428,7 +4428,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     const en = JSON.parse(fs.readFileSync(path.join(root, "extension", "_locales", "en", "messages.json"), "utf8"));
     const want = firefox
       ? { text: en.popup_by_hand_firefox.message, link: en.popup_store_firefox.message, href: "https://addons.mozilla.org/firefox/addon/volt-download-manager/" }
-      : { text: en.popup_by_hand.message, link: en.popup_store_chrome.message, href: "https://chromewebstore.google.com/detail/volt-download-manager/nohbbkcmjcipcgehinijiolbcpjopjnc" };
+      : { text: en.popup_by_hand.message, link: en.popup_store_chrome.message, href: "https://chromewebstore.google.com/detail/volt-download-manager/anohbfdfokjmdjmoheiomkjiefcpdpge" };
     const p = await t.session.tab(`${t.session.base}popup.html`);
     try {
       if (p.viewport) await p.viewport(400, 548);

@@ -29,7 +29,7 @@ STORES_FILE = CONTENT / "stores.json"
 RATINGS_FILE = CONTENT / "ratings.json"
 DOWNLOADS_FILE = CONTENT / "downloads.json"
 
-CWS_ID = "nohbbkcmjcipcgehinijiolbcpjopjnc"
+CWS_ID = "anohbfdfokjmdjmoheiomkjiefcpdpge"
 CWS_PAGE = f"https://chromewebstore.google.com/detail/volt-download-manager/{CWS_ID}?hl=en"
 AMO_API = "https://addons.mozilla.org/api/v5/addons/addon/volt-download-manager/"
 UA = "voltdownloadmanager-site-build"

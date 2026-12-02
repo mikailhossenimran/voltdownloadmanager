@@ -55,7 +55,7 @@ REPO = "https://github.com/mikailhossenimran/voltdownloadmanager"
 AMO = "https://addons.mozilla.org/firefox/addon/volt-download-manager/"
 # The extension's listing in the Chrome Web Store (crates/ipc/src/extension.rs STORE_ID), for
 # Chrome, Edge, Brave, Opera and Vivaldi: {{CWS}} in pages; <!--@stores--> is both buttons.
-CWS = "https://chromewebstore.google.com/detail/volt-download-manager/nohbbkcmjcipcgehinijiolbcpjopjnc"
+CWS = "https://chromewebstore.google.com/detail/volt-download-manager/anohbfdfokjmdjmoheiomkjiefcpdpge"
 # The creator's GitHub Sponsors page: the header, the footer and the home page's Support VDM
 # (the app's Help menu and About, the extension's popup and .github/FUNDING.yml point there too).
 SPONSORS = "https://github.com/mikailhossenimran/voltdownloadmanager"
@@ -589,9 +589,9 @@ def stores_asof() -> str:
 
 
 def store_buttons() -> str:
-    """Both stores' buttons side by side, each with its rating and users: Firefox's, then the
-    Chrome Web Store's; the day the figures were read under them."""
-    return f'<div class="store-set"><div class="store-btns">{store_pick("firefox")}{store_pick("chrome")}</div>{stores_asof()}</div>'
+    """The Chrome Web Store's button with its rating and users (VDM: not on addons.mozilla.org
+    yet, so no Firefox button); the day the figures were read under it."""
+    return f'<div class="store-set"><div class="store-btns">{store_pick("chrome")}</div>{stores_asof()}</div>'
 
 
 def header(section: str = "") -> str:
@@ -1824,7 +1824,7 @@ def fill(text: str) -> str:
     for k in ("stars", "forks", "issues", "watchers"):
         text = text.replace("{{" + k.upper() + "}}", STATS.get(k, "–"))
     text = text.replace("<!--@split-->", split_button()).replace("<!--@gh-->", gh_pill("btn btn-ghost btn-big gh-big"))
-    text = text.replace("<!--@stores-->", store_buttons()).replace("<!--@amo-->", store_pick("firefox"))
+    text = text.replace("<!--@stores-->", store_buttons()).replace("<!--@amo-->", "")
     text = text.replace("<!--@cws-->", store_pick("chrome")).replace("<!--@stores-asof-->", stores_asof())
     # Our own rating in the structured data only where the page shows it (rate_sheet).
     software_ld = dict(SOFTWARE_LD)

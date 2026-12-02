@@ -26,7 +26,7 @@ For developers, Firefox can also load the add-on by hand: in `about:debugging`, 
 
 ### Chrome, Edge, Brave, Opera and Vivaldi
 
-Install the extension from its page in the Chrome Web Store, [Volt Download Manager](https://chromewebstore.google.com/detail/volt-download-manager/nohbbkcmjcipcgehinijiolbcpjopjnc): click **Add to Chrome**. In Edge the button is **Get**: Edge first asks to **Allow extensions from other stores** (click **Allow**), then **Add extension**. The browser keeps it updated. VDM's **Add Volt Download Manager to your browser** window opens that page in each browser for you, and Chrome may offer it by itself at its next start once VDM is installed.
+Install the extension from its page in the Chrome Web Store, [Volt Download Manager](https://chromewebstore.google.com/detail/volt-download-manager/anohbfdfokjmdjmoheiomkjiefcpdpge): click **Add to Chrome**. In Edge the button is **Get**: Edge first asks to **Allow extensions from other stores** (click **Allow**), then **Add extension**. The browser keeps it updated. VDM's **Add Volt Download Manager to your browser** window opens that page in each browser for you, and Chrome may offer it by itself at its next start once VDM is installed.
 
 To load it by hand instead (a browser that can't use the store, or a build of your own): its files are in the `extension` folder where VDM is installed: `%LOCALAPPDATA%\Programs\Volt Download Manager\extension` if you installed it for yourself, or `Program Files\Volt Download Manager\extension` if you installed it for everyone. Every release also has them as their own download, `...-extension-chromium.zip` (unzip it first).
 

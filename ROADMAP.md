@@ -204,7 +204,7 @@ Everything below ships together, in version 0.5.0.
 - ✅ Streams whose address doesn't end in .m3u8 or .mpd, served as plain text, are found too: by
   the button over the video, the right-click menu and the media list, read only when asked
   ([#171](https://github.com/mikailhossenimran/voltdownloadmanager/issues/171))
-- ✅ The extension in the [Chrome Web Store](https://chromewebstore.google.com/detail/volt-download-manager/nohbbkcmjcipcgehinijiolbcpjopjnc): **Add to Chrome** beside **Add to Firefox**
+- ✅ The extension in the [Chrome Web Store](https://chromewebstore.google.com/detail/volt-download-manager/anohbfdfokjmdjmoheiomkjiefcpdpge): **Add to Chrome** beside **Add to Firefox**
   on the website, in the help, the FAQ and the README; VDM's **Add Volt Download Manager to
   your browser** window opens the store in Chrome, Edge, Brave, Opera and Vivaldi, with the
   manual install as the fallback
