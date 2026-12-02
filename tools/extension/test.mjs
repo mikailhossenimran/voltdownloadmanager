@@ -2913,8 +2913,8 @@ function videoButton({ stored = {}, location, iframes, videos, subframe = false,
       },
       removeEventListener() {},
       setAttribute() {},
-      append(c) {
-        el.appendChild(c);
+      append(...cs) {
+        for (const c of cs) el.appendChild(c);
       },
       appendChild(c) {
         c.parentNode = el;
@@ -3027,6 +3027,8 @@ function videoButton({ stored = {}, location, iframes, videos, subframe = false,
     window: win,
     document: doc,
     matchMedia: (q) => ({ matches: Boolean(fullscreenMedia && String(q).includes("fullscreen")), addEventListener() {} }),
+    // The button's fixed markup is parsed (video.js): the fake page's nodes come from querySelector.
+    DOMParser: class { parseFromString() { return { body: { childNodes: [] } }; } },
     getComputedStyle: () => ({ visibility: "visible", display: "block", opacity: "1" }),
     requestAnimationFrame: (f) => (frames.set(++frameId, f), frameId),
     cancelAnimationFrame: (id) => frames.delete(id),
@@ -3546,7 +3548,8 @@ function videoButton({ stored = {}, location, iframes, videos, subframe = false,
   const keys = source.slice(source.indexOf('shadow.addEventListener("keydown"'), source.indexOf("// The main part: a click downloads"));
   assert.equal(keys.match(/e\.stopPropagation\(\)/g).length, 5, "Escape (the menu, the button), Enter and Space, the arrows, ↓ on the button: not the page's too");
   assert.ok(fn("spot").includes("if (menuOpen && auto.v === video && auto.at) return auto.at;"), "spot: still while its menu is open");
-  assert.equal(source.match(/innerHTML/g).length, 1, "markup only for the fixed parts");
+  assert.ok(!/innerHTML/.test(source), "no innerHTML (addons.mozilla.org's linter)");
+  assert.equal(source.match(/new DOMParser\(\)/g).length, 1, "markup only for the fixed parts, parsed once");
   assert.ok(!/insertAdjacentHTML|outerHTML|setInterval/.test(source));
   assert.ok(/send\(\{ type: "video-pick", token: l\.token, choice: i \}\)/.test(fn("pick")), "a pick: the token and the row's number");
   assert.equal(source.split('"video-lookup"').length, 2, "one lookup message");
