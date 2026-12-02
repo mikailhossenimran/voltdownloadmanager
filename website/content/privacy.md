@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
-description: What Volt Download Manager, its browser extension and this website do with your data: the app and extension collect nothing; the website counts visits with Statcounter and keeps star ratings without your IP address.
-lede: Short version: the Volt Download Manager app and its browser extension don't collect anything about you. No accounts, no analytics, no telemetry, no ads. This website counts its visits with Statcounter, and if you rate VDM there, it keeps your stars with a code made from your IP address, never the address itself.
+description: What Volt Download Manager, its browser extension and this website do with your data: the extension collects nothing; the app checks its licence with our server (a hashed PC id, the PC's name, the version, a key you enter) and nothing else; the website counts visits with Statcounter and keeps star ratings without your IP address.
+lede: Short version: the browser extension collects nothing. The Volt Download Manager app collects nothing about what you download; to check its licence (free, trial or Premium) it sends our licence server a hashed id of your PC, the PC's name, the app's version and a key if you enter one. No accounts, no analytics, no telemetry, no ads. This website counts its visits with Statcounter, and if you rate VDM there, it keeps your stars with a code made from your IP address, never the address itself.
 fine: Last updated {{TODAY}} · applies to the app, the browser extension and vdm.mikaillab.com
 priority: 0.4
 ---
@@ -10,7 +10,8 @@ priority: 0.4
 
 ## In short
 
-- The app and the extension **send nothing about you to us**. We don't run servers that could receive it.
+- The **extension sends nothing** to us. The **app** sends our **licence server** only what it needs to check your licence: a hashed id of your PC, the PC's name, the app's version, and the key if you enter one ([details](#the-licence-check)). Never your downloads, files or browsing.
+- If you **buy Premium**, we keep the name, phone number, email and payment reference you give us, to send and support your key.
 - This **website** counts visits with **Statcounter**, which sets a cookie and sees your IP address; it runs only on the website, never in the app.
 - If you **rate VDM on the website**, we keep your stars and a salted hash of your IP address (never the address itself), so that you can change your rating instead of adding another; **Cloudflare Turnstile** checks that a person is rating.
 - The app talks to **the servers you download from**, to **GitHub** to check for updates when it starts (you can turn that off), and to GitHub again for **yt-dlp and ffmpeg** if you download videos.
@@ -20,7 +21,7 @@ priority: 0.4
 
 </div>
 
-Volt Download Manager ("VDM") is free, open-source software made by Mikail Hossain Imran. Because its whole source code is public at [github.com/mikailhossenimran/voltdownloadmanager]({{REPO}}), you don't have to take this page's word for it: every network connection described here can be checked in the code.
+Volt Download Manager ("VDM") is open-source software with a free version and a paid Premium, made by Mikail Hossain Imran. Because its whole source code is public at [github.com/mikailhossenimran/voltdownloadmanager]({{REPO}}), you don't have to take this page's word for it: every network connection described here can be checked in the code.
 
 ## The app
 
@@ -32,7 +33,8 @@ Your download list, settings, logins you save in **Sites Logins**, the history o
 
 - **The servers you download from.** To download a file, VDM connects to the server that holds it and sends what any browser would: the request, and the cookies, referrer and browser identification the extension passed along, so downloads that need you to be signed in keep working. Those servers see your IP address, as they would if your browser downloaded the file.
 - **Your proxy**, if you set one in **Options → Proxy / Socks**, and your network's proxy auto-config script, if you point VDM at one.
-- **GitHub, to check for updates.** Each time it starts, and once a day while it stays open, VDM asks GitHub's public API for the latest release of VDM (`api.github.com/repos/mikailhossenimran/voltdownloadmanager/releases/latest`). The request carries VDM's version in its User-Agent and nothing else. Turn the check off in **Help → Check for updates** (**Check for updates at every start**). If you choose **Update now**, VDM downloads the new version's file and its signed checksum list from the same GitHub release. GitHub's own privacy statement applies to these requests.
+- **Our download server, to check for updates.** Each time it starts, and once a day while it stays open, VDM reads the latest release's details from `dl.mikaillab.com/vdm/latest.json` (stored on Cloudflare R2). The request carries VDM's version in its User-Agent and nothing else. Turn the check off in **Help → Check for updates** (**Check for updates at every start**). If you choose **Update now**, VDM downloads the new version's file and its signed checksum list from the same place. Cloudflare's privacy policy applies to these requests.
+- **Our licence server**, to know whether this copy is free, in its trial or Premium: see [The licence check](#the-licence-check).
 - **GitHub, for video helpers.** If you use **Download video from a page**, VDM downloads yt-dlp (and ffmpeg, if you want merged qualities) from their official GitHub releases, checks them, and once per session asks GitHub whether yt-dlp has a newer release. yt-dlp then talks to the video site you asked for, as your browser would.
 - **GitHub, after a crash.** When VDM crashes or freezes, the report window may download that version's debugging symbols from VDM's GitHub release, so the report can say where in VDM's code it happened, and asks GitHub's search whether the same problem was reported already. The search carries only the report's signature, the kind of problem and the name of the function in VDM's code (such as `freeze in voltdownloadmanager::winui::combo_edit`). The report itself goes nowhere unless you send it.
 - **Torrent peers and trackers.** When you download a torrent, VDM connects to the trackers listed in the torrent, to the BitTorrent DHT network and to other peers, who see your IP address and which pieces you have. To accept connections it may ask your router to open a port (UPnP). This is how BitTorrent works; it ends when the torrent stops.
@@ -50,7 +52,22 @@ From version 0.5.0, only if you choose them:
 
 The server's country that **Download File Info** and the progress window show comes from a table inside VDM: no address is sent anywhere to look it up.
 
-VDM has **no analytics, no automatic crash reporting, no telemetry and no advertising** (a crash report goes only where you send it yourself). It never sends us your download list, the addresses you download, or anything else.
+VDM has **no analytics, no automatic crash reporting, no telemetry and no advertising** (a crash report goes only where you send it yourself). Apart from the licence check below, it never sends us anything: not your download list, the addresses you download, your files or your browsing.
+
+### The licence check
+
+VDM has a free version and a paid Premium (with a 3-day trial on each new PC). To know which one this copy is, the app asks our licence server, `vdm-license.mikaillab.com` (a Cloudflare Worker with a Cloudflare D1 database), when it starts and every six hours while it runs, and when you enter a key. Each check sends:
+
+- **A PC id**: a SHA-256 hash of your motherboard's identifiers (its SMBIOS UUID and serial number), or of Windows' machine id where those are missing. The identifiers themselves never leave your PC; the hash lets one key work on the PCs it's for, and gives each PC one trial, even after Windows is reinstalled.
+- **The PC's name** (as set in Windows, for example `DESKTOP-ABC123`), so that a buyer moving to a new PC can tell us which one to free.
+- **VDM's version.**
+- **The licence key**, only if you enter one.
+
+The server answers with a signed licence (free, trial or Premium and until when), which VDM keeps in its data folder so it keeps working offline for a few days. The server keeps, per PC: the hashed id, the name, when its trial started and ended, when it last checked and its version; per key: the PCs it's on (hashed id and name), and the PCs removed from it with their dates. Trial records are kept so a PC gets its trial once; key records as long as the key exists. Cloudflare, which runs the server, sees your IP address with each check, under its own privacy policy; we don't store it.
+
+**If you buy Premium**, you give us (on WhatsApp, by phone or by email) your name, phone number, email address and payment reference. We keep them with your key to send it, to move it to a new PC and to answer you. Your key is sent by email through **Brevo**, our email provider. We never sell or share this information.
+
+To have your records deleted, write to [contact@mikaillab.com](mailto:contact@mikaillab.com) from the email or phone number you bought with. Deleting a key's records ends its Premium.
 
 ### Reporting a problem
 
