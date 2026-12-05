@@ -589,9 +589,9 @@ def stores_asof() -> str:
 
 
 def store_buttons() -> str:
-    """The Chrome Web Store's button with its rating and users (VDM: not on addons.mozilla.org
-    yet, so no Firefox button); the day the figures were read under it."""
-    return f'<div class="store-set"><div class="store-btns">{store_pick("chrome")}</div>{stores_asof()}</div>'
+    """Both stores' buttons side by side, each with its rating and users: Firefox's, then the
+    Chrome Web Store's; the day the figures were read under them."""
+    return f'<div class="store-set"><div class="store-btns">{store_pick("firefox")}{store_pick("chrome")}</div>{stores_asof()}</div>'
 
 
 def header(section: str = "") -> str:
@@ -1824,7 +1824,7 @@ def fill(text: str) -> str:
     for k in ("stars", "forks", "issues", "watchers"):
         text = text.replace("{{" + k.upper() + "}}", STATS.get(k, "–"))
     text = text.replace("<!--@split-->", split_button()).replace("<!--@gh-->", gh_pill("btn btn-ghost btn-big gh-big"))
-    text = text.replace("<!--@stores-->", store_buttons()).replace("<!--@amo-->", "")
+    text = text.replace("<!--@stores-->", store_buttons()).replace("<!--@amo-->", store_pick("firefox"))
     text = text.replace("<!--@cws-->", store_pick("chrome")).replace("<!--@stores-asof-->", stores_asof())
     # Our own rating in the structured data only where the page shows it (rate_sheet).
     software_ld = dict(SOFTWARE_LD)
