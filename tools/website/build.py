@@ -612,6 +612,8 @@ def header(section: str = "") -> str:
       </nav>
       <div class="top-actions">
         <!--@langs-->
+        <!-- Nine-dot menu: one shared copy for every MikailLab site. The markup inside is only the fallback. -->
+        <mikail-apps>
         <div class="app-switch" id="appSwitch">
           <button class="icon-btn app-switch-btn" id="appSwitchBtn" type="button" aria-label="Switch between our services" aria-expanded="false" aria-controls="appSwitchPanel" title="Our services">
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="15" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="15" cy="15" r="1.6"/></svg>
@@ -625,6 +627,8 @@ def header(section: str = "") -> str:
             </div>
           </div>
         </div>
+        </mikail-apps>
+        <script src="https://apps.mikaillab.com/switcher.js" async></script>
         <button class="icon-btn theme" type="button" aria-label="Switch between light and dark" title="Light / dark">
           <svg class="for-light-i" aria-hidden="true"><use href="#i-moon"/></svg><svg class="for-dark-i" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>

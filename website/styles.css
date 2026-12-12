@@ -1622,6 +1622,8 @@ html[lang|="it"] .said-tr[data-same="it"], html[lang|="tr"] .said-tr[data-same="
 :lang(ar) body, :lang(fa) body { font-family: var(--font), "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", sans-serif; }
 
 /* MikailLab's 9-dot app switcher (same list on every MikailLab site: mikaillab-portfolio/data/brand.ts). */
+/* Only the fallback: <mikail-apps> replaces it (its look is set in Master Admin); the dots take the board's ink. */
+mikail-apps { --mikail-apps-dot: var(--on-board); display: inline-flex; }
 .app-switch { position: relative; }
 .icon-btn.app-switch-btn svg { width: 18px; height: 18px; fill: currentColor; }
 .app-switch-panel {
