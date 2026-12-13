@@ -11,7 +11,12 @@ import assert from "node:assert/strict";
 const root = new URL("../../", import.meta.url);
 const out = new URL("target/extension/", root);
 const cargo = readFileSync(new URL("Cargo.toml", root), "utf8");
-const version = cargo.match(/^version\s*=\s*"([^"]+)"/m)[1];
+const app = cargo.match(/^version\s*=\s*"([^"]+)"/m)[1];
+// The extension's own, newer patch number, if it has one (pack.ps1).
+const ownFile = new URL("extension/version.txt", root);
+const own = existsSync(ownFile) ? readFileSync(ownFile, "utf8").trim() : app;
+const parts = (v) => v.split(".").map(Number);
+const version = parts(own)[0] === parts(app)[0] && parts(own)[1] === parts(app)[1] && parts(own)[2] > parts(app)[2] ? own : app;
 const ipc = readFileSync(new URL("crates/ipc/src/extension.rs", root), "utf8");
 const unpackedId = ipc.match(/UNPACKED_ID: &str = "([a-p]{32})"/)[1];
 const firefoxId = ipc.match(/FIREFOX_ID: &str = "([^"]+)"/)[1];
@@ -32,6 +37,7 @@ for (const kind of ["chromium", "chrome-store", "firefox", "safari"]) {
     m.action && m.action.default_popup,
     ...Object.values(m.icons),
     ...m.content_scripts.flatMap((c) => c.js),
+    "mikail-apps.js",
   ].filter(Boolean);
   for (const f of files) assert.ok(existsSync(new URL(f, dir)), `${kind}: ${f} is there`);
   assert.ok(existsSync(new URL("_locales/en/messages.json", dir)), `${kind}: English texts`);

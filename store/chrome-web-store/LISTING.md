@@ -2,7 +2,7 @@
 
 Everything the Chrome Web Store Developer Dashboard asks for, ready to paste.
 
-- **Package to upload:** `target/extension/vdm-chrome-store.zip`
+- **Package to upload (1.0.1):** `target/extension/vdm-chrome-store.zip`
   (built by `powershell -File tools/extension/pack.ps1`; the store refuses a manifest with
   `"key"`, so this copy has none).
 - **Pictures:** `screenshot-1.png` … `screenshot-4.png` (1280×800) and `promo-small.png`
@@ -56,7 +56,7 @@ on the same computer, and show that app's downloads in the toolbar popup.
 | Permission | Why it is needed |
 |---|---|
 | `downloads` | To take over a download the browser starts and hand it to the desktop app (and give it back to the browser when the app isn't running), and to list it in the popup. |
-| `nativeMessaging` | The only way the extension talks to the Volt Download Manager desktop app on the same computer. Nothing is sent anywhere else. |
+| `nativeMessaging` | The only way the extension talks to the Volt Download Manager desktop app on the same computer. No download information is sent anywhere else. |
 | `contextMenus` | Adds "Download with Volt Download Manager" to the right-click menu of links, pictures, videos and sounds. |
 | `cookies` | Passes a site's own sign-in cookies for a download to the desktop app, so files behind a sign-in download as they would in the browser. Only for the download being handed over. |
 | `storage` | Keeps the extension's own settings (which file types to catch, sites to skip, the button's size and place). |
@@ -66,7 +66,7 @@ on the same computer, and show that app's downloads in the toolbar popup.
 | `proxy` | Reads the browser's proxy setting so the desktop app downloads through the same proxy. It never changes it. |
 | Host permission `<all_urls>` | Downloads and videos can come from any site; the content scripts show the Download video button on any page with a video. |
 
-**Remote code:** No, the extension does not use remote code. All code is in the package.
+**Remote code:** No, the extension does not use remote code. All code is in the package. (When the user opens the nine-dot menu, it loads a JSON list of our products and their icons from apps.mikaillab.com; no script.)
 
 **Data usage:** The extension does not collect or sell user data. It passes download information
 (the file's address, its page and its cookies) only to the desktop app on the same computer, to

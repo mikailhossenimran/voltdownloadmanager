@@ -10,13 +10,13 @@ priority: 0.4
 
 ## In short
 
-- The **extension sends nothing** to us. The **app** sends our **licence server** only what it needs to check your licence: a hashed id of your PC, the PC's name, the app's version, and the key if you enter one ([details](#the-licence-check)). Never your downloads, files or browsing.
+- The **extension sends nothing about you** to us; only if you open its nine-dot menu does it load the list of our other products from our site. The **app** sends our **licence server** only what it needs to check your licence: a hashed id of your PC, the PC's name, the app's version, and the key if you enter one ([details](#the-licence-check)). Never your downloads, files or browsing.
 - If you **buy Premium**, we keep the name, phone number, email and payment reference you give us, to send and support your key.
 - This **website** counts visits with **Statcounter**, which sets a cookie and sees your IP address; it runs only on the website, never in the app.
 - If you **rate VDM on the website**, we keep your stars and a salted hash of your IP address (never the address itself), so that you can change your rating instead of adding another; **Cloudflare Turnstile** checks that a person is rating.
 - The app talks to **the servers you download from**, to **GitHub** to check for updates when it starts (you can turn that off), and to GitHub again for **yt-dlp and ffmpeg** if you download videos.
 - **Torrents** are peer to peer: other people in a torrent's swarm see your IP address, as with every torrent client.
-- The **browser extension** talks only to Volt Download Manager on your own computer.
+- The **browser extension** hands downloads only to Volt Download Manager on your own computer. Opening its **nine-dot menu** loads a public list of our products from `apps.mikaillab.com`.
 - Your download list and settings stay **on your computer**.
 
 </div>
@@ -90,7 +90,8 @@ The **Volt Download Manager** extension for Chrome, Edge, Brave, Opera, Vivaldi 
 - A small script in every page notes only the links you click while holding **Alt**, so those downloads stay with the browser; the addresses are kept in memory for a few seconds.
 - Every message to VDM also says which browser it comes from (its name, as the browser tells it) and the extension's version.
 - It stores its own settings (paused or not, VDM's file types and excluded sites, its connection status, where you dragged the video button on each of the last 200 sites; nothing from private windows) in the browser's extension storage, on your computer.
-- It has **no remote code, no analytics and no ads**, and sends nothing to us or anyone else.
+- When you open the **nine-dot menu** in its popup (links to our other products), it loads that list (names, links and colours, no code) and the icons from `apps.mikaillab.com`, our address on Cloudflare. The request carries no identifier and nothing about your downloads or browsing; Cloudflare sees your IP address, as with any web request. The list is kept in the extension's storage. If you never open the menu, nothing is requested.
+- It has **no remote code, no analytics and no ads**, and sends nothing about you to us or anyone else.
 
 Its permissions, and why: *downloads* to see and hand over downloads; *cookies* so signed-in downloads work in VDM; *nativeMessaging* to talk to VDM; *contextMenus* for the right-click items; *storage* for its settings; *webRequest* to see forms submitted and video streams loaded (it changes nothing); *declarativeNetRequestWithHostAccess* (Chrome, Edge and other Chromium browsers) to have the files the browser would open (a PDF) downloaded instead, for the types VDM takes; in Firefox, *webRequestBlocking* does that; *scripting* to read a page's links when you ask, and to add the video button to pages already open when the extension is installed; *proxy* to read which proxy the browser uses, so downloads taken from a browser behind a VPN or proxy extension go through it too, only while you have that switched on in the popup (it never changes the browser's proxy; in Firefox it is optional, asked for when you switch it on; Chrome and the other Chromium browsers can't make it optional, and count it under the access to all sites); access to all sites because downloads and videos can come from any site.
 

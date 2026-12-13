@@ -8,7 +8,7 @@
 #   target/extension/vdm-firefox.xpi  - the firefox folder, zipped (Firefox needs it signed by AMO
 #                                       to install for good; about:debugging loads it unsigned)
 #   target/extension/vdm-chrome-store.zip - what is uploaded to the Chrome Web Store (see below)
-# Both manifests get the app's version (Cargo.toml), so an extension and its app always match.
+# The manifests get the app's version (Cargo.toml), or extension/version.txt when that is newer.
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $src = Join-Path $root "extension"
@@ -17,6 +17,13 @@ $out = Join-Path (Join-Path $root "target") "extension"
 $cargo = Get-Content (Join-Path $root "Cargo.toml") -Raw
 $version = [regex]::Match($cargo, '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
 if (-not $version) { throw "no version in Cargo.toml" }
+# The extension alone can be newer than the app (extension/version.txt): only the first two numbers
+# have to match (background.js older()).
+$own = Join-Path $src "version.txt"
+if (Test-Path $own) {
+  $next = (Get-Content $own -Raw).Trim()
+  if (($next -replace '^(\d+\.\d+)\..*$', '$1') -eq ($version -replace '^(\d+\.\d+)\..*$', '$1') -and [version]$next -gt [version]$version) { $version = $next }
+}
 # The stores take one to four dot-separated numbers only (no "-rc.1").
 if ($version -notmatch '^\d+(\.\d+){0,3}$') { throw "version ${version}: browsers take only numbers like 1.2.3" }
 foreach ($kind in "chromium", "firefox", "safari") {
@@ -25,7 +32,7 @@ foreach ($kind in "chromium", "firefox", "safari") {
   New-Item -ItemType Directory -Force $dir | Out-Null
   # The background part; the download button over videos and the Alt-click watcher (content
   # scripts in every page); the toolbar button's popup (its shared pieces, its Downloads tab).
-  foreach ($f in "background.js", "video.js", "page.js", "popup.html", "popup.css", "popup.js", "popup-ui.js", "popup-downloads.js") {
+  foreach ($f in "background.js", "video.js", "page.js", "popup.html", "popup.css", "popup.js", "popup-ui.js", "popup-downloads.js", "mikail-apps.js") {
     Copy-Item (Join-Path $src $f) $dir
   }
   Copy-Item (Join-Path $src "icons") (Join-Path $dir "icons") -Recurse
