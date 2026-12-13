@@ -500,6 +500,9 @@ enum Cmd {
     Premium(Option<&'static str>),
     /// VDM: a page of the website, or the WhatsApp chat to buy a key (the Premium menu).
     OpenSite(&'static str),
+    /// VDM: Help → Browser extension: the window that adds it to a browser (again, after it
+    /// was removed there).
+    BrowserExtension,
     TellFriend,
     /// Help → Support VDM: the creator's GitHub Sponsors page in the browser.
     Support,
@@ -9756,6 +9759,9 @@ impl App {
             }
             Cmd::About => self.about = Some(crate::help::About),
             Cmd::Premium(feature) => self.premium = Some(crate::premium::Premium::new(feature)),
+            Cmd::BrowserExtension => {
+                self.extension = Some(crate::extension::Extension::new());
+            }
             Cmd::OpenSite(url) => {
                 if !crate::offscreen() {
                     crate::launch::open(url);
@@ -10799,6 +10805,8 @@ impl App {
                 ),
                 I("&Report a problem", Cmd::ReportProblem, true, false),
                 Sep,
+                // VDM: the extension's window, offered by itself only until a browser has it.
+                I("&Browser extension...", Cmd::BrowserExtension, true, false),
                 I("Get &Premium...", Cmd::Premium(None), true, false),
                 I("Check for &updates...", Cmd::CheckUpdates, true, false),
                 Sep,

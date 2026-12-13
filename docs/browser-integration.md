@@ -24,6 +24,8 @@ Firefox 140 or later is needed. Install the add-on from its page on addons.mozil
 
 For developers, Firefox can also load the add-on by hand: in `about:debugging`, **This Firefox → Load Temporary Add-on...**, choose `vdm-firefox.xpi`, which comes with VDM: in the `extension` folder where it is installed on Windows (as below), in `/usr/share/voltdownloadmanager` from the Linux packages. Firefox keeps that copy only until it restarts, and it doesn't update itself; its toolbar button's popup says so. The add-on from addons.mozilla.org is the one to use.
 
+Removed the extension from a browser, or added a new browser later? In VDM open **Help → Browser extension** (or **Options → General → Add browser**) and click **Add the extension** beside the browser: its store page opens there.
+
 ### Chrome, Edge, Brave, Opera and Vivaldi
 
 Install the extension from its page in the Chrome Web Store, [Volt Download Manager](https://chromewebstore.google.com/detail/volt-download-manager/anohbfdfokjmdjmoheiomkjiefcpdpge): click **Add to Chrome**. In Edge the button is **Get**: Edge first asks to **Allow extensions from other stores** (click **Allow**), then **Add extension**. The browser keeps it updated. VDM's **Add Volt Download Manager to your browser** window opens that page in each browser for you, and Chrome may offer it by itself at its next start once VDM is installed.

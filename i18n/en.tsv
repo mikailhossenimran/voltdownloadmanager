@@ -352,8 +352,8 @@
 #. message or event log entry in the main window; text in the tray icon's menu
 #. title of the note when Tasks → Add batch download from clipboard finds nothing to download
 	Add batch download from clipboard	Add batch download from clipboard
-#. text in the Options window
-#. the trailing ... means it is still going on: keep it
+#. button in the Options window
+#. the trailing ... means it opens a window: keep it
 	Add browser...	Add browser...
 #. text in categories.rs; text in a dialog box
 	Add category	Add category
@@ -2042,6 +2042,8 @@
 #. text in extension.rs
 #. under "macOS keeps Volt Download Manager out of …'s folder" (Test browser integration, the browser extension's window): how to allow it. The quoted words and System Settings → Privacy & Security → Full Disk Access are macOS's own: use Apple's words in this language, or keep the English ones when unsure
 	If macOS asks whether it may access data from other apps, allow it. Or turn on Volt Download Manager in System Settings → Privacy & Security → Full Disk Access. Then press Set it up.	If macOS asks whether it may access data from other apps, allow it. Or turn on Volt Download Manager in System Settings → Privacy & Security → Full Disk Access. Then press Set it up.
+#. text in extension.rs
+	If you removed the extension from a browser, click Add the extension to get it back.	If you removed the extension from a browser, click Add the extension to get it back.
 #. text in errors.rs
 #. what to do when a helper's server couldn't be reached; {proxy} = the Options tab Proxy / Socks; {name} = yt-dlp, ffmpeg or gallery-dl; {helpers} and {other} = the buttons Helpers and Use another program
 #. {name} = a file name (keep the braces as they are)
@@ -6670,6 +6672,10 @@ menu	&Add new download	&Add new download
 #. View → Window system: VDM chooses the window system itself at each start
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Automatic	&Automatic
+#. menu command in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Browser extension...	&Browser extension...
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Buy a key on WhatsApp	&Buy a key on WhatsApp

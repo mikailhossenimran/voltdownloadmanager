@@ -5,6 +5,14 @@ VDM shows the newest section in **Help → Check for updates**.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-13
+
+### Added
+
+- **Help → Browser extension** and **Options → General → Add browser**: add the browser extension
+  at any time, also again after it was removed from a browser. Each browser on the computer is
+  listed with a button that opens the Chrome Web Store or Firefox Add-ons in it.
+
 ## [1.0.0] - 2026-11-30
 
 The first release of Volt Download Manager, by Mikail Hossain Imran.

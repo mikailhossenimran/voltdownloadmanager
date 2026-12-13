@@ -4,7 +4,8 @@
 //! and its family, the Chrome Web Store for Chrome, Edge, Brave, Opera and Vivaldi), with the
 //! tutorial that adds it by hand as the fallback. Chrome may ask by itself too: registering the
 //! host also names the store's extension to it (crates/nmhost). "Don't ask again" stops the
-//! offer; `/show extension` brings it back.
+//! offer; Help → Browser extension, Options → General → Add browser and `/show extension` bring
+//! it back, also after the extension was removed from a browser.
 //!
 //! Safari (macOS) has its extension in the app already (tools/safari): its row says "How to
 //! Add", which opens the steps that turn on an extension Apple hasn't notarized.
@@ -548,8 +549,15 @@ impl Extension {
             // i18n: in the browser extension's window, while it reads whether the browsers can reach VDM (a moment, usually)
             (crate::i18n::t("Checking...").to_owned(), muted)
         } else if connected {
+            // VDM isn't told when a browser removes it: how to get it back, said with it.
             (
-                crate::i18n::t("Connected: downloads from your browser now come here.").to_owned(),
+                format!(
+                    "{} {}",
+                    crate::i18n::t("Connected: downloads from your browser now come here."),
+                    crate::i18n::t(
+                        "If you removed the extension from a browser, click Add the extension to get it back."
+                    )
+                ),
                 winui::SUCCESS(),
             )
         } else {

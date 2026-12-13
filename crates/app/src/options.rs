@@ -78,6 +78,9 @@ enum Sub {
     /// General → Test browser integration...: the checks, read beside the window (#1218) when it
     /// opened, and again once a Set it up finished.
     Test(crate::extension::Tester),
+    /// General → Add browser...: the window that adds the extension to a browser, again too
+    /// after it was removed there.
+    AddBrowser(Box<crate::extension::Extension>),
     /// File types → "Don't start downloading automatically from the following addresses" →
     /// Edit list...: one address pattern per line.
     Addresses(String),
@@ -1086,11 +1089,6 @@ impl OptionsDialog {
             self.browser_rows
                 .type_to(ui, "browsers", browsers.len(), |i| browsers[i].0.clone());
         }
-        // Adding browsers and the browser menu editor are the extension's settings (M8): shown as
-        // IDM has them, not yet available.
-        let off = |ui: &mut Ui, rc: Rect, label: &str| {
-            winui::button_light(ui, rc, label, ButtonKind::Disabled, false)
-        };
         // Both as wide as their labels in this language (#192), within the group box.
         let [test_at, add_at] = winui::button_row(
             &p,
@@ -1104,11 +1102,18 @@ impl OptionsDialog {
         )[..] else {
             unreachable!("two buttons")
         };
-        off(
+        // VDM's: each browser installed, with the button that opens the extension's store page.
+        if winui::button_light(
             ui,
             r(o, add_at.0, 337.0, add_at.1, 21.0),
-            crate::i18n::mark("Add browser..."),
-        );
+            "Add browser...",
+            ButtonKind::Normal,
+            false,
+        )
+        .clicked()
+        {
+            self.sub = Some(Sub::AddBrowser(Box::new(crate::extension::Extension::new())));
+        }
         // VDM's: what stands between a browser and VDM, checked in order.
         if winui::button_light(
             ui,
@@ -1159,7 +1164,13 @@ impl OptionsDialog {
             winui::full_on_hover(ui, rect, ("general-right", 419), label);
         }
         // i18n: verb: edit the item
-        let menu_edit = off(ui, r(o, 289.0, 415.0, 103.0, 21.0), "Edit...");
+        let menu_edit = winui::button_light(
+            ui,
+            r(o, 289.0, 415.0, 103.0, 21.0),
+            "Edit...",
+            ButtonKind::Disabled,
+            false,
+        );
         winui::name(&menu_edit, label);
         // The download button over videos in the browsers (our own panel, Sub::Panels).
         let label = crate::i18n::t("Customize VDM Download panels in browsers");
@@ -5273,6 +5284,12 @@ impl OptionsDialog {
                     Outcome::Closed => {}
                 }
             }
+            Sub::AddBrowser(mut add) => match add.show(ctx) {
+                Outcome::Open => self.sub = Some(Sub::AddBrowser(add)),
+                // Don't ask again: no offer at the next starts.
+                Outcome::Done(()) => self.s.extension_never_ask = true,
+                Outcome::Closed => {}
+            },
             Sub::Test(tester) => {
                 // Read beside the window (#1218): the last checks while new ones are read (Set it
                 // up finished), "Checking..." before the first.
