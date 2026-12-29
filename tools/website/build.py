@@ -595,56 +595,29 @@ def store_buttons() -> str:
 
 
 def header(section: str = "") -> str:
-    links = "\n        ".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if key == section else ""}>{label}</a>'
+    """The one header every MikailLab site shares (apps.mikaillab.com/header.js, mikaillab.com's look):
+    logo + name, the links in a pill (this page's own one picked out), the language picker and the
+    light/dark button as the site's own tools, the nine-dot menu and Download. The links inside are
+    also what shows without scripts."""
+    links = "".join(
+        f'<a href="{href}"{" data-hot aria-current=\"page\"" if key == section else ""}>{label}</a>'
         for label, href, key in NAV
     )
     return f"""<a class="skip-link" href="#main">Skip to content</a>
   {ICONS}
-  <header class="top">
-    <div class="wrap top-inner">
-      <a class="brand" href="/">
-        <img src="/assets/logo-64.png" width="34" height="34" alt="">
-        <span>{NAME}</span>
-      </a>
-      <nav class="nav" aria-label="Main">
-        {links}
-      </nav>
-      <div class="top-actions">
-        <!--@langs-->
-        <!-- Nine-dot menu: one shared copy for every MikailLab site. The markup inside is only the fallback. -->
-        <mikail-apps>
-        <div class="app-switch" id="appSwitch">
-          <button class="icon-btn app-switch-btn" id="appSwitchBtn" type="button" aria-label="Switch between our services" aria-expanded="false" aria-controls="appSwitchPanel" title="Our services">
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="15" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="15" cy="15" r="1.6"/></svg>
-          </button>
-          <div class="app-switch-panel" id="appSwitchPanel">
-            <p class="app-switch-label">Our Services</p>
-            <div class="app-switch-grid">
-              <a class="app-switch-item" href="https://blood.mikaillab.com" target="_blank" rel="noopener" title="Find and donate blood across Bangladesh"><span class="app-switch-icon" aria-hidden="true">🩸</span><span class="app-switch-name">Blood Community</span></a>
-              <a class="app-switch-item" href="https://mikaillab.com" target="_blank" rel="noopener" title="Mikail Hossain Imran's personal portfolio"><span class="app-switch-icon" aria-hidden="true">👤</span><span class="app-switch-name">Portfolio</span></a>
-              <a class="app-switch-item" href="https://mikaillab.com/applications" target="_blank" rel="noopener" title="Web apps &amp; tools built by Mikail"><span class="app-switch-icon" aria-hidden="true">🧩</span><span class="app-switch-name">Applications</span></a>
-            </div>
-          </div>
-        </div>
-        </mikail-apps>
-        <script src="https://apps.mikaillab.com/switcher.js" async></script>
-        <button class="icon-btn theme" type="button" aria-label="Switch between light and dark" title="Light / dark">
-          <svg class="for-light-i" aria-hidden="true"><use href="#i-moon"/></svg><svg class="for-dark-i" aria-hidden="true"><use href="#i-sun"/></svg>
-        </button>
-        <a class="btn btn-go top-dl" href="/download.html">Download</a>
-        <details class="menu">
-          <summary class="icon-btn" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-          <nav class="menu-panel" aria-label="Main">
-            {links}
-            <a href="/languages.html">Languages</a>
-            <a href="/contributing.html">Contribute</a>
-          </nav>
-        </details>
-      </div>
+  <script src="https://apps.mikaillab.com/switcher.js" async></script>
+  <script src="https://apps.mikaillab.com/header.js" async></script>
+  <style>mikail-header:not(:defined){{display:flex;flex-wrap:wrap;gap:16px;padding:18px 6%}}mikail-header:not(:defined) a{{text-decoration:none}}</style>
+  <mikail-header solid logo="/assets/logo-64.png" name="Volt |Download Manager" home="/" accent="var(--go)">
+    {links}
+    <div slot="tools" class="top-actions">
+      <!--@langs-->
+      <button class="icon-btn theme" type="button" aria-label="Switch between light and dark" title="Light / dark">
+        <svg class="for-light-i" aria-hidden="true"><use href="#i-moon"/></svg><svg class="for-dark-i" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
     </div>
-  </header>
-  {HEADER_FIT}"""
+    <a slot="cta" href="/download.html">Download</a>
+  </mikail-header>"""
 
 
 # Right after the header, before the first paint: the header gives up, one step at a time, what
